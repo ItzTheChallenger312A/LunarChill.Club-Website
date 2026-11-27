@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Gallery | LunarChill Minecraft Server</title>
+  <meta name="description" content="Real in-game screenshots from player towns, architectural builds, and survival moments on the LunarChill.club Minecraft server.">
+  <meta name="theme-color" content="#090914">
+  <link rel="canonical" href="https://LunarChill.club/en/gallery">
+  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/gallery">
+  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/gallery">
+  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/gallery">
+
+  <!-- OpenGraph / Facebook / Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LunarChill">
+  <meta property="og:title" content="Community Gallery | LunarChill Minecraft Server">
+  <meta property="og:description" content="Curated in-game screenshots of towns and builds, plus a guide to hanging custom pictures with ImageFrame on LunarChill.club.">
+  <meta property="og:url" content="https://LunarChill.club/en/gallery">
+  <meta property="og:image" content="https://LunarChill.club/assets/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/webp" href="/assets/images/logo-small.webp">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+  <!-- Typography Fonts (Space Mono, Plus Jakarta Sans & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/pages/community.css?v=20261127-1">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/index.html" class="brand-link" aria-label="LunarChill Home">
+        <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
+        <span>LunarChill</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="/en/index.html" class="nav-link">Home</a></li>
+          <li><a href="/en/guide.html" class="nav-link">Guide</a></li>
+          <li><a href="/en/advanced-guide.html" class="nav-link">Advanced</a></li>
+          <li><a href="/en/towns.html" class="nav-link active" aria-current="page">Towns &amp; Gallery</a></li>
+          <li><a href="/en/rules.html" class="nav-link">Rules</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-slider" role="group" aria-label="Select language" data-lang-slider data-lang="en">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn" data-lang-option="vi" aria-pressed="false" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Copy Server IP">
+          Copy Server IP
+        </button>
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+          Join Discord
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+    <a href="/en/index.html" class="mobile-nav-link">Home</a>
+    <a href="/en/guide.html" class="mobile-nav-link">Starter Guide</a>
+    <a href="/en/towns.html" class="mobile-nav-link">Towns (Towny)</a>
+    <a href="/en/gallery.html" class="mobile-nav-link" aria-current="page">Gallery</a>
+    <a href="/en/rules.html" class="mobile-nav-link">Server Rules</a>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+        Copy PC IP (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+        Copy PE Host (Mobile): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
+      </button>
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+        Join Discord
+      </a>
+    </div>
+  </div>
+
+  <!-- Community Hub Hero & Tab Switcher -->
+  <section class="community-hero">
+    <div class="container">
+      <div class="community-hero-top">
+        <div class="community-hero-title-group">
+          <span class="community-eyebrow">Community Hub • Towny &amp; Gallery</span>
+          <h1>Community Gallery</h1>
+          <p class="community-hero-desc">
+            A showcase for genuine screenshots captured across player towns, builds, and survival memories on <span data-config-text="SERVER_HOST">LunarChill.club</span>, linked directly to Town profiles.
+          </p>
+        </div>
+
+        <!-- 2-way switcher between Towns and Gallery -->
+        <nav class="community-hub-switcher" aria-label="Switch between Towns and Gallery">
+          <a href="/en/towns.html" class="hub-tab">
+            <span>← Town Profiles</span>
+            <span class="hub-tab-badge">Towns</span>
+          </a>
+          <a href="/en/gallery.html" class="hub-tab active" aria-current="page">
+            <span>Photo Gallery</span>
+            <span class="hub-tab-badge">Gallery</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container community-main">
+
+    <!-- 1. Category Filter & Real Submission Frame -->
+    <section id="gallery-showcase">
+      <div class="community-section-head">
+        <div>
+          <h2>In-Game Screenshot Archive</h2>
+          <p>Organized by Town Architecture, Personal Builds, and Survival Moments.</p>
+        </div>
+        <a href="/en/towns.html#town-directory" class="btn btn-secondary btn-sm">
+          ← Browse Town Directory
+        </a>
+      </div>
+
+      <!-- Category filter bar -->
+      <div class="gallery-filter-bar" role="group" aria-label="Gallery category filter">
+        <button type="button" class="gallery-filter-btn active" data-gallery-filter="all" id="filter-all" aria-pressed="true">
+          All Submissions
+        </button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="towns" id="filter-towns" aria-pressed="false">
+          Town Architecture
+        </button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="builds" id="filter-builds" aria-pressed="false">
+          Personal Builds
+        </button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="moments" id="filter-moments" aria-pressed="false">
+          Survival Moments
+        </button>
+      </div>
+
+      <div class="community-plaque-banner">
+        <div class="community-plaque-grid">
+          <div>
+            <span class="plaque-status-tag" id="gallery-active-filter-label">Curating real in-game screenshots from the server</span>
+            <h3>Only Genuine Screenshots Taken on LunarChill</h3>
+            <p>
+              We do not use stock photography or staged mockups here. Every screenshot featured in this gallery credits the photographer, records the world and coordinates, and links back to the Town that built it.
+            </p>
+            <div class="plaque-actions">
+              <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+                Submit Screenshots on Discord
+              </a>
+              <a href="/en/towns.html#town-directory" class="btn btn-secondary">
+                See How to Register a Town Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Sample card layout -->
+          <div class="blueprint-card" aria-label="Gallery card information layout">
+            <div class="blueprint-header">
+              <span class="blueprint-label">Photo Card Layout</span>
+              <span class="blueprint-label">16:9 WebP</span>
+            </div>
+            <ul class="blueprint-meta-list">
+              <li>• <strong>Photographer &amp; Shaders:</strong> Player name and shader pack used (if any).</li>
+              <li>• <strong>Build Location:</strong> Dimension (Overworld / Nether / The End) &amp; coordinates.</li>
+              <li>• <strong>Town Tag:</strong> Direct tag linking to the owning Town’s profile.</li>
+            </ul>
+            <a href="/en/towns.html#town-directory" class="blueprint-crosslink">
+              Click a Town tag on any photo to open its Town profile ➔
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3-Step Submission Guidelines -->
+    <section id="gallery-submission">
+      <div class="community-section-head">
+        <div>
+          <h2>Screenshot Submission Guidelines</h2>
+          <p>Three quick tips so your build or town looks crisp and clear on the website.</p>
+        </div>
+      </div>
+
+      <div class="gallery-specs-grid">
+        <article class="lunar-card gallery-spec-card">
+          <span class="town-step-num">Guideline 01</span>
+          <h3>Press F1 to Hide the HUD</h3>
+          <p>
+            Before pressing <code>F2</code> to take a screenshot in Minecraft, press <code>F1</code> to hide the health bar, hunger bar, and chat box for a clean shot.
+          </p>
+        </article>
+
+        <article class="lunar-card gallery-spec-card">
+          <span class="town-step-num">Guideline 02</span>
+          <h3>Sharp 16:9 Widescreen Framing</h3>
+          <p>
+            Screenshots at <code>1920×1080</code> or higher work best. You can shoot in default Vanilla lighting or use <em>Iris Shaders</em> depending on your build’s mood.
+          </p>
+        </article>
+
+        <article class="lunar-card gallery-spec-card">
+          <span class="town-step-num">Guideline 03</span>
+          <h3>Include Your Town Name (If Any)</h3>
+          <p>
+            When posting your shot in the Discord community channel, include your IGN and Town name so Staff can link it to the <a href="/en/towns.html">Towns page</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Hanging Custom Pictures In-Game (ImageFrame) -->
+    <section id="in-game-frames">
+      <div class="community-section-head">
+        <div>
+          <h2>Hang Custom Photos In-Game (ImageFrame)</h2>
+          <p>Besides featuring them here, you can turn any picture into a multi-tile wall mural inside your town hall using the commands below.</p>
+        </div>
+        <a href="/en/guide.html#mods" class="btn btn-secondary btn-sm">
+          View ImageMap Client Mod in Guide ➔
+        </a>
+      </div>
+
+      <div class="community-commands-grid">
+        <div class="lunar-card community-command-card">
+          <div class="community-command-top">
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/imageframe create [name] [url] [width] [height]">/imageframe create [name] [url] [width] [height]</button>
+          </div>
+          <p class="community-command-desc">Creates a custom map mural from a direct image URL (PNG/JPG) with your chosen width and height in Item Frames.</p>
+        </div>
+
+        <div class="lunar-card community-command-card">
+          <div class="community-command-top">
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/imageframe overlay [name] [url]">/imageframe overlay [name] [url]</button>
+          </div>
+          <p class="community-command-desc">Creates a single custom image directly onto the Item Frame or map held in your hand.</p>
+        </div>
+
+        <div class="lunar-card community-command-card">
+          <div class="community-command-top">
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/imageframe get [name] combined">/imageframe get [name] combined</button>
+          </div>
+          <p class="community-command-desc">Retrieves a combined image-frame item so you can place an entire multi-tile mural onto a wall at once.</p>
+        </div>
+
+        <div class="lunar-card community-command-card">
+          <div class="community-command-top">
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/imageframe select">/imageframe select</button>
+          </div>
+          <p class="community-command-desc">Quickly selects a grid of Item Frames on a wall to match the image dimensions automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bridge back to Towns -->
+    <section id="gallery-to-towns-bridge">
+      <div class="cross-page-bridge">
+        <div class="cross-page-bridge-text">
+          <h3>Want to start your own Town to protect your builds before taking screenshots?</h3>
+          <p>Check out the 4-step Towny guide, plot claiming basics, and treasury commands on the Towns page.</p>
+        </div>
+        <a href="/en/towns.html" class="btn btn-primary">
+          ← Open Towns &amp; Territories
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
+            <strong class="footer-brand-name">LunarChill</strong>
+          </div>
+          <p class="footer-desc">
+            A calm, fair, zero pay-to-win Minecraft survival server.
+          </p>
+          <p class="mojang-disclaimer">
+            Not an official Minecraft product. We are not approved by or associated with Mojang or Microsoft.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="/en/index.html">Home</a></li>
+            <li><a href="/en/guide.html">Guide</a></li>
+            <li><a href="/en/towns.html">Towns (Towny)</a></li>
+            <li><a href="/en/gallery.html" aria-current="page">Gallery</a></li>
+            <li><a href="/en/rules.html">Rules</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/en/terms.html">Terms of Service</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 LunarChill Club.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script type="module" src="/assets/js/main.js?v=20261127-1"></script>
+</body>
+</html>

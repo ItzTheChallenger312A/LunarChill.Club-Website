@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nullscape Wiki: 384-Block Terrain, Wormhole Island &amp; 4 Biomes | LunarChill 🌙</title>
+  <meta name="description" content="Detailed guide to the Nullscape datapack (by Starmute &amp; Stardust Labs) on LunarChill: 384-block fractal worldgen (Y=-64 to Y=320), Wormhole main island, Crystal Peaks, Shadowlands, Void Barrens, The Infestation, and traversal tips.">
+  <link rel="canonical" href="https://LunarChill.club/en/nullscape">
+  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/nullscape">
+  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/nullscape">
+  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/nullscape">
+
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://LunarChill.club/en/nullscape">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Nullscape Wiki: 384-Block Terrain, Wormhole Island &amp; 4 Biomes - LunarChill">
+  <meta property="og:description" content="Reference for Nullscape’s 384-block End worldgen on LunarChill: Wormhole main island, Crystal Peaks, Shadowlands, Void Barrens, The Infestation, Meteor Geodes, and Crashed Ships.">
+  <meta property="og:image" content="https://static.wikitide.net/stardustlabswiki/6/6f/Nullscape_banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nullscape The End Worldgen Guide on LunarChill">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#688BF8">
+
+  <!-- Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/pages/the-end.css?v=20261127-1">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/index.html" class="brand-link" title="LunarChill.Club Home">
+        <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
+        <span>LunarChill</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="/en/index.html" class="nav-link">Home</a></li>
+          <li><a href="/en/guide.html" class="nav-link">Guide</a></li>
+          <li><a href="/en/advanced-guide.html" class="nav-link">Advanced</a></li>
+          <li><a href="/en/towns.html" class="nav-link">Towns &amp; Gallery</a></li>
+          <li><a href="/en/rules.html" class="nav-link">Rules</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-slider" role="group" aria-label="Select language" data-lang-slider data-lang="en">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn" data-lang-option="vi" aria-pressed="false" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Copy Server IP">
+          Copy Server IP
+        </button>
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+          Join Discord
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+    <a href="/en/index.html" class="mobile-nav-link">Home</a>
+    <a href="/en/guide.html" class="mobile-nav-link">Starter Guide</a>
+    <a href="/en/advanced-guide.html" class="mobile-nav-link">Advanced Guide</a>
+    <a href="/en/the-end.html" class="mobile-nav-link">The End Overview &amp; Rules</a>
+    <a href="/en/stellarity.html" class="mobile-nav-link">Stellarity Wiki &amp; Recipes</a>
+    <a href="/en/nullscape.html" class="mobile-nav-link active" aria-current="page">Nullscape 384-Block Terrain</a>
+    <a href="/en/towns.html" class="mobile-nav-link">Towns (Towny)</a>
+    <a href="/en/gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="/en/rules.html" class="mobile-nav-link">Server Rules</a>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+        Copy PC IP (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+        Copy PE Host (Mobile): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
+      </button>
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+        Join Discord
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <div class="page-hero">
+      <div class="container">
+        <div style="display: inline-block; margin-bottom: 12px;">
+          <span class="mechanic-badge badge-stellar">Stardust Labs &amp; Starmute · Official Worldgen Wiki</span>
+        </div>
+        <h1>Nullscape: 384-Block Terrain &amp; 4 New Biomes</h1>
+        <p>
+          Reference guide for <strong>Nullscape 2.0</strong> (by <em>Starmute &amp; Stardust Labs</em>) on LunarChill: Fractal terrain spanning 384 blocks from Y = -64 to Y = 320, the Wormhole main island, 4 unique biomes (<em>Crystal Peaks, Shadowlands, Void Barrens, The Infestation</em>), Meteor Geodes, and Crashed Ships.
+        </p>
+      </div>
+    </div>
+
+    <div class="container guide-layout">
+      <!-- Sidebar TOC (Sticky) -->
+      <aside class="guide-sidebar" aria-label="Nullscape guide table of contents">
+        <div class="lunar-card toc-card">
+          <h3>Nullscape Index</h3>
+          <ul class="toc-list">
+            <li><a href="#scenery-gallery" class="toc-link">1. Terrain Screenshots</a></li>
+            <li><a href="#worldgen-384" class="toc-link">2. 384-Block Worldgen</a></li>
+            <li><a href="#vanilla-overhaul" class="toc-link">3. Wormhole Island &amp; Sub-biomes</a></li>
+            <li><a href="#biomes-4" class="toc-link">4. 4 Nullscape Biomes</a></li>
+            <li><a href="#structures-resources" class="toc-link">5. Structures &amp; Resource Balance</a></li>
+            <li><a href="#traversal-strategy" class="toc-link">6. Traversal Tips</a></li>
+            <li><a href="#attribution" class="toc-link">7. Credits &amp; Official Sources</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="guide-content">
+
+        <!-- Sub-navigation Switcher between the 3 End pages -->
+        <nav class="end-subnav" aria-label="Switch between The End sub-pages">
+          <a href="/en/the-end.html" class="end-subnav-card">
+            <span class="end-subnav-label">Page 1 · Hub</span>
+            <span class="end-subnav-title">Overview &amp; LunarChill Rules</span>
+            <span class="end-subnav-desc">No water placing, 2%/10s Oxygen, Beacon refill, Infestation &amp; Prep Checklist.</span>
+          </a>
+          <a href="/en/stellarity.html" class="end-subnav-card">
+            <span class="end-subnav-label">Page 2 · Mechanics &amp; Gear</span>
+            <span class="end-subnav-title">Stellarity Wiki</span>
+            <span class="end-subnav-desc">23 Biomes, Altar crafting, Breath Cauldron, Bosses &amp; Item Recipe Cards.</span>
+          </a>
+          <a href="/en/nullscape.html" class="end-subnav-card active" aria-current="page">
+            <span class="end-subnav-label">Page 3 · Viewing</span>
+            <span class="end-subnav-title">Nullscape Terrain</span>
+            <span class="end-subnav-desc">384-block height (Y = -64 to Y = 320), Wormhole Island, 4 Biomes &amp; Meteors.</span>
+          </a>
+        </nav>
+
+        <!-- 1. Terrain Gallery -->
+        <section id="scenery-gallery">
+          <h2>
+            <span>1. Nullscape Terrain Gallery (Official Screenshots)</span>
+          </h2>
+          <p>
+            Terrain screenshots from the <strong>Stardust Labs</strong> Wiki (captured by <em>Starmute, Cero, Tera</em>). Each frame lists the corresponding biome and generation details:
+          </p>
+
+          <!-- Full-width Banner Frame -->
+          <div class="scenery-grid-single">
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap" style="aspect-ratio: 21 / 9;">
+                <img src="https://static.wikitide.net/stardustlabswiki/6/6f/Nullscape_banner.png" alt="Panoramic view of The End with Nullscape terrain" loading="lazy">
+                <span class="scenery-tag">Nullscape 2.0 · 384-Block Fractal Terrain</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Nullscape Panorama (384-Block Barren Expanse)</h3>
+                  <span class="scenery-credit">Credit: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Nullscape preserves the lonely, alien stillness of the classic End while expanding terrain generation across the full 384-block height limit.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="scenery-grid">
+            <!-- Frame 1: Main Island Wormhole Top View -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/a/ac/Nullscape_terrain_Tera_12.png" alt="Top view of the Wormhole Main End Island in Nullscape" loading="lazy">
+                <span class="scenery-tag">Main Island · Top View</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Wormhole Main Island</h3>
+                  <span class="scenery-credit">Photo: Tera / Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  The central island is reshaped into a sweeping Wormhole spiral with deep chasms cutting right through the floor into the Void below.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 2: Main Island Side View -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/a/a6/2022-07-24_19.00.15.png" alt="Side view of the Main Island in Nullscape" loading="lazy">
+                <span class="scenery-tag">Main Island · Side View</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Main Island Slopes &amp; Obsidian Pillars</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  The main island is thinner and curves across space, so watch your footing carefully while fighting the Ender Dragon.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 3: Crystal Peaks 1 -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/d/dd/Crystal_Peaks_%28Cero%29.png" alt="Crystal Peaks amethyst mountain biome in Nullscape" loading="lazy">
+                <span class="scenery-tag">Biome · nullscape:crystal_peaks</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Crystal Peaks</h3>
+                  <span class="scenery-credit">Photo: Cero</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Towering mountain ranges of Blackstone, Smooth Basalt, Obsidian, and Crying Obsidian studded with exposed spherical Amethyst deposits.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 4: Crystal Peaks 2 -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/6/60/Crystal_Peaks_2_%28Cero%29.png" alt="Second angle of Crystal Peaks stone rings and crystal spheres" loading="lazy">
+                <span class="scenery-tag">Crystal Peaks · Crystal Rings</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Stone Arches &amp; Crystal Spheres</h3>
+                  <span class="scenery-credit">Photo: Cero</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Amethyst blocks here have only a <strong>1/8 (12.5%) drop chance</strong> when broken to balance out how abundant the crystal formations are.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 5: Shadowlands 1 -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/5/51/Shadowlands_%28Cero%29.png" alt="Shadowlands dragon graveyard biome in Nullscape" loading="lazy">
+                <span class="scenery-tag">Biome · nullscape:shadowlands</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Shadowlands</h3>
+                  <span class="scenery-credit">Photo: Cero</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  An arid wasteland built from gray Dead Coral Blocks littered with giant dragon skeletons resting across the ground.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 6: Shadowlands Floating Dragon Skeleton -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/2/29/2022-06-30_21.20.31.png" alt="Floating giant dragon skeleton in Shadowlands" loading="lazy">
+                <span class="scenery-tag">Structure · nullscape:dragon_skeleton</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Floating Dragon Skeletons</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Horned skulls, ribcages, and skeletal wings built out of Bone Blocks hovering in mid-air. Phantoms also spawn naturally in flocks here.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 7: Void Barrens -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/f/fb/Void_barrens.png" alt="Mob-free Void Barrens biome" loading="lazy">
+                <span class="scenery-tag">Biome · nullscape:void_barrens</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Void Barrens</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Quiet ridges of Blackstone, Obsidian, and Smooth Basalt completely devoid of wildlife: <strong>no mobs spawn naturally here</strong> (aside from Shulkers inside End Cities).
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 8: The Infestation -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/e/e9/Infestation.png" alt="Sculk-covered The Infestation biome in Nullscape 2.0" loading="lazy">
+                <span class="scenery-tag">New in 2.0 · nullscape:infestation</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">The Infestation</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Added in Nullscape 2.0, covered in Warped Wart Blocks, Sculk (Veins, Sensors, Catalysts), Obsidian spikes, and roaming Endermites.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 9: Crashed End Ship in Infestation -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/3/31/Infestation_Ship.png" alt="Crashed End Ship stranded in The Infestation" loading="lazy">
+                <span class="scenery-tag">Structure · Crashed End Ship</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Crashed End Ship</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  A fallen End Ship wrecked across the island surface, overgrown with Sculk and Obsidian spikes, still holding loot chests inside the hull.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 10: Meteor Fields & Geodes -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/f/f6/Nullscape_terrain_07.png" alt="Hollow Meteor Geode containing ores" loading="lazy">
+                <span class="scenery-tag">Small End Islands · Meteor Geode</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Meteor Fields &amp; Ore Geodes</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Small End Islands are redesigned into floating meteor belts. Larger spherical meteors are hollow inside (Meteor Geodes) and contain ore veins.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 11: Voltaic Heaps -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/6/64/Nullscape_terrain_05.png" alt="Voltaic Heaps lightning sub-biome with Glowstone tendrils" loading="lazy">
+                <span class="scenery-tag">Sub-biome · Voltaic Heaps</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Voltaic Heaps</h3>
+                  <span class="scenery-credit">Photo: Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Lightning-scarred rings of scorched terrain with branching Glowstone bolts erupting upward from the island floor.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Frame 12: Cracked & Wavy Islands -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/5/57/Nullscape_terrain_Tera_05.png" alt="Cracked Islands and Wavy Islands terrain" loading="lazy">
+                <span class="scenery-tag">Outer Islands · Cracked &amp; Wavy</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Cracked Islands &amp; Wavy Valleys</h3>
+                  <span class="scenery-credit">Photo: Tera / Stardust Labs</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Fractal noise carves porous sponge-like islands, shattered stone rings, and stacked floating valleys across varying altitudes.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 2. 384-Block Worldgen -->
+        <section id="worldgen-384">
+          <h2>
+            <span>2. 384-Block Worldgen &amp; Fractal Shapes</span>
+          </h2>
+          <p>
+            In vanilla Minecraft, End islands generate inside a narrow band between Y = 40 and Y = 70. <strong>Nullscape</strong> stretches terrain across the entire world height:
+          </p>
+
+          <div class="lunar-card deep-card">
+            <div class="deep-card-header">
+              <h3>Expanded Altitude Range: Y = -64 to Y = 320 (384 Blocks)</h3>
+              <span class="mechanic-badge badge-stellar">Full World Height</span>
+            </div>
+            <div class="deep-card-content">
+              <ul>
+                <li><strong>Void Floor Drops to Y = -64:</strong> Island roots, low meteors, and deep canyons reach into negative Y coordinates. If you slip off a high ridge, you have extra seconds in mid-air to drink Slow Falling, toss an Ender Pearl, or glide out with Elytra.</li>
+                <li><strong>Peaks Reach Up to Y = 320:</strong> <em>Crystal Peaks</em>, stacked rounded islands, and floating dragon skeletons climb close to 300 blocks high.</li>
+                <li><strong>5 Core Fractal Shapes:</strong>
+                  <ol style="margin-top: 6px;">
+                    <li><strong>Porous Sponge-like Islands:</strong> Massive islands hollowed out by winding caves running straight through them.</li>
+                    <li><strong>Stretched Alien Landscapes:</strong> Narrow, winding stone bridges spanning wide stretches of Void.</li>
+                    <li><strong>Stacked Rounded Islands:</strong> Layered disc islands stacked vertically one above another.</li>
+                    <li><strong>Floating Valleys:</strong> Wide basins cradled by tall surrounding ridges.</li>
+                    <li><strong>Shattered Rings:</strong> Broken stone arcs suspended in mid-air.</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Vanilla Overhaul -->
+        <section id="vanilla-overhaul">
+          <h2>
+            <span>3. Reworked Vanilla Biomes: Wormhole Island, Meteors &amp; Voltaic Heaps</span>
+          </h2>
+          <p>
+            Alongside its 4 brand-new biomes, Nullscape reshapes all 5 vanilla End regions:
+          </p>
+
+          <div class="biome-grid">
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Main End Island (Wormhole)</h4>
+                <span class="mechanic-badge badge-void">Spiral Vortex</span>
+              </div>
+              <div class="biome-card-content">
+                The central Ender Dragon arena is sculpted into a <strong>Wormhole spiral</strong> with thinner terrain and twisting cracks looking straight into the Void. Watch your step while dodging dragon attacks or Infestation Silverfish.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Small End Islands (Meteor Fields &amp; Geodes)</h4>
+                <span class="mechanic-badge badge-stellar">Meteor Belts</span>
+              </div>
+              <div class="biome-card-content">
+                Outer small islands turn into drifting <strong>Meteor Fields</strong>. Large spherical meteors known as <strong>Meteor Geodes</strong> have hollow interiors lined with minable ores.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Voltaic Heaps</h4>
+                <span class="mechanic-badge badge-warning">Lightning Sub-Biome</span>
+              </div>
+              <div class="biome-card-content">
+                Appears on large islands with concentric scorched craters and jagged bolts of <strong>Glowstone</strong> jutting skyward. A great source of Glowstone for recharging <em>Respawn Anchors</em> in The End.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Chorus Groves, Cracked &amp; Wavy Islands</h4>
+                <span class="mechanic-badge badge-info">Highlands &amp; Midlands</span>
+              </div>
+              <div class="biome-card-content">
+                <em>End Highlands</em> and <em>End Midlands</em> split into dense <strong>Chorus Groves</strong>, Mountainous ridges, Cracked Islands, and rolling Wavy Islands.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 4 Nullscape Biomes Table -->
+        <section id="biomes-4">
+          <h2>
+            <span>4. Details of Nullscape’s 4 Signature Biomes (Official Wiki Data)</span>
+          </h2>
+          <p>
+            Technical specifications from the Stardust Labs Wiki for the 4 biomes under <code>nullscape:*</code>:
+          </p>
+
+          <div class="table-responsive">
+            <table class="mechanics-table">
+              <thead>
+                <tr>
+                  <th>Biome Name &amp; ID</th>
+                  <th>Geological Blocks</th>
+                  <th>Mobs &amp; Structures</th>
+                  <th>Unique Traits &amp; Rules</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong style="color: #c084fc;">1. Crystal Peaks</strong><br>
+                    <code>nullscape:crystal_peaks</code>
+                  </td>
+                  <td>
+                    End Stone, Blackstone, Smooth Basalt, Obsidian, Crying Obsidian, and spherical <strong>Block of Amethyst</strong> formations.
+                  </td>
+                  <td>
+                    <strong>Mobs:</strong> Enderman<br>
+                    <strong>Structures:</strong> End City
+                  </td>
+                  <td>
+                    High mountain terrain with blackstone arches and giant amethyst spheres. <strong>Note:</strong> Amethyst blocks here only have a <strong>1/8 (12.5%) drop rate</strong> when broken.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong style="color: #94a3b8;">2. Shadowlands</strong><br>
+                    <code>nullscape:shadowlands</code>
+                  </td>
+                  <td>
+                    <strong>Dead Coral Blocks</strong>, End Stone, and <strong>Bone Blocks</strong>.
+                  </td>
+                  <td>
+                    <strong>Mobs:</strong> Enderman (Weight 10, group 4), <strong>Phantom (Weight 5, group 1–2)</strong><br>
+                    <strong>Structures:</strong> <code>nullscape:dragon_skeleton</code>
+                  </td>
+                  <td>
+                    A treeless dragon graveyard dotted with massive bone skeletons on the ground and floating overhead. Great spot to hunt <strong>Phantoms</strong> for membranes to repair Elytra.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong style="color: #64748b;">3. Void Barrens</strong><br>
+                    <code>nullscape:void_barrens</code>
+                  </td>
+                  <td>
+                    Blackstone, Obsidian, Smooth Basalt, and End Stone.
+                  </td>
+                  <td>
+                    <strong>Mobs:</strong> <em>No natural mob spawns!</em><br>
+                    <strong>Structures:</strong> End City
+                  </td>
+                  <td>
+                    Silent blackstone mountains. Because <strong>no Endermen or Phantoms spawn naturally</strong>, it is the safest place to pause, hold a Beacon to refill Oxygen, or set up a staging post.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong style="color: #2dd4bf;">4. The Infestation</strong><br>
+                    <code>nullscape:infestation</code><br>
+                    <em>(New in Nullscape 2.0)</em>
+                  </td>
+                  <td>
+                    <strong>Warped Wart Blocks</strong>, <strong>Sculk</strong> (Sculk, Sculk Vein, Sculk Sensor, Sculk Catalyst), Obsidian spikes, and Crying Obsidian.
+                  </td>
+                  <td>
+                    <strong>Mobs:</strong> <strong>Endermite (Weight 4, group 2)</strong><br>
+                    <strong>Structures:</strong> <strong>Crashed End Ship</strong> (<code>incendium:crashed_ship</code>)
+                  </td>
+                  <td>
+                    Sculk-infected islands teeming with Endermites. <strong>Note:</strong> Natural Sculk blocks in this biome drop <strong>NO EXP (0 EXP)</strong> when mined.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Structures & Resource Balance -->
+        <section id="structures-resources">
+          <h2>
+            <span>5. Unique Structures &amp; Resource Balance Rules</span>
+          </h2>
+
+          <div class="lunar-card deep-card">
+            <div class="deep-card-header">
+              <h3>Two Exclusive Nullscape Structures</h3>
+              <span class="mechanic-badge badge-void">Structures</span>
+            </div>
+            <div class="deep-card-content">
+              <ul>
+                <li><strong>Dragon Skeletons (<code>nullscape:dragon_skeleton</code>):</strong> Exclusive to <em>Shadowlands</em>. Huge horned skulls, curved ribcages, and wings made from hundreds of <em>Bone Blocks</em> floating in mid-air.</li>
+                <li><strong>Crashed End Ship (<code>incendium:crashed_ship</code>):</strong> Added in Nullscape 2.0 inside <em>The Infestation</em>. Damaged End Ships stranded across the island surface, tangled in Obsidian spikes and Sculk Sensors.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lunar-card deep-card" style="margin-top: 16px;">
+            <div class="deep-card-header">
+              <h3>Two Mining Balance Rules in Nullscape</h3>
+              <span class="mechanic-badge badge-warning">Resource Balance</span>
+            </div>
+            <div class="deep-card-content">
+              <ul>
+                <li><strong>1/8 Amethyst Drop Rate:</strong> Because <em>Crystal Peaks</em> generates tens of thousands of exposed Amethyst blocks, Nullscape reduces their drop chance to <strong>12.5% (1/8)</strong> so Overworld Amethyst Geodes keep their value.</li>
+                <li><strong>0 EXP from Infestation Sculk:</strong> All Sculk blocks inside <em>The Infestation</em> are tagged to drop zero EXP when broken so players can’t hoe-farm hundreds of levels in minutes.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Traversal Strategy -->
+        <section id="traversal-strategy">
+          <h2>
+            <span>6. Tips for Crossing Nullscape Terrain on LunarChill</span>
+          </h2>
+          <p>
+            Combined with LunarChill’s End rules (<strong>No water placing, 2%/10s Oxygen drain, and Infestation Silverfish</strong>), these 4 habits will keep you alive:
+          </p>
+
+          <div class="checklist-grid">
+            <div class="checklist-item">
+              <strong>1. Use the Y = -64 Void Depth to Recover</strong>
+              <p>Because the Void floor drops down to Y = -64, getting knocked off a Y = 200+ peak gives you 4–6 seconds of freefall to drink Slow Falling, cast Book of Updraft, or pearl into a lower cliff face.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>2. Regroup &amp; Recharge Air in Void Barrens</strong>
+              <p>When Oxygen runs low and your party needs to huddle around a Beacon carrier (Main Hand), land in Void Barrens where Endermen, Phantoms, and Endermites won’t bother you.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>3. Farm Phantom Membranes in Shadowlands</strong>
+              <p>With Mending disabled, Phantom Membranes are essential for repairing Elytra on an Anvil and crafting Spectral Fury. Visit Shadowlands anytime to hunt naturally spawning Phantoms.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>4. Gather Glowstone at Voltaic Heaps</strong>
+              <p>The Glowstone lightning spires in Voltaic Heaps give you an on-site fuel supply to charge Respawn Anchors right inside The End.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Attribution -->
+        <section id="attribution">
+          <h2>
+            <span>7. Credits &amp; Official Sources</span>
+          </h2>
+          <p>
+            Terrain details, biome stats, and screenshots on this page are compiled from the official repository and Wiki of <strong>Stardust Labs</strong>:
+          </p>
+
+          <div class="attribution-card">
+            <h3>Nullscape Copyright &amp; Attribution</h3>
+            <ul>
+              <li><strong>Author &amp; Team:</strong> Designed and programmed by <strong>Starmute</strong> of <strong>Stardust Labs</strong> (creators of <em>Terralith</em> and <em>Incendium</em>). Originally released September 2, 2021 and updated to <strong>Nullscape 2.0</strong>.</li>
+              <li><strong>Screenshot Credits:</strong> Terrain screenshots belong to <strong>Stardust Labs</strong>, <strong>Cero</strong>, and <strong>Tera</strong> (hosted on <em>stardustlabs.miraheze.org</em>).</li>
+              <li><strong>Stardust Labs License:</strong> Free to use on public and private Minecraft servers provided attribution and links to official Stardust Labs project pages are preserved.</li>
+            </ul>
+
+            <div class="attribution-links">
+              <a href="https://modrinth.com/datapack/nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">
+                Nullscape on Modrinth
+              </a>
+              <a href="https://github.com/Stardust-Labs-MC/Nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">
+                GitHub (Stardust-Labs-MC/Nullscape)
+              </a>
+              <a href="https://stardustlabs.miraheze.org/wiki/Nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">
+                Official Wiki (stardustlabs.miraheze.org)
+              </a>
+              <a href="https://github.com/Stardust-Labs-MC/license/blob/main/license.txt" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">
+                Stardust Labs License
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="brand-link">
+            <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="32" height="32">
+            <span class="brand-name">LunarChill</span>
+          </div>
+          <p class="footer-desc">
+            A calm, fair, zero pay-to-win Minecraft survival server preserving shared community memories.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/en/index.html">Home</a></li>
+            <li><a href="/en/guide.html">Starter Guide</a></li>
+            <li><a href="/en/advanced-guide.html">Advanced Guide</a></li>
+            <li><a href="/en/the-end.html">The End Overview</a></li>
+            <li><a href="/en/stellarity.html">Stellarity Wiki</a></li>
+            <li><a href="/en/nullscape.html">Nullscape Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord Server</a></li>
+            <li><a href="/en/towns.html">Towns Directory</a></li>
+            <li><a href="/en/gallery.html">Photo Gallery</a></li>
+            <li><a href="/en/rules.html">Server Rules</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2024 - 2026 <strong>LunarChill.Club</strong>. Not affiliated with Mojang AB or Microsoft. Nullscape &copy; Starmute &amp; Stardust Labs.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="/assets/js/main.js?v=20261127-1"></script>
+
+</body>
+</html>

@@ -14,7 +14,21 @@
     { "source": "/gallery", "destination": "/gallery.html" },
     { "source": "/rules", "destination": "/rules.html" },
     { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/privacy", "destination": "/privacy.html" }
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/", "destination": "/en/index.html" },
+    { "source": "/en/guide", "destination": "/en/guide.html" },
+    { "source": "/en/advanced-guide", "destination": "/en/advanced-guide.html" },
+    { "source": "/en/the-end", "destination": "/en/the-end.html" },
+    { "source": "/en/stellarity", "destination": "/en/stellarity.html" },
+    { "source": "/en/nullscape", "destination": "/en/nullscape.html" },
+    { "source": "/en/mods", "destination": "/en/mods.html" },
+    { "source": "/en/low-end-mods", "destination": "/en/low-end-mods.html" },
+    { "source": "/en/towns", "destination": "/en/towns.html" },
+    { "source": "/en/gallery", "destination": "/en/gallery.html" },
+    { "source": "/en/rules", "destination": "/en/rules.html" },
+    { "source": "/en/terms", "destination": "/en/terms.html" },
+    { "source": "/en/privacy", "destination": "/en/privacy.html" }
   ],
   "headers": [
     {

@@ -7,38 +7,117 @@
   <meta name="description" content="Trang bạn tìm kiếm không tồn tại trên hệ thống LunarChill.">
   <meta name="robots" content="noindex">
 
-  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
   <!-- Typography Fonts (Space Mono, Plus Jakarta Sans & JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261111-5">
+  <link rel="stylesheet" href="/assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=20261127-1">
 </head>
 <body style="justify-content: center; align-items: center; text-align: center; padding: 20px;">
 
   <main id="main-content" style="width: 100%; display: flex; justify-content: center;">
-    <div class="lunar-card" style="max-width: 520px; width: 100%; padding: 48px 24px;">
+    <div class="lunar-card" style="max-width: 520px; width: 100%; padding: 40px 24px 48px;">
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang-mode="inline" data-lang="vi">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+        </div>
+      </div>
       <div style="font-size: 3.5rem; margin-bottom: 12px;" aria-hidden="true">🌌</div>
-      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">404: Không tìm thấy trang</h1>
-      <p style="color: var(--color-accent-orbit); font-style: italic; margin-bottom: 16px;">
+      <h1 id="err-title" style="font-size: 2.2rem; margin-bottom: 8px;">404: Không tìm thấy trang</h1>
+      <p id="err-slogan" style="color: var(--color-accent-orbit); font-style: italic; margin-bottom: 16px;">
         "Chill thôi, đừng có vội. Có vẻ bạn đã đi lạc vào The End rồi." 🌙
       </p>
-      <p style="font-size: 0.95rem; color: var(--color-text-body); margin-bottom: 28px;">
+      <p id="err-desc" style="font-size: 0.95rem; color: var(--color-text-body); margin-bottom: 28px;">
         Trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển sang tọa độ khác.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="index.html" class="btn btn-primary">Quay về Trang chủ</a>
-        <a href="guide.html" class="btn btn-secondary">Xem Cẩm nang</a>
+        <a id="err-home" href="/index.html" class="btn btn-primary">Quay về Trang chủ</a>
+        <a id="err-guide" href="/guide.html" class="btn btn-secondary">Xem Cẩm nang</a>
       </div>
     </div>
   </main>
 
+  <script>
+    (function () {
+      var COPY = {
+        vi: {
+          titleTag: '404 - Lạc vào The End 🌙',
+          sliderLabel: 'Chọn ngôn ngữ',
+          heading: '404: Không tìm thấy trang',
+          slogan: '"Chill thôi, đừng có vội. Có vẻ bạn đã đi lạc vào The End rồi." 🌙',
+          desc: 'Trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển sang tọa độ khác.',
+          home: 'Quay về Trang chủ',
+          guide: 'Xem Cẩm nang',
+          homeHref: '/index.html',
+          guideHref: '/guide.html'
+        },
+        en: {
+          titleTag: '404 - Lost in The End 🌙',
+          sliderLabel: 'Select language',
+          heading: '404: Page Not Found',
+          slogan: '"Just chill, don’t rush. Looks like you wandered into The End." 🌙',
+          desc: 'The page you are looking for does not exist or has been moved to different coordinates.',
+          home: 'Back to Home',
+          guide: 'View Starter Guide',
+          homeHref: '/en/index.html',
+          guideHref: '/en/guide.html'
+        }
+      };
+
+      var slider = document.querySelector('[data-lang-slider]');
+      function applyLang(lang) {
+        var c = COPY[lang] || COPY.vi;
+        document.documentElement.lang = lang;
+        document.title = c.titleTag;
+        if (slider) {
+          slider.setAttribute('data-lang', lang);
+          slider.setAttribute('aria-label', c.sliderLabel);
+          slider.querySelectorAll('[data-lang-option]').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang-option') === lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+        document.getElementById('err-title').textContent = c.heading;
+        document.getElementById('err-slogan').textContent = c.slogan;
+        document.getElementById('err-desc').textContent = c.desc;
+        var homeEl = document.getElementById('err-home');
+        var guideEl = document.getElementById('err-guide');
+        homeEl.textContent = c.home;
+        homeEl.setAttribute('href', c.homeHref);
+        guideEl.textContent = c.guide;
+        guideEl.setAttribute('href', c.guideHref);
+      }
+
+      var initial = 'vi';
+      try {
+        var saved = localStorage.getItem('lunarchill_lang');
+        if (location.pathname.indexOf('/en') === 0 || saved === 'en') {
+          initial = 'en';
+        }
+      } catch (e) {}
+      applyLang(initial);
+
+      if (slider) {
+        slider.querySelectorAll('[data-lang-option]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = btn.getAttribute('data-lang-option') === 'en' ? 'en' : 'vi';
+            try { localStorage.setItem('lunarchill_lang', next); } catch (e) {}
+            applyLang(next);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

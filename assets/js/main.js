@@ -3,11 +3,14 @@
  * Khởi tạo SSOT bindings, Clipboard actions (chống race-condition timeout),
  * Mobile Drawer Accessibility (inert + Tab/Shift+Tab Focus Trap + Escape), và Server Status.
  */
-import { CONFIG } from './config.js?v=20261111-5';
-import { copyToClipboard, showToast } from './clipboard.js?v=20261111-5';
-import { StatusService } from './status-service.js?v=20261111-5';
+import { CONFIG } from './config.js?v=20261127-1';
+import { copyToClipboard, showToast } from './clipboard.js?v=20261127-1';
+import { StatusService } from './status-service.js?v=20261127-1';
+import { initLanguageSlider, t } from './i18n.js?v=20261127-1';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Khởi tạo Language Selection Slider (VI | EN)
+  initLanguageSlider();
   // 1. Đồng bộ dữ liệu hiển thị từ CONFIG (Single Source of Truth)
   const configTextNodes = document.querySelectorAll('[data-config-text]');
   configTextNodes.forEach(node => {
@@ -47,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
       copyToClipboard(
         valueToCopy,
         () => {
-          showToast(`Đã sao chép: ${valueToCopy}`, 'success');
+          showToast(t('copySuccess', valueToCopy), 'success');
 
           // Lưu markup gốc chỉ ở lần đầu tiên khi nút chưa ở trạng thái copied
           if (!originalButtonMarkup.has(btn)) {
@@ -60,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearTimeout(existingTimer);
           }
 
-          btn.innerHTML = '<span>✓</span> <span>Đã sao chép!</span>';
+          btn.innerHTML = `<span>✓</span> <span>${t('copiedLabel')}</span>`;
           btn.classList.add('copied');
 
           const timerId = setTimeout(() => {
@@ -72,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
           buttonTimeouts.set(btn, timerId);
         },
         () => {
-          showToast(`Không thể tự động sao chép. Vui lòng copy thủ công: ${valueToCopy}`, 'error');
+          showToast(t('copyError', valueToCopy), 'error');
         }
       );
     });
@@ -106,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileToggle) {
       mobileToggle.setAttribute('aria-expanded', 'false');
-      mobileToggle.setAttribute('aria-label', 'Mở menu điều hướng');
+      mobileToggle.setAttribute('aria-label', t('navOpenLabel'));
       mobileToggle.innerHTML = ICON_MENU;
       if (returnFocus) {
         mobileToggle.focus();
@@ -122,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileToggle) {
       mobileToggle.setAttribute('aria-expanded', 'true');
-      mobileToggle.setAttribute('aria-label', 'Đóng menu điều hướng');
+      mobileToggle.setAttribute('aria-label', t('navCloseLabel'));
       mobileToggle.innerHTML = ICON_CLOSE;
     }
 
@@ -186,12 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterButtons = document.querySelectorAll('[data-gallery-filter]');
   if (filterButtons.length > 0) {
     const filterStatusLabel = document.getElementById('gallery-active-filter-label');
-    const filterLabels = {
-      all: 'Đang tổng hợp ảnh chụp thực tế từ máy chủ',
-      towns: 'Danh mục: Kiến trúc Thị trấn (Đang tổng hợp tư liệu)',
-      builds: 'Danh mục: Công trình Cá nhân (Đang tổng hợp tư liệu)',
-      moments: 'Danh mục: Khoảnh khắc Sinh tồn (Đang tổng hợp tư liệu)'
-    };
+    const filterLabels = t('galleryFilters');
 
     const applyGalleryFilter = (category) => {
       filterButtons.forEach(btn => {
@@ -241,11 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleBtn.addEventListener('click', () => {
       if (video.paused) {
         video.play();
-        toggleBtn.textContent = 'Tạm dừng cảnh';
+        toggleBtn.textContent = t('videoPause');
         toggleBtn.setAttribute('aria-pressed', 'false');
       } else {
         video.pause();
-        toggleBtn.textContent = 'Phát tiếp cảnh';
+        toggleBtn.textContent = t('videoResume');
         toggleBtn.setAttribute('aria-pressed', 'true');
       }
     });

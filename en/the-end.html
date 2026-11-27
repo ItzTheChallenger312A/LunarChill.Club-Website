@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The End: Nullscape, Stellarity &amp; Survival Rules | LunarChill 🌙</title>
+  <meta name="description" content="Guide to The End on LunarChill: Nullscape 384-block terrain, 23 Stellarity biomes and custom recipes, no water placing, 2%/10s oxygen drain, Beacon refill, and Infestation.">
+  <link rel="canonical" href="https://LunarChill.club/en/the-end">
+  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/the-end">
+  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/the-end">
+  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/the-end">
+
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://LunarChill.club/en/the-end">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="The End: Nullscape, Stellarity &amp; Survival Rules - LunarChill">
+  <meta property="og:description" content="Complete guide to The End on LunarChill: Nullscape 384-block worldgen, 23 Stellarity biomes, Altar of The Accursed, no water placing, and Infestation.">
+  <meta property="og:image" content="https://LunarChill.club/assets/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LunarChill The End Nullscape &amp; Stellarity Guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#688BF8">
+
+  <!-- Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=20261127-1">
+  <link rel="stylesheet" href="/assets/css/pages/the-end.css?v=20261127-1">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/index.html" class="brand-link" title="LunarChill.Club Home">
+        <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
+        <span>LunarChill</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="/en/index.html" class="nav-link">Home</a></li>
+          <li><a href="/en/guide.html" class="nav-link">Guide</a></li>
+          <li><a href="/en/advanced-guide.html" class="nav-link">Advanced</a></li>
+          <li><a href="/en/towns.html" class="nav-link">Towns &amp; Gallery</a></li>
+          <li><a href="/en/rules.html" class="nav-link">Rules</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-slider" role="group" aria-label="Select language" data-lang-slider data-lang="en">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn" data-lang-option="vi" aria-pressed="false" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Copy Server IP">
+          Copy Server IP
+        </button>
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+          Join Discord
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+    <a href="/en/index.html" class="mobile-nav-link">Home</a>
+    <a href="/en/guide.html" class="mobile-nav-link">Starter Guide</a>
+    <a href="/en/advanced-guide.html" class="mobile-nav-link">Advanced Guide</a>
+    <a href="/en/the-end.html" class="mobile-nav-link active" aria-current="page">The End Overview &amp; Rules</a>
+    <a href="/en/stellarity.html" class="mobile-nav-link">Stellarity Wiki &amp; Recipes</a>
+    <a href="/en/nullscape.html" class="mobile-nav-link">Nullscape 384-Block Terrain</a>
+    <a href="/en/towns.html" class="mobile-nav-link">Towns (Towny)</a>
+    <a href="/en/gallery.html" class="mobile-nav-link">Gallery</a>
+    <a href="/en/rules.html" class="mobile-nav-link">Server Rules</a>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+        Copy PC IP (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+        Copy PE Host (Mobile): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
+      </button>
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+        Join Discord
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <div class="page-hero">
+      <div class="container">
+        <div style="display: inline-block; margin-bottom: 12px;">
+          <span class="mechanic-badge badge-void">The End · Survival Rules &amp; 2 Datapacks</span>
+        </div>
+        <h1>The End: Stellarity, Nullscape &amp; Survival Rules</h1>
+        <p>
+          The End on LunarChill combines two datapacks side by side: <strong>Stellarity</strong> (23 biomes, 2 Bosses, 52 item cards &amp; custom forging recipes) and <strong>Nullscape 2.0</strong> (384-block terrain from Y = -64 to Y = 320), paired with 4 server-specific survival rules: no placing water, 2% oxygen drain every 10s, Beacon oxygen recharge, and the Infestation effect.
+        </p>
+      </div>
+    </div>
+
+    <div class="container guide-layout">
+      <!-- Sidebar TOC (Sticky) -->
+      <aside class="guide-sidebar" aria-label="The End guide table of contents">
+        <div class="lunar-card toc-card">
+          <h3>The End Index</h3>
+          <ul class="toc-list">
+            <li><a href="#portal-pages" class="toc-link">1. Two Dedicated Sub-Guides</a></li>
+            <li><a href="#survival-rules" class="toc-link">2. 4 LunarChill Survival Rules</a></li>
+            <li><a href="#stellarity-summary" class="toc-link">3. Stellarity Summary</a></li>
+            <li><a href="#nullscape-summary" class="toc-link">4. Nullscape Terrain Summary</a></li>
+            <li><a href="#featured-recipes" class="toc-link">5. Featured Altar Recipes</a></li>
+            <li><a href="#gear-checklist" class="toc-link">6. End Expedition Checklist</a></li>
+            <li><a href="#attribution" class="toc-link">7. Credits &amp; Official Sources</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="guide-content">
+
+        <!-- Ribbon Switcher back to Advanced Guide -->
+        <div class="guide-switcher">
+          <div class="guide-switcher-text">
+            <strong>Looking for Overworld or Nether mechanics?</strong> Deep mining Y &le; 0, Nether rules, Dynamic Pricing, and Towny are covered in the Advanced Guide.
+          </div>
+          <a href="/en/advanced-guide.html#dimensions" class="btn btn-secondary guide-switcher-btn">← Back to Advanced Guide</a>
+        </div>
+
+        <!-- Sub-navigation Switcher between the 3 End pages -->
+        <nav class="end-subnav" aria-label="Switch between The End sub-pages">
+          <a href="/en/the-end.html" class="end-subnav-card active" aria-current="page">
+            <span class="end-subnav-label">Page 1 · Viewing</span>
+            <span class="end-subnav-title">Overview &amp; LunarChill Rules</span>
+            <span class="end-subnav-desc">No water placing, 2%/10s Oxygen, Beacon refill, Infestation &amp; Prep Checklist.</span>
+          </a>
+          <a href="/en/stellarity.html" class="end-subnav-card">
+            <span class="end-subnav-label">Page 2 · Mechanics &amp; Gear</span>
+            <span class="end-subnav-title">Stellarity Wiki</span>
+            <span class="end-subnav-desc">23 Biomes, Altar crafting, Breath Cauldron, Bosses &amp; Item Recipe Cards.</span>
+          </a>
+          <a href="/en/nullscape.html" class="end-subnav-card">
+            <span class="end-subnav-label">Page 3 · Worldgen</span>
+            <span class="end-subnav-title">Nullscape Terrain</span>
+            <span class="end-subnav-desc">384-block height (Y=-64 to 320), Wormhole Island, 4 Biomes &amp; Meteor Geodes.</span>
+          </a>
+        </nav>
+
+        <!-- 1. Two Dedicated Sub-Guides -->
+        <section id="portal-pages">
+          <h2>
+            <span>1. Two Dedicated Reference Pages: Stellarity &amp; Nullscape</span>
+          </h2>
+          <p>
+            Instead of cramming 27 biomes and over 35 custom crafting recipes onto one huge page, the documentation is split into two focused references with official author screenshots:
+          </p>
+
+          <div class="scenery-grid">
+            <!-- Portal 1: Stellarity -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://cdn.modrinth.com/data/bZgeDzN8/images/e352acc6e3ae3b8259b5c27553e00400c2c17b94.png" alt="Stellarity Guide: 23 Biomes, Bosses, and Custom Crafting Recipes" loading="lazy">
+                <span class="scenery-tag">Guide 1 · kohara &amp; Prismatic Shards</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Stellarity: 23 Biomes, Bosses &amp; Crafting</h3>
+                  <span class="mechanic-badge badge-void">32+ Recipe Cards</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  Details on all 23 biomes (<em>The Hallow, Prismarine Forest, Frozen Spikes...</em>), Trial End Cities with Creative Shock, the Altar of The Accursed, Breath Cauldron crafting, Void Fishing, Empress of Light, and full armor/weapon/spellbook recipes.
+                </p>
+                <div style="margin-top: 10px;">
+                  <a href="/en/stellarity.html" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">Open Stellarity Guide &amp; Recipes →</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Portal 2: Nullscape -->
+            <figure class="scenery-frame">
+              <div class="scenery-img-wrap">
+                <img src="https://static.wikitide.net/stardustlabswiki/d/dd/Crystal_Peaks_%28Cero%29.png" alt="Nullscape Guide: 384-Block Terrain and 4 Biomes" loading="lazy">
+                <span class="scenery-tag">Guide 2 · Starmute &amp; Stardust Labs</span>
+              </div>
+              <figcaption class="scenery-caption">
+                <div class="scenery-caption-header">
+                  <h3 class="scenery-caption-title">Nullscape: 384-Block Terrain &amp; 4 Biomes</h3>
+                  <span class="mechanic-badge badge-stellar">Y = -64 to 320</span>
+                </div>
+                <p class="scenery-caption-desc">
+                  384-block vertical worldgen, the Wormhole central island, 4 signature biomes (<em>Crystal Peaks, Shadowlands, Void Barrens, The Infestation</em>), ore-filled Meteor Geodes, Voltaic Heaps, and Crashed End Ships.
+                </p>
+                <div style="margin-top: 10px;">
+                  <a href="/en/nullscape.html" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">Open Nullscape Terrain Guide →</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 2. 4 LunarChill Survival Rules -->
+        <section id="survival-rules">
+          <h2>
+            <span>2. Four Custom End Survival Rules on LunarChill</span>
+          </h2>
+          <p>
+            On top of the two datapacks, LunarChill enforces 4 server-wide survival rules inside The End:
+          </p>
+
+          <div class="lunar-card deep-card" style="border-color: #ef4444;">
+            <div class="deep-card-header">
+              <h3>1. No Water Placing in The End</h3>
+              <span class="mechanic-badge badge-danger">Water Bucket Disabled</span>
+            </div>
+            <div class="deep-card-content">
+              <p>
+                Water buckets are completely blocked inside The End. You cannot place water to scale cliffs, fend off Endermen, or perform water-bucket MLG fall saves.
+              </p>
+              <div class="lunar-callout callout-info" style="margin-top: 10px;">
+                <strong>Alternative Ways to Survive Falls:</strong>
+                <ul style="margin: 6px 0 0 16px;">
+                  <li><strong>Potion of Slow Falling:</strong> Keep one on your hotbar when raiding End Cities or climbing high peaks.</li>
+                  <li><strong>Book of Updraft / Ender Pearl / Prismatic Pearl:</strong> Slow your descent or teleport onto solid ground before hitting the island.</li>
+                  <li><strong>Slime Block / Hay Bale / Cobweb / Wind Charge:</strong> Place or fire beneath your feet right before landing.</li>
+                  <li><strong>Shulker Armor Set:</strong> Wearing all 4 pieces grants full immunity to Shulker Levitation shots.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lunar-card deep-card" style="border-color: #f59e0b; margin-top: 16px;">
+            <div class="deep-card-header">
+              <h3>2. Infestation Effect (Silverfish Spawn on Hit)</h3>
+              <span class="mechanic-badge badge-warning">Environmental Hazard</span>
+            </div>
+            <div class="deep-card-content">
+              <ul>
+                <li><strong>How it triggers:</strong> While in The End, players carry the <strong>Infestation</strong> effect. Whenever you take damage (from mobs, Shulker bullets, or fall damage), <strong>Silverfish</strong> have a chance to spawn right at your feet.</li>
+                <li><strong>Void Knockback Risk:</strong> Silverfish bites deal constant knockback. Standing near island edges or Wormhole cracks can easily get you knocked straight into the Void below Y &lt; -64.</li>
+                <li><strong>Zero Experience (0 EXP):</strong> Silverfish spawned by Infestation and natural Sculk blocks in <em>nullscape:infestation</em> drop 0 EXP.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lunar-card deep-card" style="border-color: #38bdf8; margin-top: 16px;">
+            <div class="deep-card-header">
+              <h3>3. Oxygen Drain (2% / 10 Seconds) &amp; Beacon Refill</h3>
+              <span class="mechanic-badge badge-stellar">Oxygen System</span>
+            </div>
+            <div class="deep-card-content">
+              <p>
+                In The End, your Oxygen bar drains <strong>2% every 10 seconds</strong> (reaching 0% after 8 minutes 20 seconds, at which point suffocation damage begins).
+              </p>
+              <div class="lunar-callout callout-stellar" style="margin-top: 10px;">
+                <strong>How to Refill Oxygen (Hold a Beacon in Main Hand):</strong><br>
+                Holding a <strong>Beacon in your main hand</strong> continuously restores Oxygen for you and nearby players. Have one team member carry a Beacon or pause in a mob-free biome (<strong>Void Barrens</strong>) to top up everyone’s air.
+              </div>
+            </div>
+          </div>
+
+          <div class="lunar-card deep-card" style="margin-top: 16px;">
+            <div class="deep-card-header">
+              <h3>4. 60-Min DeathChest, Void Totem Save &amp; Keep-Inventory Runes</h3>
+              <span class="mechanic-badge badge-success">Death Protection</span>
+            </div>
+            <div class="deep-card-content">
+              <ul>
+                <li><strong>60-Minute DeathChest:</strong> Dying on solid land stores your items in a protected DeathChest for <strong>60 minutes</strong> and prints the coordinates in chat.</li>
+                <li><strong>Totem of Undying Void Rescue (Stellarity):</strong> If you fall into the Void (Y &lt; -64) while holding a <strong>Totem of Undying</strong>, the Totem triggers and teleports you <strong>200 blocks upward</strong> with Slow Falling.</li>
+                <li><strong>Keep-Inventory Runes:</strong> Keeping a Rune in your inventory saves 100% of your items and EXP levels even if you fall into the Void without a Totem.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Stellarity Summary -->
+        <section id="stellarity-summary">
+          <h2>
+            <span>3. Stellarity Datapack Summary</span>
+          </h2>
+          <p>
+            <strong>Stellarity</strong> (by <em>kohara &amp; Prismatic Shards</em>) overhauls End structures, bosses, and endgame gear (see full details in the <a href="/en/stellarity.html">Stellarity Guide</a>):
+          </p>
+
+          <div class="biome-grid">
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>23 Biomes &amp; The Hallow</h4>
+                <span class="mechanic-badge badge-hallow">4 Climate Zones</span>
+              </div>
+              <div class="biome-card-content">
+                Grouped across 4 temperature bands from icy <em>Frozen Spikes</em>, volcanic <em>Fiery Hills</em>, and <em>Prismarine Forest</em> to <em>The Hallow</em> (spawns only Pixies &amp; Allays; tossing Iron Blocks into pink Hallow water transmutes them into 2 <em>Hallowed Ingots</em>).
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Trial End Cities &amp; Creative Shock</h4>
+                <span class="mechanic-badge badge-void">3 Vault Keys</span>
+              </div>
+              <div class="biome-card-content">
+                End City towers house a <em>Protective End Crystal</em> inflicting <strong>Creative Shock</strong> (blocks placing and breaking blocks without slowing melee swings, cannot be cleared with milk). Break the crystal to lift the lock and turn it into a loot chest. Clear Trial Spawners for <strong>Purpur</strong>, <strong>Gilded Purpur</strong>, and <strong>Winged Keys</strong>.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Altar &amp; Breath Cauldron</h4>
+                <span class="mechanic-badge badge-stellar">Custom Crafting</span>
+              </div>
+              <div class="biome-card-content">
+                Drop materials onto the <strong>Altar of The Accursed</strong> on the main island to forge armor and weapons (preserving existing enchantments) or dye Elytra trails. Pour <em>Dragon's Breath</em> into a water Cauldron to cook <em>Phở, Shepherd's Pie, Sushi</em>, and brew 12 custom potions.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Void Fishing &amp; 2 Bosses</h4>
+                <span class="mechanic-badge badge-danger-alt">Jean &amp; Empress</span>
+              </div>
+              <div class="biome-card-content">
+                Cast a fishing rod directly into the Void to catch 12 custom fish (including <strong>Crystal Heartfish</strong> for up to <strong>+5 permanent Hearts</strong>) and 3 treasure tiers. Fight the reworked Ender Dragon (invulnerable while End Crystals stand) and <strong>Empress of Light</strong> at the <em>Chapel of Light</em>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Nullscape Summary -->
+        <section id="nullscape-summary">
+          <h2>
+            <span>4. Nullscape 384-Block Terrain Summary</span>
+          </h2>
+          <p>
+            <strong>Nullscape 2.0</strong> (by <em>Starmute &amp; Stardust Labs</em>) expands The End’s vertical range from Y = -64 to Y = 320 (see full details in the <a href="/en/nullscape.html">Nullscape Guide</a>):
+          </p>
+
+          <div class="biome-grid">
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Crystal Peaks</h4>
+                <span class="mechanic-badge badge-purple">Amethyst Mountains</span>
+              </div>
+              <div class="biome-card-content">
+                Blackstone, Smooth Basalt, and Crying Obsidian peaks dotted with <em>Blocks of Amethyst</em> (Amethyst blocks here have a 1/8 = 12.5% drop rate when mined).
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Shadowlands</h4>
+                <span class="mechanic-badge badge-info">Dragon Bones &amp; Phantoms</span>
+              </div>
+              <div class="biome-card-content">
+                Barren Dead Coral terrain scattered with floating Bone Block <strong>Dragon Skeletons</strong>. Phantoms spawn naturally here.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>Void Barrens</h4>
+                <span class="mechanic-badge badge-stellar">0-Mob Safe Zone</span>
+              </div>
+              <div class="biome-card-content">
+                Blackstone and Obsidian ridges where <strong>no monsters spawn naturally</strong>, making it ideal for resting and recharging Oxygen with a Beacon.
+              </div>
+            </div>
+
+            <div class="biome-card">
+              <div class="biome-card-header">
+                <h4>The Infestation &amp; Meteor Geodes</h4>
+                <span class="mechanic-badge badge-warning">Sculk &amp; Crashed Ships</span>
+              </div>
+              <div class="biome-card-content">
+                Sculk-covered islands (0 EXP on break), Obsidian spikes, Endermites, and <strong>Crashed End Ships</strong>, plus hollow mineral-bearing Meteor Geodes around small outer islands.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Featured Recipes -->
+        <section id="featured-recipes">
+          <h2>
+            <span>5. Four Featured Recipes at the Altar of The Accursed</span>
+          </h2>
+          <p>
+            How Altar crafting works: after defeating the Ender Dragon, drop (<code>Q</code>) the exact ingredients onto the <strong>Altar of The Accursed</strong> on the main island. All 52+ armor, weapon, spellbook, key, and cauldron recipes are listed on the <a href="/en/stellarity.html#recipe-armors">Stellarity Wiki page</a>.
+          </p>
+
+          <div class="item-recipe-grid">
+            <!-- Featured 1: Shulker Armor -->
+            <article class="item-recipe-card">
+              <div class="item-recipe-top">
+                <div class="item-sprite-box armor-sprite-box">
+                  <img src="https://raw.githubusercontent.com/Void-Realms/Stellarity/master/mkdocs/docs/assets/armor/shulker/full.png" alt="Shulker Armor Set" loading="lazy">
+                </div>
+                <div class="item-meta">
+                  <div class="item-meta-header">
+                    <h3 class="item-meta-title">Shulker Armor</h3>
+                    <span class="mechanic-badge badge-void">Levitation Immunity</span>
+                  </div>
+                  <div class="item-stats-line">Armor: 24 · Toughness: 16 · -20% Damage Taken</div>
+                  <p class="item-effect-desc">
+                    Wearing all 4 pieces grants <strong>full immunity to Levitation and Wither</strong>, permanent Resistance I, and a 33% chance to fire 3 homing Shulker bullets back at attackers.
+                  </p>
+                </div>
+              </div>
+              <div class="recipe-frame-box">
+                <div class="recipe-station-header">
+                  <span>Station: Altar of The Accursed</span>
+                  <span>Keeps Enchantments</span>
+                </div>
+                <div class="recipe-ingredients">
+                  <span class="recipe-ing">1x Netherite Armor Piece</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">1x Enderite Template</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">4x Shulker Shell</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 2: Tamaris -->
+            <article class="item-recipe-card">
+              <div class="item-recipe-top">
+                <div class="item-sprite-box">
+                  <img src="https://raw.githubusercontent.com/Void-Realms/Stellarity/master/mkdocs/docs/assets/items/tamaris.png" alt="Tamaris Sword" loading="lazy">
+                </div>
+                <div class="item-meta">
+                  <div class="item-meta-header">
+                    <h3 class="item-meta-title">Tamaris</h3>
+                    <span class="mechanic-badge badge-danger-alt">Executes Below 25% HP</span>
+                  </div>
+                  <div class="item-stats-line">Damage: 6 · Attack Speed: 1.4 · Dark Decay</div>
+                  <p class="item-effect-desc">
+                    Hits inflict <em>Dark Decay</em> bleed bypassing 80% armor. Hold <strong>Shift</strong> to blink to targets below 25% HP (10% for Bosses/Wardens) within 16m and execute them instantly.
+                  </p>
+                </div>
+              </div>
+              <div class="recipe-frame-box">
+                <div class="recipe-station-header">
+                  <span>Station: Altar of The Accursed / Dragon Drop</span>
+                  <span>Keeps Enchantments</span>
+                </div>
+                <div class="recipe-ingredients">
+                  <span class="recipe-ing">1x Netherite Sword</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">1x Enderite Template</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">8x Enderite Shard</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">1x Wither Skull</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 3: Spectral Fury -->
+            <article class="item-recipe-card">
+              <div class="item-recipe-top">
+                <div class="item-sprite-box">
+                  <img src="/assets/images/weapons/spectral_fury.png" alt="Spectral Fury Bow" loading="lazy">
+                </div>
+                <div class="item-meta">
+                  <div class="item-meta-header">
+                    <h3 class="item-meta-title">Spectral Fury</h3>
+                    <span class="mechanic-badge badge-void">Homing Wisps</span>
+                  </div>
+                  <div class="item-stats-line">Durability: 636 · Damage: 8 – 12.5 · Hold Draw for Wisps</div>
+                  <p class="item-effect-desc">
+                    Upgraded soul bow from Sharanga. Firing Spectral Arrows drawn for over 1.5s summons homing Wisps that chase targets and pierce up to 3 mobs in a row.
+                  </p>
+                </div>
+              </div>
+              <div class="recipe-frame-box">
+                <div class="recipe-station-header">
+                  <span>Station: Altar of The Accursed</span>
+                  <span>Soul Bow v6</span>
+                </div>
+                <div class="recipe-ingredients">
+                  <span class="recipe-ing">1x Sharanga</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">1x Enderite Template</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">1x Chorus Plating</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">8x Starlight Soot</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 4: Book of Conveyance -->
+            <article class="item-recipe-card">
+              <div class="item-recipe-top">
+                <div class="item-sprite-box">
+                  <img src="https://raw.githubusercontent.com/Void-Realms/Stellarity/master/mkdocs/docs/assets/items/book_of_conveyance.png" alt="Book of Conveyance" loading="lazy">
+                </div>
+                <div class="item-meta">
+                  <div class="item-meta-header">
+                    <h3 class="item-meta-title">Book of Conveyance</h3>
+                    <span class="mechanic-badge badge-info">Zero-Damage Blink</span>
+                  </div>
+                  <div class="item-stats-line">Cooldown: 16s · Steer Beam With Crosshair</div>
+                  <p class="item-effect-desc">
+                    Right-click to fire a guided beam for 3 seconds and teleport directly to the first block it hits, taking zero pearl damage.
+                  </p>
+                </div>
+              </div>
+              <div class="recipe-frame-box">
+                <div class="recipe-station-header">
+                  <span>Source: Altar / Stronghold Evoker / End Village</span>
+                  <span>Spellbook</span>
+                </div>
+                <div class="recipe-ingredients">
+                  <span class="recipe-ing">1x Book</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">16x Ender Pearl</span>
+                  <span class="recipe-plus">+</span>
+                  <span class="recipe-ing">32x Enderite Shard</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Gear Checklist -->
+        <section id="gear-checklist">
+          <h2>
+            <span>6. End Expedition Prep Checklist</span>
+          </h2>
+          <p>
+            Double-check all 8 essentials before jumping through the End Portal:
+          </p>
+
+          <div class="checklist-grid">
+            <div class="checklist-item">
+              <strong>1. Beacon</strong>
+              <p>Hold it in your Main Hand to refill Oxygen for yourself and nearby teammates so you don’t suffocate from the 2%/10s air drain.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>2. Slow Falling &amp; Book of Updraft</strong>
+              <p>Bring 3–5 Slow Falling (4:00) potions or a Book of Updraft to replace water buckets when hit by Shulker Levitation.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>3. Ender Pearls / Prismatic Pearl</strong>
+              <p>Carry 16–32 Ender Pearls to save yourself from Wormhole fissures or jump between outer islands.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>4. Totem of Undying &amp; Keep-Inventory Rune</strong>
+              <p>Hold a Totem in hand to get launched back up 200 blocks if you fall into the Void. Keep a Rune in your bag to save 100% of your gear on death.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>5. Protection IV Armor &amp; Feather Falling IV Boots</strong>
+              <p>Reduces impact damage before you get an Elytra and serves as the base piece for upgrading into Hallowed, Shulker, or Champion armor.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>6. Sharanga Bow</strong>
+              <p>Defeat Illusioners inside Overworld Strongholds for Sharanga (fires straight arrows unaffected by gravity), making End Crystal sniping easy.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>7. Cauldron &amp; Empty Glass Bottles</strong>
+              <p>Bring 16–32 Glass Bottles to scoop Dragon’s Breath during the fight for Breath Cauldron cooking and potion brewing.</p>
+            </div>
+
+            <div class="checklist-item">
+              <strong>8. Anvil &amp; Phantom Membranes</strong>
+              <p>Because villagers don’t sell Mending, farm Phantoms in the Shadowlands biome to repair your Elytra on an Anvil.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Credits & Sources -->
+        <section id="attribution">
+          <h2>
+            <span>7. Credits &amp; Official Data Sources</span>
+          </h2>
+          <p>
+            All mechanics, recipes, and screenshots across the 3 End reference pages come from the official repositories and wikis of both projects:
+          </p>
+
+          <div class="attribution-card">
+            <h3>1. Stellarity (kohara &amp; Prismatic Shards / Void Realms)</h3>
+            <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
+              Lead creator: <strong>kohara</strong> with <strong>Prismatic Shards / Void Realms</strong>. Scenery screenshots by <strong>Dat1Mexican, Opliz, kohara, BananaKingXO</strong>; project icon by <strong>MidasDaEpik</strong>.
+            </p>
+            <div class="attribution-links">
+              <a href="https://modrinth.com/datapack/stellarity" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">Stellarity on Modrinth</a>
+              <a href="https://github.com/Void-Realms/Stellarity" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">GitHub Void-Realms</a>
+              <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">Prismatic Shards Wiki</a>
+              <a href="/en/stellarity.html" class="attribution-link-btn" style="border-color: #c084fc; color: #e9d5ff;">Open Stellarity Wiki Page →</a>
+            </div>
+          </div>
+
+          <div class="attribution-card" style="margin-top: 16px;">
+            <h3>2. Nullscape (Starmute &amp; Stardust Labs)</h3>
+            <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
+              Author: <strong>Starmute</strong> of <strong>Stardust Labs</strong>, released under the <em>Stardust Labs License</em>. Terrain screenshots by <strong>Stardust Labs, Cero, Tera</strong>.
+            </p>
+            <div class="attribution-links">
+              <a href="https://modrinth.com/datapack/nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">Nullscape on Modrinth</a>
+              <a href="https://github.com/Stardust-Labs-MC/Nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">GitHub Stardust-Labs</a>
+              <a href="https://stardustlabs.miraheze.org/wiki/Nullscape" target="_blank" rel="noopener noreferrer" class="attribution-link-btn">Stardust Labs Wiki</a>
+              <a href="/en/nullscape.html" class="attribution-link-btn" style="border-color: #38bdf8; color: #bae6fd;">Open Nullscape Terrain Page →</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="brand-link">
+            <img src="/assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="32" height="32">
+            <span class="brand-name">LunarChill</span>
+          </div>
+          <p class="footer-desc">
+            A calm, fair, zero pay-to-win Minecraft survival server for players everywhere.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/en/index.html">Home</a></li>
+            <li><a href="/en/guide.html">Starter Guide</a></li>
+            <li><a href="/en/advanced-guide.html">Advanced Guide</a></li>
+            <li><a href="/en/the-end.html">The End Overview</a></li>
+            <li><a href="/en/stellarity.html">Stellarity Wiki</a></li>
+            <li><a href="/en/nullscape.html">Nullscape Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord Server</a></li>
+            <li><a href="/en/towns.html">Towns Directory</a></li>
+            <li><a href="/en/gallery.html">Photo Gallery</a></li>
+            <li><a href="/en/rules.html">Server Rules</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2024 - 2026 <strong>LunarChill.Club</strong>. Not affiliated with Mojang AB or Microsoft. Stellarity &copy; kohara / Prismatic Shards; Nullscape &copy; Starmute / Stardust Labs.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="/assets/js/main.js?v=20261127-1"></script>
+
+</body>
+</html>

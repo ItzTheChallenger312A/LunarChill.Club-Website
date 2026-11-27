@@ -3,7 +3,8 @@
  * Quản lý vòng đời 5 trạng thái độc lập cho PC (Java) và PE (Bedrock)
  * Tuân thủ AC-01.1, AC-01.2 (Dynamic Cache theo expires_at thực tế) & AC-01.3
  */
-import { CONFIG } from './config.js?v=20261111-5';
+import { CONFIG } from './config.js?v=20261127-1';
+import { t } from './i18n.js?v=20261127-1';
 
 export class StatusService {
   constructor(elements) {
@@ -29,11 +30,13 @@ export class StatusService {
       this.text.style.fontVariantNumeric = 'tabular-nums';
     }
 
+    const labels = t('status');
+
     if (CONFIG.FORCE_MAINTENANCE) {
-      this.renderState('maintenance', 'Đang bảo trì (BQT)');
+      this.renderState('maintenance', labels.maintenancePill);
       if (this.playersOnlineEl) this.playersOnlineEl.textContent = '0';
-      if (this.javaStatusEl) this.javaStatusEl.textContent = 'Đang bảo trì';
-      if (this.bedrockStatusEl) this.bedrockStatusEl.textContent = 'Đang bảo trì';
+      if (this.javaStatusEl) this.javaStatusEl.textContent = labels.maintenanceNode;
+      if (this.bedrockStatusEl) this.bedrockStatusEl.textContent = labels.maintenanceNode;
       if (this.checkedTimeEl) this.checkedTimeEl.textContent = this.formatNowTimestamp();
       return;
     }
@@ -52,7 +55,7 @@ export class StatusService {
     }
 
     // 2. State Checking khi cần gọi API
-    this.renderState('checking', 'Đang kiểm tra…');
+    this.renderState('checking', labels.checking);
 
     const javaPromise = javaData !== null
       ? Promise.resolve({ platform: 'java', status: 'ok', data: javaData })
@@ -196,6 +199,7 @@ export class StatusService {
   }
 
   applyCombinedStatus(javaRes, bedrockRes) {
+    const labels = t('status');
     const javaValid = javaRes?.status === 'ok' && typeof javaRes.data?.online === 'boolean';
     const bedrockValid = bedrockRes?.status === 'ok' && typeof bedrockRes.data?.online === 'boolean';
 
@@ -212,26 +216,26 @@ export class StatusService {
     // Cập nhật trạng thái riêng cho từng cổng (Node Cards)
     if (this.javaStatusEl && this.javaIconEl) {
       if (javaOnline) {
-        this.javaStatusEl.textContent = 'Đang hoạt động';
+        this.javaStatusEl.textContent = labels.online;
         this.javaIconEl.className = 'node-icon-box online';
       } else if (javaError) {
-        this.javaStatusEl.textContent = 'Không thể kiểm tra';
+        this.javaStatusEl.textContent = labels.unable;
         this.javaIconEl.className = 'node-icon-box unable';
       } else {
-        this.javaStatusEl.textContent = 'Ngoại tuyến';
+        this.javaStatusEl.textContent = labels.offline;
         this.javaIconEl.className = 'node-icon-box offline';
       }
     }
 
     if (this.bedrockStatusEl && this.bedrockIconEl) {
       if (bedrockOnline) {
-        this.bedrockStatusEl.textContent = 'Đang hoạt động';
+        this.bedrockStatusEl.textContent = labels.online;
         this.bedrockIconEl.className = 'node-icon-box online';
       } else if (bedrockError) {
-        this.bedrockStatusEl.textContent = 'Không thể kiểm tra';
+        this.bedrockStatusEl.textContent = labels.unable;
         this.bedrockIconEl.className = 'node-icon-box unable';
       } else {
-        this.bedrockStatusEl.textContent = 'Ngoại tuyến';
+        this.bedrockStatusEl.textContent = labels.offline;
         this.bedrockIconEl.className = 'node-icon-box offline';
       }
     }
@@ -268,36 +272,36 @@ export class StatusService {
 
     // 1. Cả hai nền tảng đều Online
     if (javaOnline && bedrockOnline) {
-      this.renderState('online', 'Đang hoạt động');
+      this.renderState('online', labels.online);
       return;
     }
 
     // 2. PC Online, PE gặp lỗi hoặc Offline
     if (javaOnline) {
-      this.renderState('online', 'Bản PC đang hoạt động');
+      this.renderState('online', labels.pcOnline);
       return;
     }
 
     // 3. PE Online, PC gặp lỗi hoặc Offline
     if (bedrockOnline) {
-      this.renderState('online', 'Bản PE đang hoạt động');
+      this.renderState('online', labels.peOnline);
       return;
     }
 
     // 4. Cả hai kết nối API đều lỗi/timeout -> Unable to retrieve status
     if (javaError && bedrockError) {
-      this.renderState('unable', 'Không thể kiểm tra');
+      this.renderState('unable', labels.unableSummary);
       return;
     }
 
     // 5. Một bên lỗi mạng, một bên phản hồi online: false
     if ((javaError && !bedrockOnline) || (bedrockError && !javaOnline)) {
-      this.renderState('unable', 'Đang cập nhật');
+      this.renderState('unable', labels.updating);
       return;
     }
 
     // 6. Cả hai đều xác nhận online: false
-    this.renderState('offline', 'Máy chủ ngoại tuyến');
+    this.renderState('offline', labels.offlineSummary);
   }
 
   renderState(state, text) {

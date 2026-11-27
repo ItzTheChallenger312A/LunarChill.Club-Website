@@ -6,6 +6,10 @@
   <title>Chính sách Bảo mật - LunarChill 🌙</title>
   <meta name="description" content="Chính sách bảo vệ dữ liệu cá nhân của LunarChill, tuân thủ Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.">
   <link rel="canonical" href="https://LunarChill.club/privacy">
+  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/privacy">
+  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/privacy">
+  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/privacy">
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
@@ -16,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/pages/legal.css?v=20261111-5">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/pages/legal.css?v=20261127-1">
 </head>
 <body>
 
@@ -43,6 +47,11 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+        </div>
         <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
           Sao chép IP Server
         </button>
@@ -95,7 +104,7 @@
 
         <h2>2. Các Luồng Dữ liệu Thực tế Được Xử lý</h2>
         <ul>
-          <li><strong>Tại Website tĩnh (LunarChill.club):</strong> Website hoàn toàn <em>không yêu cầu đăng ký tài khoản</em>, không có biểu mẫu thu thập họ tên, số điện thoại hay email cá nhân và không sử dụng cookie theo dõi quảng cáo. Website chỉ sử dụng bộ nhớ phiên <code>sessionStorage</code> trên trình duyệt của bạn để lưu tạm kết quả truy vấn trạng thái máy chủ trong thời gian hiệu lực của gói tin API nhằm hạn chế gửi yêu cầu lặp lại.</li>
+          <li><strong>Tại Website tĩnh (LunarChill.club):</strong> Website hoàn toàn <em>không yêu cầu đăng ký tài khoản</em>, không có biểu mẫu thu thập họ tên, số điện thoại hay email cá nhân và không sử dụng cookie theo dõi quảng cáo. Website chỉ sử dụng bộ nhớ phiên <code>sessionStorage</code> trên trình duyệt của bạn để lưu tạm kết quả truy vấn trạng thái máy chủ trong thời gian hiệu lực của gói tin API nhằm hạn chế gửi yêu cầu lặp lại, và sử dụng <code>localStorage</code> cục bộ trên trình duyệt để ghi nhớ tùy chọn ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) mà bạn đã chọn.</li>
           <li><strong>Tại Tầng Hạ tầng mạng &amp; Hosting:</strong> Dịch vụ lưu trữ Vercel Inc. có thể ghi nhận nhật ký kỹ thuật cơ bản (Địa chỉ IP mạng công khai, loại trình duyệt User-Agent) theo tiêu chuẩn bảo mật Edge Network toàn cầu nhằm mục đích phòng chống tấn công từ chối dịch vụ (DDoS) và phân phối nội dung tĩnh.</li>
           <li><strong>Tại Dịch vụ Phông chữ &amp; API Trạng thái (Truy vấn trực tiếp từ trình duyệt):</strong> Khi trình duyệt tải trang, trình duyệt sẽ tạo kết nối HTTP tiêu chuẩn tới máy chủ <strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) để tải phông chữ hiển thị và tới <strong>mcstatus.io</strong> (<code>api.mcstatus.io</code>) để lấy trạng thái hoạt động của máy chủ. Trong quá trình kết nối mạng tiêu chuẩn, các dịch vụ này nhận được địa chỉ IP công khai và chuỗi nhận diện trình duyệt (User-Agent) của thiết bị truy cập.</li>
           <li><strong>Tại Máy chủ Trò chơi Minecraft:</strong> Khi kết nối vào game, máy chủ ghi nhận Tên nhân vật (In-Game Name), mã định danh UUID của tài khoản Minecraft và địa chỉ IP kết nối phục vụ việc lưu trữ tọa độ công trình, túi đồ và quản trị an toàn (nhật ký CoreProtect phòng chống phá hoại).</li>
@@ -122,6 +131,7 @@
         <h2>5. Thời hạn Lưu trữ Dữ liệu</h2>
         <ul>
           <li>Dữ liệu phiên trình duyệt web (<code>sessionStorage</code>): Chỉ tồn tại trong thời hạn hiệu lực ngắn của bộ nhớ đệm trạng thái và tự động xóa ngay khi bạn đóng tab hoặc đóng trình duyệt.</li>
+          <li>Tùy chọn ngôn ngữ trên trình duyệt (<code>localStorage</code>): Được lưu cục bộ hoàn toàn trên thiết bị của bạn để giữ ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) cho các lần truy cập sau, không gửi dữ liệu theo dõi ra ngoài và tồn tại cho tới khi bạn đổi ngôn ngữ hoặc xóa dữ liệu trình duyệt.</li>
           <li>Dữ liệu tiến trình chơi game in-game: Lưu trữ xuyên suốt chu kỳ mùa chơi (Season) và sao lưu định kỳ vì mục đích bảo vệ tài sản của người chơi.</li>
         </ul>
 
@@ -183,6 +193,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/main.js?v=20261111-5"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
  * LunarChill Clipboard Module (clipboard.js)
  * Xử lý 1-Click Copy IP với kiểm tra kết quả thực tế và Toast feedback an toàn (XSS-safe)
  */
+import { t } from './i18n.js?v=20261127-1';
+
 export function copyToClipboard(text, onSuccess, onFailure) {
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text)
@@ -45,7 +47,7 @@ function executeFallback(text, onSuccess, onFailure) {
     if (onFailure) {
       onFailure(text);
     } else {
-      showToast(`Không thể tự động sao chép. Hãy copy thủ công: ${text}`, 'error');
+      showToast(t('copyError', text), 'error');
     }
   }
 }

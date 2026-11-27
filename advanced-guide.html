@@ -6,6 +6,10 @@
   <title>Hướng dẫn Chi tiết &amp; Tính năng Chuyên sâu - LunarChill 🌙</title>
   <meta name="description" content="Hướng dẫn chi tiết các cơ chế sinh tồn tại LunarChill: khai khoáng Y<=0, thanh oxy & nước, đại tu The End & Nether, kinh tế biến động, ngọc Rune và Towny GUI.">
   <link rel="canonical" href="https://LunarChill.club/advanced-guide">
+  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/advanced-guide">
+  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/advanced-guide">
+  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/advanced-guide">
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
@@ -28,11 +32,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261111-5">
-  <link rel="stylesheet" href="assets/css/pages/advanced-guide.css?v=20261111-5">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/pages/advanced-guide.css?v=20261127-1">
 </head>
 <body>
 
@@ -55,6 +59,11 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+          <span class="lang-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
+          <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+        </div>
         <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
           Sao chép IP Server
         </button>
@@ -674,6 +683,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/main.js?v=20261111-5"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
 </body>
 </html>
