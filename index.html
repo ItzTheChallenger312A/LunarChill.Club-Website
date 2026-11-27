@@ -6,10 +6,7 @@
   <title>LunarChill - Chill thôi, đừng có vội.</title>
   <meta name="description" content="Website chính thức của máy chủ Minecraft LunarChill - Nơi sinh tồn thư thái dưới ánh trăng. Hỗ trợ bản PC (Java &amp; Bedrock) và bản PE riêng (Điện thoại).">
   <link rel="canonical" href="https://LunarChill.club/">
-  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/">
-  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en">
-  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/">
-  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}var l=localStorage.getItem('lunarchill_lang');if(l==='en'){document.documentElement.classList.add('i18n-loading');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},350);}}catch(e){}})();</script>
 
   <!-- Favicon Icons -->
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -34,45 +31,45 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheets (Zero Slop) -->
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/pages/home.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=20261127-2">
 </head>
-<body>
+<body data-page="index">
 
   <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" title="LunarChill Trang chủ">
+      <a href="index.html" class="brand-link" title="LunarChill Trang chủ" data-i18n-attr="title:a1">
         <img src="assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
         <span>LunarChill</span>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link active" aria-current="page">Trang chủ</a></li>
-          <li><a href="guide.html" class="nav-link">Cẩm nang</a></li>
-          <li><a href="advanced-guide.html" class="nav-link">HD Chi tiết</a></li>
-          <li><a href="towns.html" class="nav-link">Thị trấn &amp; Ảnh</a></li>
-          <li><a href="rules.html" class="nav-link">Nội quy</a></li>
+          <li><a href="index.html" class="nav-link active" aria-current="page" data-i18n="t1">Trang chủ</a></li>
+          <li><a href="guide.html" class="nav-link" data-i18n="t2">Cẩm nang</a></li>
+          <li><a href="advanced-guide.html" class="nav-link" data-i18n="t3">HD Chi tiết</a></li>
+          <li><a href="towns.html" class="nav-link" data-i18n="t4">Thị trấn &amp; Ảnh</a></li>
+          <li><a href="rules.html" class="nav-link" data-i18n="t5">Nội quy</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi" data-i18n-attr="aria-label:a2">
           <span class="lang-slider-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
           <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java" data-i18n-attr="title:a3" data-i18n="t6">
           Sao chép IP Server
         </button>
-        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t7">
           Tham gia Discord
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-attr="aria-label:a4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -83,19 +80,19 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
-    <a href="index.html" class="mobile-nav-link" aria-current="page">Trang chủ</a>
-    <a href="guide.html" class="mobile-nav-link">Cẩm nang tân thủ</a>
-    <a href="towns.html" class="mobile-nav-link">Thị trấn (Towny)</a>
-    <a href="gallery.html" class="mobile-nav-link">Triển lãm ảnh (Gallery)</a>
-    <a href="rules.html" class="mobile-nav-link">Nội quy máy chủ</a>
+    <a href="index.html" class="mobile-nav-link" aria-current="page" data-i18n="t8">Trang chủ</a>
+    <a href="guide.html" class="mobile-nav-link" data-i18n="t9">Cẩm nang tân thủ</a>
+    <a href="towns.html" class="mobile-nav-link" data-i18n="t10">Thị trấn (Towny)</a>
+    <a href="gallery.html" class="mobile-nav-link" data-i18n="t11">Triển lãm ảnh (Gallery)</a>
+    <a href="rules.html" class="mobile-nav-link" data-i18n="t12">Nội quy máy chủ</a>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc" data-i18n-html="h1">
         Sao chép IP PC (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
       </button>
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe" data-i18n-html="h2">
         Sao chép Host PE (Điện thoại): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
       </button>
-      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t13">
         Tham gia Discord
       </a>
     </div>
@@ -117,23 +114,23 @@
         <!-- Top / Center Content -->
         <div class="hero-center-content">
           <div class="hero-logo-wrap">
-            <img src="assets/images/logo.webp" alt="Huy hiệu LunarChill" class="hero-logo-badge" width="130" height="130" fetchpriority="high">
+            <img src="assets/images/logo.webp" alt="Huy hiệu LunarChill" class="hero-logo-badge" width="130" height="130" fetchpriority="high" data-i18n-attr="alt:a5">
             <span class="section-tag">Cosmic Sanctuary</span>
           </div>
 
-          <h1 class="hero-title">Chill thôi, đừng có vội.</h1>
-          <p class="hero-subtitle-en">Just chill, don’t rush.</p>
+          <h1 class="hero-title" data-i18n="t14">Chill thôi, đừng có vội.</h1>
+          <p class="hero-subtitle-en" data-i18n="t15">Just chill, don’t rush.</p>
 
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="t16">
             Thế giới sinh tồn Minecraft thanh bình, ấm cúng và phi thương mại. Nơi bạn cùng bạn bè dựng nhà, xây thị trấn và thong thả ngắm sao đêm sau những giờ học tập, làm việc mệt mỏi.
           </p>
 
           <!-- Core Badges / Highlights -->
           <div class="hero-badges">
-            <span class="hero-badge-pill">
+            <span class="hero-badge-pill" data-i18n-html="h3">
               <span class="badge-dot" aria-hidden="true">✦</span> Không áp lực cày cuốc &amp; No P2W
             </span>
-            <span class="hero-badge-pill">
+            <span class="hero-badge-pill" data-i18n-html="h4">
               <span class="badge-dot" aria-hidden="true">✦</span> Hỗ trợ bản PC (Java &amp; Bedrock) lẫn bản PE riêng (Điện thoại)
             </span>
           </div>
@@ -141,13 +138,13 @@
           <!-- CTA Actions -->
           <div class="hero-cta-group">
             <a href="#server-portal" class="btn btn-primary">
-              <span>Lấy IP kết nối ngay</span>
+              <span data-i18n="t17">Lấy IP kết nối ngay</span>
             </a>
             <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-secondary">
-              <span>Tham gia Discord</span>
+              <span data-i18n="t18">Tham gia Discord</span>
             </a>
             <a href="guide.html" class="btn btn-secondary">
-              <span>Cẩm nang tân thủ</span>
+              <span data-i18n="t19">Cẩm nang tân thủ</span>
             </a>
           </div>
         </div>
@@ -155,7 +152,7 @@
       </div>
 
       <!-- Video Attribution Credit (Bottom-Right of Hero frame) -->
-      <div class="hero-video-credit" aria-label="Nguồn video nền" data-credits>
+      <div class="hero-video-credit" aria-label="Nguồn video nền" data-credits data-i18n-attr="aria-label:a6">
         <span class="credit-sparkle" aria-hidden="true">✦</span>
         <span class="credit-text">
           Background video: <a href="https://youtu.be/DPXs4YlNl7k" target="_blank" rel="noopener noreferrer" title="Xem video gốc trên YouTube">Ambient Worlds</a>, <em>I do not own this video</em>
@@ -172,7 +169,7 @@
           <div class="portal-top-bar">
             <div class="portal-brand-group">
               <h2 class="portal-title">LunarChill.Club</h2>
-              <p class="portal-subtitle">Bản PC (Java &amp; Bedrock) cùng bản PE riêng biệt</p>
+              <p class="portal-subtitle" data-i18n="t20">Bản PC (Java &amp; Bedrock) cùng bản PE riêng biệt</p>
             </div>
 
             <div class="portal-status-wrap">
@@ -188,13 +185,13 @@
             <div class="portal-player-metric">
               <span class="metric-online" id="portal-players-online">0</span>
               <span class="metric-max">/ <span id="portal-players-max">50</span></span>
-              <span class="metric-label">người đang chơi</span>
+              <span class="metric-label" data-i18n="t21">người đang chơi</span>
             </div>
 
             <div class="portal-version-box">
-              <span class="version-box-label">Phiên bản hỗ trợ</span>
+              <span class="version-box-label" data-i18n="t22">Phiên bản hỗ trợ</span>
               <strong class="version-box-value">
-                PC <span data-config-text="VERSION_PC">1.21.11 đến 26.3</span> / PE <span data-config-text="VERSION_PE">26.30 đến 26.51</span>
+                PC <span data-config-text="VERSION_PC">1.21.11 – 26.3</span> / PE <span data-config-text="VERSION_PE">26.30 – 26.51</span>
               </strong>
             </div>
           </div>
@@ -207,8 +204,8 @@
               <div class="pc-conn-title-group">
                 <div class="node-icon-box checking" id="java-node-icon" aria-hidden="true">✦</div>
                 <div class="pc-conn-title-wrap">
-                  <h3 class="pc-conn-title">Bản PC (Java &amp; Bedrock)</h3>
-                  <span class="pc-conn-tag">Máy chủ PC chính</span>
+                  <h3 class="pc-conn-title" data-i18n="t23">Bản PC (Java &amp; Bedrock)</h3>
+                  <span class="pc-conn-tag" data-i18n="t24">Máy chủ PC chính</span>
                 </div>
               </div>
               <div class="pc-conn-status-badge">
@@ -218,7 +215,7 @@
 
             <div class="pc-conn-address-row">
               <div class="pc-conn-ip-group">
-                <span class="pc-conn-label">Địa chỉ máy chủ:</span>
+                <span class="pc-conn-label" data-i18n="t25">Địa chỉ máy chủ:</span>
                 <div class="pc-conn-ip-display">
                   <span class="ip-domain" data-config-text="SERVER_HOST">LunarChill.club</span>
                   <span class="ip-separator">:</span>
@@ -227,19 +224,19 @@
               </div>
 
               <div class="pc-conn-actions">
-                <button type="button" class="btn btn-primary btn-copy-pc" data-action="copy-ip" data-copy-target="pc" title="Sao chép IP máy chủ PC">
+                <button type="button" class="btn btn-primary btn-copy-pc" data-action="copy-ip" data-copy-target="pc" title="Sao chép IP máy chủ PC" data-i18n-attr="title:a7">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2"/>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                   </svg>
-                  <span>Sao chép IP PC</span>
+                  <span data-i18n="t26">Sao chép IP PC</span>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Row 3.5: Phone / Bedrock PE Information Callout Note -->
-          <div class="portal-pe-note" role="note" aria-label="Thông tin kết nối cho người chơi điện thoại">
+          <div class="portal-pe-note" role="note" aria-label="Thông tin kết nối cho người chơi điện thoại" data-i18n-attr="aria-label:a8">
             <div class="pe-note-left">
               <div class="pe-note-icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -249,9 +246,9 @@
               </div>
               <div class="pe-note-content">
                 <div class="pe-note-title">
-                  <strong>Ghi chú cho người chơi Điện thoại (Minecraft PE / Bedrock):</strong>
+                  <strong data-i18n="t27">Ghi chú cho người chơi Điện thoại (Minecraft PE / Bedrock):</strong>
                 </div>
-                <p class="pe-note-text">
+                <p class="pe-note-text" data-i18n-html="h5">
                   Nhập <strong>Server Name:</strong> <code>LunarChill</code>,
                   <strong>Server Address:</strong> <code data-config-text="SERVER_HOST">LunarChill.club</code>,
                   <strong>Port:</strong> <code data-config-text="SERVER_PORT_BEDROCK">25572</code>.
@@ -260,7 +257,7 @@
               </div>
             </div>
             <div class="pe-note-action">
-              <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pe" title="Sao chép Host PE">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pe" title="Sao chép Host PE" data-i18n-attr="title:a9" data-i18n="t28">
                 Sao chép Host PE
               </button>
             </div>
@@ -270,9 +267,9 @@
           <div class="portal-footer-meta">
             <div class="meta-check-time">
               <span class="sparkle-icon" aria-hidden="true">✦</span>
-              <span>Kiểm tra: <span id="status-checked-time">--:--:--</span></span>
+              <span><span data-i18n="t29">Kiểm tra:</span> <span id="status-checked-time">--:--:--</span></span>
             </div>
-            <div class="meta-disclaimer">
+            <div class="meta-disclaimer" data-i18n="t30">
               Trạng thái đồng bộ thời gian thực từ máy chủ LunarChill
             </div>
           </div>
@@ -285,24 +282,24 @@
     <section class="quick-join-section" id="steps">
       <div class="container">
         <div class="section-header">
-          <h2>3 bước vào game cực nhanh</h2>
-          <p>Chỉ cần nhập đúng địa chỉ và cổng kết nối theo bản game bạn đang dùng.</p>
+          <h2 data-i18n="t31">3 bước vào game cực nhanh</h2>
+          <p data-i18n="t32">Chỉ cần nhập đúng địa chỉ và cổng kết nối theo bản game bạn đang dùng.</p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
-            <h3>1. Mở Minecraft</h3>
-            <p>Khởi động <strong>bản PC</strong> (hỗ trợ cả <strong>Java</strong> lẫn <strong>Bedrock</strong>: <span data-config-text="VERSION_PC">1.21.11 đến 26.3</span>), hoặc <strong>bản PE riêng</strong> trên điện thoại (<span data-config-text="VERSION_PE">26.30 đến 26.51</span>).</p>
+            <h3 data-i18n="t33">1. Mở Minecraft</h3>
+            <p data-i18n-html="h6">Khởi động <strong>bản PC</strong> (hỗ trợ cả <strong>Java</strong> lẫn <strong>Bedrock</strong>: <span data-config-text="VERSION_PC">1.21.11 – 26.3</span>), hoặc <strong>bản PE riêng</strong> trên điện thoại (<span data-config-text="VERSION_PE">26.30 – 26.51</span>).</p>
           </div>
 
           <div class="step-card">
-            <h3>2. Nhập địa chỉ và cổng</h3>
-            <p>Dùng chung địa chỉ <strong data-config-text="SERVER_HOST">LunarChill.club</strong> và cổng duy nhất <strong data-config-text="SERVER_PORT_JAVA">25572</strong> cho cả bản PC (Java &amp; Bedrock) và bản PE riêng (Điện thoại).</p>
+            <h3 data-i18n="t34">2. Nhập địa chỉ và cổng</h3>
+            <p data-i18n-html="h7">Dùng chung địa chỉ <strong data-config-text="SERVER_HOST">LunarChill.club</strong> và cổng duy nhất <strong data-config-text="SERVER_PORT_JAVA">25572</strong> cho cả bản PC (Java &amp; Bedrock) và bản PE riêng (Điện thoại).</p>
           </div>
 
           <div class="step-card">
-            <h3>3. Bắt đầu sinh tồn</h3>
-            <p>Vào game và xem trang <a href="guide.html">cẩm nang tân thủ</a> để nắm các lệnh cơ bản và chọn vùng đất dựng nhà.</p>
+            <h3 data-i18n="t35">3. Bắt đầu sinh tồn</h3>
+            <p data-i18n-html="h8">Vào game và xem trang <a href="guide.html">cẩm nang tân thủ</a> để nắm các lệnh cơ bản và chọn vùng đất dựng nhà.</p>
           </div>
         </div>
       </div>
@@ -312,39 +309,39 @@
     <section class="features-section">
       <div class="container">
         <div class="section-header">
-          <h2>Sinh tồn thuần khiết, không pay-to-win</h2>
-          <p>Giữ trọn trải nghiệm sinh tồn Minecraft nguyên bản, bổ sung những tiện ích vừa đủ để chơi cùng bạn bè.</p>
+          <h2 data-i18n="t36">Sinh tồn thuần khiết, không pay-to-win</h2>
+          <p data-i18n="t37">Giữ trọn trải nghiệm sinh tồn Minecraft nguyên bản, bổ sung những tiện ích vừa đủ để chơi cùng bạn bè.</p>
         </div>
 
         <div class="features-grid">
           <div class="feature-card">
-            <h3>Thời tiết bốn mùa &amp; Ẩm thực</h3>
-            <p>Chu kỳ 4 mùa luân chuyển tự nhiên với Aternum Seasons. Bổ sung nhiều món ăn và nồi súp dinh dưỡng từ CropAndKettle để cùng bạn bè thưởng thức.</p>
+            <h3 data-i18n="t38">Thời tiết bốn mùa &amp; Ẩm thực</h3>
+            <p data-i18n="t39">Chu kỳ 4 mùa luân chuyển tự nhiên với Aternum Seasons. Bổ sung nhiều món ăn và nồi súp dinh dưỡng từ CropAndKettle để cùng bạn bè thưởng thức.</p>
           </div>
 
           <div class="feature-card">
-            <h3>Bảo vệ công trình với Towny</h3>
-            <p>Hệ thống giữ đất và lập thị trấn bảo vệ công trình khỏi bị phá hoại hoặc cướp phá. Hỗ trợ giao diện Menu <code>/t menu</code> trực quan, thao tác nhanh không cần nhớ command. Xem thêm tại <a href="towns.html">trang Thị trấn</a>.</p>
+            <h3 data-i18n="t40">Bảo vệ công trình với Towny</h3>
+            <p data-i18n-html="h9">Hệ thống giữ đất và lập thị trấn bảo vệ công trình khỏi bị phá hoại hoặc cướp phá. Hỗ trợ giao diện Menu <code>/t menu</code> trực quan, thao tác nhanh không cần nhớ command. Xem thêm tại <a href="towns.html">trang Thị trấn</a>.</p>
           </div>
 
           <div class="feature-card">
-            <h3>Kỹ năng Aura Skills &amp; Thú cưng</h3>
-            <p>11 kỹ năng tăng cấp tự nhiên qua các hoạt động lao động thường ngày. Nuôi dưỡng và đồng hành cùng thú cưng MyPet trong mọi chuyến đi.</p>
+            <h3 data-i18n="t41">Kỹ năng Aura Skills &amp; Thú cưng</h3>
+            <p data-i18n="t42">11 kỹ năng tăng cấp tự nhiên qua các hoạt động lao động thường ngày. Nuôi dưỡng và đồng hành cùng thú cưng MyPet trong mọi chuyến đi.</p>
           </div>
 
           <div class="feature-card">
-            <h3>Thử thách The End: Nullscape &amp; Stellarity</h3>
-            <p>Địa hình The End cao 384 block với nhiều cấu trúc mới, boss thử thách và công thức chế tạo đặc biệt. Lưu ý không thể đặt nước tại The End.</p>
+            <h3 data-i18n="t43">Thử thách The End: Nullscape &amp; Stellarity</h3>
+            <p data-i18n="t44">Địa hình The End cao 384 block với nhiều cấu trúc mới, boss thử thách và công thức chế tạo đặc biệt. Lưu ý không thể đặt nước tại The End.</p>
           </div>
 
           <div class="feature-card">
-            <h3>Cơ chế Đào sâu, Oxy &amp; Nước</h3>
-            <p>Cày Level 30 để mở khóa đào bình thường dưới Y≤0 (tránh Mining Fatigue 60s khi đào đá) và bảo vệ Ancient Debris Nether (phạt đào chậm 5 phút nếu chưa đủ cấp). Quản lý thanh nước và nạp oxy bằng Beacon.</p>
+            <h3 data-i18n="t45">Cơ chế Đào sâu, Oxy &amp; Nước</h3>
+            <p data-i18n="t46">Cày Level 30 để mở khóa đào bình thường dưới Y≤0 (tránh Mining Fatigue 60s khi đào đá) và bảo vệ Ancient Debris Nether (phạt đào chậm 5 phút nếu chưa đủ cấp). Quản lý thanh nước và nạp oxy bằng Beacon.</p>
           </div>
 
           <div class="feature-card">
-            <h3>Giá thị trường biến động &amp; No P2W</h3>
-            <p>Kích hoạt cơ chế Dynamic Pricing tự cân bằng giá theo cung cầu (xả nhiều hạ giá, mua nhiều tăng giá, tự hồi phục chu kỳ). Không bán rank hay can thiệp gameplay.</p>
+            <h3 data-i18n="t47">Giá thị trường biến động &amp; No P2W</h3>
+            <p data-i18n="t48">Kích hoạt cơ chế Dynamic Pricing tự cân bằng giá theo cung cầu (xả nhiều hạ giá, mua nhiều tăng giá, tự hồi phục chu kỳ). Không bán rank hay can thiệp gameplay.</p>
           </div>
         </div>
       </div>
@@ -354,19 +351,19 @@
     <section class="community-section">
       <div class="container">
         <div class="section-header">
-          <h2>Hình ảnh thực tế trong server</h2>
-          <p>Ghi lại từ các góc sinh tồn và hoạt động thường nhật của cộng đồng LunarChill.</p>
+          <h2 data-i18n="t49">Hình ảnh thực tế trong server</h2>
+          <p data-i18n="t50">Ghi lại từ các góc sinh tồn và hoạt động thường nhật của cộng đồng LunarChill.</p>
         </div>
 
         <div class="showcase-update-notice">
-          <h3>Bộ sưu tập ảnh chụp in-game đang được Ban Quản Trị tổng hợp</h3>
-          <span class="showcase-update-badge">Đang cập nhật tư liệu thực tế</span>
-          <p>
+          <h3 data-i18n="t51">Bộ sưu tập ảnh chụp in-game đang được Ban Quản Trị tổng hợp</h3>
+          <span class="showcase-update-badge" data-i18n="t52">Đang cập nhật tư liệu thực tế</span>
+          <p data-i18n="t53">
             Chúng tôi chỉ đăng tải những bức ảnh chụp thực tế từ các thị trấn, công trình và khoảnh khắc sinh tồn của người chơi trong máy chủ, không sử dụng ảnh minh họa có sẵn. Bạn có thể chia sẻ góc nhà của mình tại kênh cộng đồng trên Discord.
           </p>
           <div class="showcase-actions-row">
-            <a href="gallery.html" class="btn btn-primary btn-sm">Mở Triển lãm Cộng đồng (Gallery)</a>
-            <a href="towns.html" class="btn btn-secondary btn-sm">Xem Danh bạ Thị trấn (Towns)</a>
+            <a href="gallery.html" class="btn btn-primary btn-sm" data-i18n="t54">Mở Triển lãm Cộng đồng (Gallery)</a>
+            <a href="towns.html" class="btn btn-secondary btn-sm" data-i18n="t55">Xem Danh bạ Thị trấn (Towns)</a>
           </div>
         </div>
       </div>
@@ -382,7 +379,7 @@
             <img src="assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
             <strong class="footer-brand-name">LunarChill</strong>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="t56">
             Máy chủ sinh tồn Minecraft thư thái, công bằng và không pay-to-win.
           </p>
           <p class="mojang-disclaimer" data-credits>
@@ -394,26 +391,26 @@
         </div>
 
         <div class="footer-col">
-          <h3>Khám phá</h3>
+          <h3 data-i18n="t57">Khám phá</h3>
           <ul class="footer-links">
-            <li><a href="index.html" aria-current="page">Trang chủ</a></li>
-            <li><a href="guide.html">Cẩm nang</a></li>
-            <li><a href="towns.html">Thị trấn (Towny)</a></li>
-            <li><a href="gallery.html">Triển lãm (Gallery)</a></li>
-            <li><a href="rules.html">Nội quy</a></li>
+            <li><a href="index.html" aria-current="page" data-i18n="t58">Trang chủ</a></li>
+            <li><a href="guide.html" data-i18n="t59">Cẩm nang</a></li>
+            <li><a href="towns.html" data-i18n="t60">Thị trấn (Towny)</a></li>
+            <li><a href="gallery.html" data-i18n="t61">Triển lãm (Gallery)</a></li>
+            <li><a href="rules.html" data-i18n="t62">Nội quy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Văn bản</h3>
+          <h3 data-i18n="t63">Văn bản</h3>
           <ul class="footer-links">
-            <li><a href="terms.html">Điều khoản dịch vụ</a></li>
-            <li><a href="privacy.html">Chính sách bảo mật</a></li>
+            <li><a href="terms.html" data-i18n="t64">Điều khoản dịch vụ</a></li>
+            <li><a href="privacy.html" data-i18n="t65">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Cộng đồng</h3>
+          <h3 data-i18n="t66">Cộng đồng</h3>
           <ul class="footer-links">
             <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord</a></li>
           </ul>
@@ -427,6 +424,6 @@
   </footer>
 
   <!-- Application Logic -->
-  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-2"></script>
 </body>
 </html>

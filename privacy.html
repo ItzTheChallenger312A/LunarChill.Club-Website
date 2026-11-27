@@ -6,10 +6,7 @@
   <title>Chính sách Bảo mật - LunarChill 🌙</title>
   <meta name="description" content="Chính sách bảo vệ dữ liệu cá nhân của LunarChill, tuân thủ Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.">
   <link rel="canonical" href="https://LunarChill.club/privacy">
-  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/privacy">
-  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/privacy">
-  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/privacy">
-  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}var l=localStorage.getItem('lunarchill_lang');if(l==='en'){document.documentElement.classList.add('i18n-loading');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},350);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
@@ -20,45 +17,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/pages/legal.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/pages/legal.css?v=20261127-2">
 </head>
-<body>
+<body data-page="privacy">
 
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ">
+      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ" data-i18n-attr="title:a1">
         <img src="assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
         <span>LunarChill</span>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="guide.html" class="nav-link">Cẩm nang</a></li>
-          <li><a href="advanced-guide.html" class="nav-link">HD Chi tiết</a></li>
-          <li><a href="towns.html" class="nav-link">Thị trấn &amp; Ảnh</a></li>
-          <li><a href="rules.html" class="nav-link">Nội quy</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="t1">Trang chủ</a></li>
+          <li><a href="guide.html" class="nav-link" data-i18n="t2">Cẩm nang</a></li>
+          <li><a href="advanced-guide.html" class="nav-link" data-i18n="t3">HD Chi tiết</a></li>
+          <li><a href="towns.html" class="nav-link" data-i18n="t4">Thị trấn &amp; Ảnh</a></li>
+          <li><a href="rules.html" class="nav-link" data-i18n="t5">Nội quy</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi" data-i18n-attr="aria-label:a2">
           <span class="lang-slider-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
           <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java" data-i18n-attr="title:a3" data-i18n="t6">
           Sao chép IP Server
         </button>
-        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t7">
           Tham gia Discord
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-attr="aria-label:a4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -69,19 +66,19 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
-    <a href="index.html" class="mobile-nav-link">Trang chủ</a>
-    <a href="guide.html" class="mobile-nav-link">Cẩm nang tân thủ</a>
-    <a href="towns.html" class="mobile-nav-link">Thị trấn (Towny)</a>
-    <a href="gallery.html" class="mobile-nav-link">Triển lãm ảnh (Gallery)</a>
-    <a href="rules.html" class="mobile-nav-link">Nội quy máy chủ</a>
+    <a href="index.html" class="mobile-nav-link" data-i18n="t8">Trang chủ</a>
+    <a href="guide.html" class="mobile-nav-link" data-i18n="t9">Cẩm nang tân thủ</a>
+    <a href="towns.html" class="mobile-nav-link" data-i18n="t10">Thị trấn (Towny)</a>
+    <a href="gallery.html" class="mobile-nav-link" data-i18n="t11">Triển lãm ảnh (Gallery)</a>
+    <a href="rules.html" class="mobile-nav-link" data-i18n="t12">Nội quy máy chủ</a>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc" data-i18n-html="h1">
         Sao chép IP PC (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
       </button>
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe" data-i18n-html="h2">
         Sao chép Host PE (Điện thoại): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
       </button>
-      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t13">
         Tham gia Discord
       </a>
     </div>
@@ -90,54 +87,54 @@
   <main id="main-content">
     <div class="legal-page-header">
       <div class="container">
-        <h1>Chính sách Bảo mật Thông tin</h1>
-        <p class="legal-meta">Căn cứ theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</p>
+        <h1 data-i18n="t14">Chính sách Bảo mật Thông tin</h1>
+        <p class="legal-meta" data-i18n="t15">Căn cứ theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</p>
       </div>
     </div>
 
     <div class="container legal-wrapper">
       <div class="reading-container lunar-card legal-card" style="margin: 0 auto;">
 
-        <h2>1. Chủ thể Vận hành &amp; Cam kết Chung</h2>
-        <p>Ban Quản Trị máy chủ Minecraft <strong>LunarChill.Club</strong> cam kết tôn trọng và bảo vệ quyền riêng tư của mọi người chơi và khách truy cập website theo quy định pháp luật hiện hành tại Việt Nam.</p>
-        <p>Chính sách này công khai minh bạch toàn bộ các loại dữ liệu kỹ thuật thực tế được xử lý khi bạn truy cập website hoặc tham gia máy chủ.</p>
+        <h2 data-i18n="t16">1. Chủ thể Vận hành &amp; Cam kết Chung</h2>
+        <p data-i18n-html="h3">Ban Quản Trị máy chủ Minecraft <strong>LunarChill.Club</strong> cam kết tôn trọng và bảo vệ quyền riêng tư của mọi người chơi và khách truy cập website theo quy định pháp luật hiện hành tại Việt Nam.</p>
+        <p data-i18n="t17">Chính sách này công khai minh bạch toàn bộ các loại dữ liệu kỹ thuật thực tế được xử lý khi bạn truy cập website hoặc tham gia máy chủ.</p>
 
-        <h2>2. Các Luồng Dữ liệu Thực tế Được Xử lý</h2>
+        <h2 data-i18n="t18">2. Các Luồng Dữ liệu Thực tế Được Xử lý</h2>
         <ul>
-          <li><strong>Tại Website tĩnh (LunarChill.club):</strong> Website hoàn toàn <em>không yêu cầu đăng ký tài khoản</em>, không có biểu mẫu thu thập họ tên, số điện thoại hay email cá nhân và không sử dụng cookie theo dõi quảng cáo. Website chỉ sử dụng bộ nhớ phiên <code>sessionStorage</code> trên trình duyệt của bạn để lưu tạm kết quả truy vấn trạng thái máy chủ trong thời gian hiệu lực của gói tin API nhằm hạn chế gửi yêu cầu lặp lại, và sử dụng <code>localStorage</code> cục bộ trên trình duyệt để ghi nhớ tùy chọn ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) mà bạn đã chọn.</li>
-          <li><strong>Tại Tầng Hạ tầng mạng &amp; Hosting:</strong> Dịch vụ lưu trữ Vercel Inc. có thể ghi nhận nhật ký kỹ thuật cơ bản (Địa chỉ IP mạng công khai, loại trình duyệt User-Agent) theo tiêu chuẩn bảo mật Edge Network toàn cầu nhằm mục đích phòng chống tấn công từ chối dịch vụ (DDoS) và phân phối nội dung tĩnh.</li>
-          <li><strong>Tại Dịch vụ Phông chữ &amp; API Trạng thái (Truy vấn trực tiếp từ trình duyệt):</strong> Khi trình duyệt tải trang, trình duyệt sẽ tạo kết nối HTTP tiêu chuẩn tới máy chủ <strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) để tải phông chữ hiển thị và tới <strong>mcstatus.io</strong> (<code>api.mcstatus.io</code>) để lấy trạng thái hoạt động của máy chủ. Trong quá trình kết nối mạng tiêu chuẩn, các dịch vụ này nhận được địa chỉ IP công khai và chuỗi nhận diện trình duyệt (User-Agent) của thiết bị truy cập.</li>
-          <li><strong>Tại Máy chủ Trò chơi Minecraft:</strong> Khi kết nối vào game, máy chủ ghi nhận Tên nhân vật (In-Game Name), mã định danh UUID của tài khoản Minecraft và địa chỉ IP kết nối phục vụ việc lưu trữ tọa độ công trình, túi đồ và quản trị an toàn (nhật ký CoreProtect phòng chống phá hoại).</li>
+          <li data-i18n-html="h4"><strong>Tại Website tĩnh (LunarChill.club):</strong> Website hoàn toàn <em>không yêu cầu đăng ký tài khoản</em>, không có biểu mẫu thu thập họ tên, số điện thoại hay email cá nhân và không sử dụng cookie theo dõi quảng cáo. Website chỉ sử dụng bộ nhớ phiên <code>sessionStorage</code> trên trình duyệt của bạn để lưu tạm kết quả truy vấn trạng thái máy chủ trong thời gian hiệu lực của gói tin API nhằm hạn chế gửi yêu cầu lặp lại, và sử dụng <code>localStorage</code> cục bộ trên trình duyệt để ghi nhớ tùy chọn ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) mà bạn đã chọn.</li>
+          <li data-i18n-html="h5"><strong>Tại Tầng Hạ tầng mạng &amp; Hosting:</strong> Dịch vụ lưu trữ Vercel Inc. có thể ghi nhận nhật ký kỹ thuật cơ bản (Địa chỉ IP mạng công khai, loại trình duyệt User-Agent) theo tiêu chuẩn bảo mật Edge Network toàn cầu nhằm mục đích phòng chống tấn công từ chối dịch vụ (DDoS) và phân phối nội dung tĩnh.</li>
+          <li data-i18n-html="h6"><strong>Tại Dịch vụ Phông chữ &amp; API Trạng thái (Truy vấn trực tiếp từ trình duyệt):</strong> Khi trình duyệt tải trang, trình duyệt sẽ tạo kết nối HTTP tiêu chuẩn tới máy chủ <strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) để tải phông chữ hiển thị và tới <strong>mcstatus.io</strong> (<code>api.mcstatus.io</code>) để lấy trạng thái hoạt động của máy chủ. Trong quá trình kết nối mạng tiêu chuẩn, các dịch vụ này nhận được địa chỉ IP công khai và chuỗi nhận diện trình duyệt (User-Agent) của thiết bị truy cập.</li>
+          <li data-i18n-html="h7"><strong>Tại Máy chủ Trò chơi Minecraft:</strong> Khi kết nối vào game, máy chủ ghi nhận Tên nhân vật (In-Game Name), mã định danh UUID của tài khoản Minecraft và địa chỉ IP kết nối phục vụ việc lưu trữ tọa độ công trình, túi đồ và quản trị an toàn (nhật ký CoreProtect phòng chống phá hoại).</li>
         </ul>
 
-        <h2>3. Mục đích &amp; Cơ sở Xử lý Dữ liệu</h2>
-        <p>Mọi dữ liệu kỹ thuật nêu trên chỉ được xử lý cho các mục đích hợp pháp sau:</p>
+        <h2 data-i18n="t19">3. Mục đích &amp; Cơ sở Xử lý Dữ liệu</h2>
+        <p data-i18n="t20">Mọi dữ liệu kỹ thuật nêu trên chỉ được xử lý cho các mục đích hợp pháp sau:</p>
         <ol>
-          <li>Duy trì tính ổn định, hiển thị giao diện trang thông tin, phòng chống gian lận và bảo vệ an toàn cho máy chủ.</li>
-          <li>Lưu trữ tiến trình sinh tồn (tài nguyên, công trình) của người chơi trong suốt mùa chơi.</li>
-          <li>Cơ sở xử lý: Sự đồng ý tự nguyện của người chơi khi quyết định truy cập trang thông tin và kết nối tham gia vào cộng đồng.</li>
+          <li data-i18n="t21">Duy trì tính ổn định, hiển thị giao diện trang thông tin, phòng chống gian lận và bảo vệ an toàn cho máy chủ.</li>
+          <li data-i18n="t22">Lưu trữ tiến trình sinh tồn (tài nguyên, công trình) của người chơi trong suốt mùa chơi.</li>
+          <li data-i18n="t23">Cơ sở xử lý: Sự đồng ý tự nguyện của người chơi khi quyết định truy cập trang thông tin và kết nối tham gia vào cộng đồng.</li>
         </ol>
 
-        <h2>4. Các Bên Cung cấp Dịch vụ Liên quan (Bên thứ ba)</h2>
-        <p>Để vận hành website và cộng đồng, chúng tôi sử dụng các dịch vụ công nghệ tiêu chuẩn quốc tế:</p>
+        <h2 data-i18n="t24">4. Các Bên Cung cấp Dịch vụ Liên quan (Bên thứ ba)</h2>
+        <p data-i18n="t25">Để vận hành website và cộng đồng, chúng tôi sử dụng các dịch vụ công nghệ tiêu chuẩn quốc tế:</p>
         <ul>
-          <li><strong>Vercel Inc.:</strong> Nền tảng phân phối và lưu trữ website tĩnh qua mạng phân phối nội dung Edge toàn cầu.</li>
-          <li><strong>mcstatus.io:</strong> Dịch vụ API công khai dùng để truy vấn trạng thái hoạt động và số người chơi trực tuyến của máy chủ.</li>
-          <li><strong>Google Fonts (Google LLC):</strong> Dịch vụ cung cấp phông chữ hiển thị trực tuyến (Space Mono, Plus Jakarta Sans và JetBrains Mono).</li>
-          <li><strong>Discord Inc.:</strong> Nền tảng trao đổi cộng đồng và hệ thống tiếp nhận Ticket hỗ trợ độc lập (chỉ tương tác khi người dùng chủ động nhấn liên kết tham gia).</li>
+          <li data-i18n-html="h8"><strong>Vercel Inc.:</strong> Nền tảng phân phối và lưu trữ website tĩnh qua mạng phân phối nội dung Edge toàn cầu.</li>
+          <li data-i18n-html="h9"><strong>mcstatus.io:</strong> Dịch vụ API công khai dùng để truy vấn trạng thái hoạt động và số người chơi trực tuyến của máy chủ.</li>
+          <li data-i18n-html="h10"><strong>Google Fonts (Google LLC):</strong> Dịch vụ cung cấp phông chữ hiển thị trực tuyến (Space Mono, Plus Jakarta Sans và JetBrains Mono).</li>
+          <li data-i18n-html="h11"><strong>Discord Inc.:</strong> Nền tảng trao đổi cộng đồng và hệ thống tiếp nhận Ticket hỗ trợ độc lập (chỉ tương tác khi người dùng chủ động nhấn liên kết tham gia).</li>
         </ul>
-        <p>Ban Quản Trị <strong>cam kết không bán, trao đổi hoặc thương mại hóa dữ liệu người chơi</strong> cho bất kỳ bên thứ ba nào vì mục đích quảng cáo.</p>
+        <p data-i18n-html="h12">Ban Quản Trị <strong>cam kết không bán, trao đổi hoặc thương mại hóa dữ liệu người chơi</strong> cho bất kỳ bên thứ ba nào vì mục đích quảng cáo.</p>
 
-        <h2>5. Thời hạn Lưu trữ Dữ liệu</h2>
+        <h2 data-i18n="t26">5. Thời hạn Lưu trữ Dữ liệu</h2>
         <ul>
-          <li>Dữ liệu phiên trình duyệt web (<code>sessionStorage</code>): Chỉ tồn tại trong thời hạn hiệu lực ngắn của bộ nhớ đệm trạng thái và tự động xóa ngay khi bạn đóng tab hoặc đóng trình duyệt.</li>
-          <li>Tùy chọn ngôn ngữ trên trình duyệt (<code>localStorage</code>): Được lưu cục bộ hoàn toàn trên thiết bị của bạn để giữ ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) cho các lần truy cập sau, không gửi dữ liệu theo dõi ra ngoài và tồn tại cho tới khi bạn đổi ngôn ngữ hoặc xóa dữ liệu trình duyệt.</li>
-          <li>Dữ liệu tiến trình chơi game in-game: Lưu trữ xuyên suốt chu kỳ mùa chơi (Season) và sao lưu định kỳ vì mục đích bảo vệ tài sản của người chơi.</li>
+          <li data-i18n-html="h13">Dữ liệu phiên trình duyệt web (<code>sessionStorage</code>): Chỉ tồn tại trong thời hạn hiệu lực ngắn của bộ nhớ đệm trạng thái và tự động xóa ngay khi bạn đóng tab hoặc đóng trình duyệt.</li>
+          <li data-i18n-html="h14">Tùy chọn ngôn ngữ trên trình duyệt (<code>localStorage</code>): Được lưu cục bộ hoàn toàn trên thiết bị của bạn để giữ ngôn ngữ hiển thị (<code>VI</code> / <code>EN</code>) cho các lần truy cập sau, không gửi dữ liệu theo dõi ra ngoài và tồn tại cho tới khi bạn đổi ngôn ngữ hoặc xóa dữ liệu trình duyệt.</li>
+          <li data-i18n="t27">Dữ liệu tiến trình chơi game in-game: Lưu trữ xuyên suốt chu kỳ mùa chơi (Season) và sao lưu định kỳ vì mục đích bảo vệ tài sản của người chơi.</li>
         </ul>
 
-        <h2>6. Quyền của Chủ thể Dữ liệu &amp; Kênh Liên hệ</h2>
-        <p>Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, bạn có quyền tra cứu, yêu cầu chỉnh sửa hoặc yêu cầu xóa dữ liệu hồ sơ in-game gắn liền với nhân vật của mình.</p>
-        <p>Mọi yêu cầu liên quan đến quyền riêng tư được tiếp nhận và xử lý qua <strong>Kênh Ticket tại máy chủ Discord chính thức của LunarChill.Club</strong>.</p>
+        <h2 data-i18n="t28">6. Quyền của Chủ thể Dữ liệu &amp; Kênh Liên hệ</h2>
+        <p data-i18n="t29">Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, bạn có quyền tra cứu, yêu cầu chỉnh sửa hoặc yêu cầu xóa dữ liệu hồ sơ in-game gắn liền với nhân vật của mình.</p>
+        <p data-i18n-html="h15">Mọi yêu cầu liên quan đến quyền riêng tư được tiếp nhận và xử lý qua <strong>Kênh Ticket tại máy chủ Discord chính thức của LunarChill.Club</strong>.</p>
 
       </div>
     </div>
@@ -152,7 +149,7 @@
             <img src="assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
             <strong class="footer-brand-name">LunarChill</strong>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="t30">
             Máy chủ sinh tồn Minecraft thư thái, công bằng và không pay-to-win.
           </p>
           <p class="mojang-disclaimer">
@@ -161,26 +158,26 @@
         </div>
 
         <div class="footer-col">
-          <h4>Khám phá</h4>
+          <h4 data-i18n="t31">Khám phá</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="guide.html">Cẩm nang</a></li>
-            <li><a href="towns.html">Thị trấn (Towny)</a></li>
-            <li><a href="gallery.html">Triển lãm (Gallery)</a></li>
-            <li><a href="rules.html">Nội quy</a></li>
+            <li><a href="index.html" data-i18n="t32">Trang chủ</a></li>
+            <li><a href="guide.html" data-i18n="t33">Cẩm nang</a></li>
+            <li><a href="towns.html" data-i18n="t34">Thị trấn (Towny)</a></li>
+            <li><a href="gallery.html" data-i18n="t35">Triển lãm (Gallery)</a></li>
+            <li><a href="rules.html" data-i18n="t36">Nội quy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Văn bản</h4>
+          <h4 data-i18n="t37">Văn bản</h4>
           <ul class="footer-links">
-            <li><a href="terms.html">Điều khoản dịch vụ</a></li>
-            <li><a href="privacy.html" aria-current="page">Chính sách bảo mật</a></li>
+            <li><a href="terms.html" data-i18n="t38">Điều khoản dịch vụ</a></li>
+            <li><a href="privacy.html" aria-current="page" data-i18n="t39">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Cộng đồng</h4>
+          <h4 data-i18n="t40">Cộng đồng</h4>
           <ul class="footer-links">
             <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord ↗</a></li>
           </ul>
@@ -193,6 +190,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-2"></script>
 </body>
 </html>

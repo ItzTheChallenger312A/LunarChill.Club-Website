@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Terms of Service - LunarChill 🌙",
+    "description": "Terms of service agreement for the non-commercial LunarChill Minecraft survival server."
+  },
+  "text": {
+    "t1": "Home",
+    "t2": "Guide",
+    "t3": "Advanced",
+    "t4": "Towns & Gallery",
+    "t5": "Rules",
+    "t6": "Copy Server IP",
+    "t7": "Join Discord",
+    "t8": "Home",
+    "t9": "Starter Guide",
+    "t10": "Towns (Towny)",
+    "t11": "Gallery",
+    "t12": "Server Rules",
+    "t13": "Join Discord",
+    "t14": "Terms of Service",
+    "t15": "Effective from November 1, 2026 • Version 1.0 (Non-commercial)",
+    "t16": "1. Nature of Service & Scope",
+    "t17": "2. Copyright Notice & Mojang Disclaimer (Minecraft EULA)",
+    "t18": "All trademarks, images, block assets, and source code related to Minecraft remain the exclusive property of Mojang AB and Microsoft Corporation under the Mojang Commercial Usage Guidelines.",
+    "t19": "3. Staff Authority & Moderation Actions",
+    "t20": "To keep gameplay fair for everyone in the community, the LunarChill.Club Staff Team reserves full authority to:",
+    "t21": "Enforce disciplinary measures (warnings, mutes, temporary locks, or permanent bans) against any player who violates the Server Rules or cheats (hacking, duping, x-ray, griefing).",
+    "t22": "Refuse service or revoke server access for individuals whose actions harm network security, server infrastructure, or the community.",
+    "t23": "4. Financial Scope & Donations",
+    "t24": "If voluntary contributions toward server hosting costs are ever introduced in the future, Staff will publish a separate financial policy in compliance with applicable laws.",
+    "t25": "5. Limitation of Technical Liability",
+    "t26": "Staff make every reasonable effort to keep the server stable and available. However, we are not liable for compensation in the following situations:",
+    "t27": "Loss of virtual in-game items caused by a player’s local network issues or game bugs from official Mojang updates.",
+    "t28": "Service interruptions due to force majeure events affecting internet service providers or data centers.",
+    "t29": "6. Support & Inquiries",
+    "t30": "A calm, fair, zero pay-to-win Minecraft survival server.",
+    "t31": "Explore",
+    "t32": "Home",
+    "t33": "Guide",
+    "t34": "Towns (Towny)",
+    "t35": "Gallery",
+    "t36": "Rules",
+    "t37": "Legal",
+    "t38": "Terms of Service",
+    "t39": "Privacy Policy",
+    "t40": "Community"
+  },
+  "html": {
+    "h1": "Copy PC IP (Java &amp; Bedrock): <span data-config-text=\"SERVER_ADDRESS_JAVA\">LunarChill.club:25572</span>",
+    "h2": "Copy PE Host (Mobile): <span data-config-text=\"SERVER_HOST\">LunarChill.club</span> (Port: <span data-config-text=\"SERVER_PORT_BEDROCK\">25572</span>)",
+    "h3": "LunarChill.Club is a volunteer-run, non-commercial Minecraft community server built and maintained for casual community play. The website <strong>LunarChill.club</strong> serves as an information hub, technical guide, and community gateway.",
+    "h4": "By accessing this website or connecting to the game server, you confirm that you have read, understood, and agree to follow all terms set out in this document alongside the <a href=\"rules.html\">Server Rules</a>.",
+    "h5": "The LunarChill.Club website and game server are <strong>NOT AN OFFICIAL MINECRAFT PRODUCT, AND ARE NOT APPROVED BY OR ASSOCIATED WITH MOJANG AB OR MICROSOFT CORPORATION</strong>.",
+    "h6": "In its current version (v1.0), LunarChill.Club <strong>does not charge any entry fee, does not sell in-game gear or priority ranks, and does not operate any top-up or payment portal</strong>.",
+    "h7": "All questions, feedback, or disputes regarding these Terms of Service are handled officially through the <strong>Support Ticket system on the LunarChill.Club Discord server</strong>."
+  },
+  "attrs": {
+    "a1": "LunarChill.Club Home",
+    "a2": "Select language",
+    "a3": "Copy Server IP",
+    "a4": "Open navigation menu"
+  }
+}

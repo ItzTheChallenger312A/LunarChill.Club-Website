@@ -1,10 +1,10 @@
 /**
  * LunarChill Server Status Service (status-service.js)
- * Quản lý vòng đời 5 trạng thái độc lập cho PC (Java) và PE (Bedrock)
- * Tuân thủ AC-01.1, AC-01.2 (Dynamic Cache theo expires_at thực tế) & AC-01.3
+ * Tracks PC (Java) and PE (Bedrock) availability using cached API responses
+ * and supports instant localized re-rendering on language changes.
  */
-import { CONFIG } from './config.js?v=20261127-1';
-import { t } from './i18n.js?v=20261127-1';
+import { CONFIG } from './config.js?v=20261127-2';
+import { t } from './i18n.js?v=20261127-2';
 
 export class StatusService {
   constructor(elements) {
@@ -14,9 +14,8 @@ export class StatusService {
     this.playersMaxEl = document.getElementById('portal-players-max');
     this.javaStatusEl = document.getElementById('java-node-status');
     this.javaIconEl = document.getElementById('java-node-icon');
-    this.bedrockStatusEl = document.getElementById('bedrock-node-status');
-    this.bedrockIconEl = document.getElementById('bedrock-node-icon');
     this.checkedTimeEl = document.getElementById('status-checked-time');
+    this.lastRender = null;
   }
 
   formatNowTimestamp() {
@@ -30,22 +29,16 @@ export class StatusService {
       this.text.style.fontVariantNumeric = 'tabular-nums';
     }
 
-    const labels = t('status');
-
     if (CONFIG.FORCE_MAINTENANCE) {
-      this.renderState('maintenance', labels.maintenancePill);
-      if (this.playersOnlineEl) this.playersOnlineEl.textContent = '0';
-      if (this.javaStatusEl) this.javaStatusEl.textContent = labels.maintenanceNode;
-      if (this.bedrockStatusEl) this.bedrockStatusEl.textContent = labels.maintenanceNode;
+      this.lastRender = { mode: 'maintenance' };
+      this.rerender();
       if (this.checkedTimeEl) this.checkedTimeEl.textContent = this.formatNowTimestamp();
       return;
     }
 
-    // 1. Đọc hai cache độc lập từ sessionStorage
     const javaData = this.getCachedStatus(CONFIG.CACHE_KEY_JAVA);
     const bedrockData = this.getCachedStatus(CONFIG.CACHE_KEY_BEDROCK);
 
-    // Nếu cả hai cache đều còn hiệu lực (Date.now() < expiresAt) -> Hiển thị tức thì
     if (javaData !== null && bedrockData !== null) {
       this.applyCombinedStatus(
         { platform: 'java', status: 'ok', data: javaData },
@@ -54,8 +47,8 @@ export class StatusService {
       return;
     }
 
-    // 2. State Checking khi cần gọi API
-    this.renderState('checking', labels.checking);
+    this.lastRender = { mode: 'checking' };
+    this.rerender();
 
     const javaPromise = javaData !== null
       ? Promise.resolve({ platform: 'java', status: 'ok', data: javaData })
@@ -69,10 +62,6 @@ export class StatusService {
     this.applyCombinedStatus(javaResult, bedrockResult);
   }
 
-  /**
-   * Truy vấn trạng thái Bedrock: Thử trước endpoint cổng 25572 thống nhất,
-   * nếu GeyserMC chưa hoàn tất chuyển port thì fallback an toàn sang cổng 19143.
-   */
   async fetchBedrockStatus() {
     const primaryResult = await this.fetchPlatformStatus(
       CONFIG.API_STATUS_BEDROCK,
@@ -85,17 +74,13 @@ export class StatusService {
     }
 
     if (CONFIG.API_STATUS_BEDROCK_FALLBACK) {
-      try {
-        const fallbackResult = await this.fetchPlatformStatus(
-          CONFIG.API_STATUS_BEDROCK_FALLBACK,
-          CONFIG.CACHE_KEY_BEDROCK,
-          'bedrock'
-        );
-        if (fallbackResult.status === 'ok' && fallbackResult.data?.online === true) {
-          return fallbackResult;
-        }
-      } catch (e) {
-        // Fallback thất bại thì trả về primaryResult ban đầu
+      const fallbackResult = await this.fetchPlatformStatus(
+        CONFIG.API_STATUS_BEDROCK_FALLBACK,
+        CONFIG.CACHE_KEY_BEDROCK,
+        'bedrock'
+      );
+      if (fallbackResult.status === 'ok' && fallbackResult.data?.online === true) {
+        return fallbackResult;
       }
     }
 
@@ -108,90 +93,72 @@ export class StatusService {
       if (!raw) return null;
 
       const parsed = JSON.parse(raw);
-      if (typeof parsed?.expiresAt === 'number' && Date.now() < parsed.expiresAt && parsed.data) {
+      if (!parsed || typeof parsed.expiresAt !== 'number') {
+        sessionStorage.removeItem(cacheKey);
+        return null;
+      }
+
+      if (Date.now() < parsed.expiresAt && parsed.data) {
         return parsed.data;
       }
 
       sessionStorage.removeItem(cacheKey);
-      return null;
     } catch (e) {
-      console.warn('Không thể đọc cache trạng thái:', cacheKey, e);
-      return null;
+      console.warn(`Cache read error (${cacheKey}):`, e);
     }
-  }
-
-  /**
-   * Trích xuất thời điểm hết hạn thực tế từ payload JSON (`expires_at`)
-   * hoặc header `X-Cache-Time-Remaining` (nếu được expose qua CORS).
-   * Tuyệt đối không hardcode TTL cố định (tuân thủ FR-01.3 & AC-01.2).
-   */
-  extractExpiresAt(data, responseHeaders) {
-    // 1. Ưu tiên trường expires_at trong JSON body của mcstatus.io v2 (epoch ms hoặc ISO string)
-    if (data && data.expires_at != null) {
-      const rawExpires = data.expires_at;
-      const parsedTime = typeof rawExpires === 'number'
-        ? (rawExpires > 1e11 ? rawExpires : rawExpires * 1000)
-        : Date.parse(rawExpires);
-
-      if (!Number.isNaN(parsedTime) && parsedTime > Date.now()) {
-        return parsedTime;
-      }
-    }
-
-    // 2. Kiểm tra header X-Cache-Time-Remaining (nếu trình duyệt/CORS cho phép đọc)
-    if (responseHeaders && typeof responseHeaders.get === 'function') {
-      const remainingHeader = responseHeaders.get('x-cache-time-remaining');
-      if (remainingHeader !== null) {
-        const remainingSeconds = Number.parseInt(remainingHeader, 10);
-        if (!Number.isNaN(remainingSeconds) && remainingSeconds > 0) {
-          return Date.now() + remainingSeconds * 1000;
-        }
-      }
-    }
-
     return null;
   }
 
-  saveCache(cacheKey, data, responseHeaders) {
+  saveCachedStatus(cacheKey, data) {
     try {
-      const expiresAt = this.extractExpiresAt(data, responseHeaders);
+      let expiresAt = Date.now() + CONFIG.CACHE_FALLBACK_TTL_MS;
 
-      // Chính sách: Nếu API không trả về thời hạn hợp lệ hoặc cache đã hết hạn -> không lưu mù
-      if (!expiresAt) {
-        sessionStorage.removeItem(cacheKey);
-        return;
+      if (typeof data?.expires_at === 'number') {
+        const apiExpireMs = data.expires_at > 1e12 ? data.expires_at : data.expires_at * 1000;
+        if (apiExpireMs > Date.now()) {
+          expiresAt = apiExpireMs;
+        }
+      } else if (typeof data?.expires_at === 'string') {
+        const parsedMs = Date.parse(data.expires_at);
+        if (!Number.isNaN(parsedMs) && parsedMs > Date.now()) {
+          expiresAt = parsedMs;
+        }
       }
 
       sessionStorage.setItem(cacheKey, JSON.stringify({ data, expiresAt }));
     } catch (e) {
-      console.warn('Không thể lưu cache trạng thái:', cacheKey, e);
+      console.warn(`Cache save error (${cacheKey}):`, e);
     }
   }
 
-  async fetchPlatformStatus(url, cacheKey, platformName) {
+  async fetchPlatformStatus(apiUrl, cacheKey, platform) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), CONFIG.API_TIMEOUT_MS);
 
     try {
-      const response = await fetch(url, {
-        signal: controller.signal,
-        headers: { Accept: 'application/json' }
+      const response = await fetch(apiUrl, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
       });
 
+      clearTimeout(timeoutId);
+
       if (!response.ok) {
-        clearTimeout(timeoutId);
-        return { platform: platformName, status: 'error', error: `HTTP ${response.status}` };
+        throw new Error(`HTTP ${response.status} on ${platform}`);
       }
 
       const data = await response.json();
-      clearTimeout(timeoutId);
+      if (typeof data?.online !== 'boolean') {
+        throw new Error(`Invalid API schema on ${platform}`);
+      }
 
-      this.saveCache(cacheKey, data, response.headers);
-      return { platform: platformName, status: 'ok', data };
+      this.saveCachedStatus(cacheKey, data);
+      return { platform, status: 'ok', data };
     } catch (err) {
       clearTimeout(timeoutId);
       return {
-        platform: platformName,
+        platform,
         status: 'error',
         error: err.name === 'AbortError' ? 'timeout' : 'network'
       };
@@ -199,7 +166,30 @@ export class StatusService {
   }
 
   applyCombinedStatus(javaRes, bedrockRes) {
+    if (this.checkedTimeEl) {
+      this.checkedTimeEl.textContent = this.formatNowTimestamp();
+    }
+    this.lastRender = { mode: 'combined', javaRes, bedrockRes };
+    this.rerender();
+  }
+
+  rerender() {
+    if (!this.lastRender) return;
     const labels = t('status');
+
+    if (this.lastRender.mode === 'maintenance') {
+      this.renderState('maintenance', labels.maintenancePill);
+      if (this.playersOnlineEl) this.playersOnlineEl.textContent = '0';
+      if (this.javaStatusEl) this.javaStatusEl.textContent = labels.maintenanceNode;
+      return;
+    }
+
+    if (this.lastRender.mode === 'checking') {
+      this.renderState('checking', labels.checking);
+      return;
+    }
+
+    const { javaRes, bedrockRes } = this.lastRender;
     const javaValid = javaRes?.status === 'ok' && typeof javaRes.data?.online === 'boolean';
     const bedrockValid = bedrockRes?.status === 'ok' && typeof bedrockRes.data?.online === 'boolean';
 
@@ -209,11 +199,6 @@ export class StatusService {
     const javaError = javaRes?.status === 'error' || !javaValid;
     const bedrockError = bedrockRes?.status === 'error' || !bedrockValid;
 
-    if (this.checkedTimeEl) {
-      this.checkedTimeEl.textContent = this.formatNowTimestamp();
-    }
-
-    // Cập nhật trạng thái riêng cho từng cổng (Node Cards)
     if (this.javaStatusEl && this.javaIconEl) {
       if (javaOnline) {
         this.javaStatusEl.textContent = labels.online;
@@ -227,26 +212,10 @@ export class StatusService {
       }
     }
 
-    if (this.bedrockStatusEl && this.bedrockIconEl) {
-      if (bedrockOnline) {
-        this.bedrockStatusEl.textContent = labels.online;
-        this.bedrockIconEl.className = 'node-icon-box online';
-      } else if (bedrockError) {
-        this.bedrockStatusEl.textContent = labels.unable;
-        this.bedrockIconEl.className = 'node-icon-box unable';
-      } else {
-        this.bedrockStatusEl.textContent = labels.offline;
-        this.bedrockIconEl.className = 'node-icon-box offline';
-      }
-    }
-
-    // Cập nhật bộ đếm người chơi lớn (Big Metric)
-    // Ưu tiên nền tảng đang Online thực tế; tránh việc Java Offline trả về 0 đè lên Bedrock đang có người chơi
     let playersOnline = 0;
     let maxPlayers = 50;
 
     if (javaOnline && bedrockOnline) {
-      // Trong môi trường cross-play GeyserMC, lấy giá trị cao nhất giữa hai bên để phản ánh chính xác nhất
       playersOnline = Math.max(
         javaRes.data?.players?.online ?? 0,
         bedrockRes.data?.players?.online ?? 0
@@ -270,38 +239,19 @@ export class StatusService {
       this.playersMaxEl.textContent = String(maxPlayers);
     }
 
-    // 1. Cả hai nền tảng đều Online
     if (javaOnline && bedrockOnline) {
       this.renderState('online', labels.online);
-      return;
-    }
-
-    // 2. PC Online, PE gặp lỗi hoặc Offline
-    if (javaOnline) {
+    } else if (javaOnline) {
       this.renderState('online', labels.pcOnline);
-      return;
-    }
-
-    // 3. PE Online, PC gặp lỗi hoặc Offline
-    if (bedrockOnline) {
+    } else if (bedrockOnline) {
       this.renderState('online', labels.peOnline);
-      return;
-    }
-
-    // 4. Cả hai kết nối API đều lỗi/timeout -> Unable to retrieve status
-    if (javaError && bedrockError) {
+    } else if (javaError && bedrockError) {
       this.renderState('unable', labels.unableSummary);
-      return;
-    }
-
-    // 5. Một bên lỗi mạng, một bên phản hồi online: false
-    if ((javaError && !bedrockOnline) || (bedrockError && !javaOnline)) {
+    } else if ((javaError && !bedrockOnline) || (bedrockError && !javaOnline)) {
       this.renderState('unable', labels.updating);
-      return;
+    } else {
+      this.renderState('offline', labels.offlineSummary);
     }
-
-    // 6. Cả hai đều xác nhận online: false
-    this.renderState('offline', labels.offlineSummary);
   }
 
   renderState(state, text) {

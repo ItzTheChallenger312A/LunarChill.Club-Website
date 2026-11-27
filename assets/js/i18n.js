@@ -1,7 +1,6 @@
 /**
- * LunarChill Internationalization & Language Slider Module (i18n.js)
- * Manages VI/EN language preference persistence, localized JS strings,
- * and smooth Voxel language slider navigation across root (vi) and /en/ routes.
+ * LunarChill Internationalization & In-Place Language Switcher (i18n.js)
+ * Toggles VI <-> EN in-place using lazy-loaded per-page JSON packs and WeakMap caches.
  */
 
 export const LANG_STORAGE_KEY = 'lunarchill_lang';
@@ -14,8 +13,6 @@ const MESSAGES = {
     copiedLabel: 'Đã sao chép!',
     navOpenLabel: 'Mở menu điều hướng',
     navCloseLabel: 'Đóng menu điều hướng',
-    videoPause: 'Tạm dừng cảnh',
-    videoResume: 'Phát tiếp cảnh',
     galleryFilters: {
       all: 'Đang tổng hợp ảnh chụp thực tế từ máy chủ',
       towns: 'Danh mục: Kiến trúc Thị trấn (Đang tổng hợp tư liệu)',
@@ -42,8 +39,6 @@ const MESSAGES = {
     copiedLabel: 'Copied!',
     navOpenLabel: 'Open navigation menu',
     navCloseLabel: 'Close navigation menu',
-    videoPause: 'Pause scene',
-    videoResume: 'Resume scene',
     galleryFilters: {
       all: 'Curating real in-game screenshots from the server',
       towns: 'Category: Town Architecture (Curating submissions)',
@@ -66,12 +61,15 @@ const MESSAGES = {
   }
 };
 
+const viTextCache = new WeakMap();
+const viHtmlCache = new WeakMap();
+const viAttrCache = new WeakMap();
+let viMetaCache = null;
+let pagePackPromise = null;
+
 export function getCurrentLang() {
   const docLang = (document.documentElement.lang || '').toLowerCase();
-  if (docLang.startsWith('en')) return 'en';
-  if (docLang.startsWith('vi')) return 'vi';
-  const pathname = window.location.pathname.replace(/\\/g, '/');
-  return pathname === '/en' || pathname.startsWith('/en/') || pathname.includes('/en/') ? 'en' : 'vi';
+  return docLang.startsWith('en') ? 'en' : 'vi';
 }
 
 export function getSavedLang() {
@@ -88,118 +86,227 @@ export function setSavedLang(lang) {
   try {
     localStorage.setItem(LANG_STORAGE_KEY, lang);
   } catch (e) {
-    // Ignore storage quota or private-mode errors
+    // Storage disabled in private contexts
   }
 }
 
 export function t(key, ...args) {
-  const lang = getCurrentLang();
-  const dict = MESSAGES[lang] || MESSAGES.vi;
+  const dict = MESSAGES[getCurrentLang()] || MESSAGES.vi;
   const entry = dict[key];
-  if (typeof entry === 'function') {
-    return entry(...args);
-  }
-  return entry;
+  return typeof entry === 'function' ? entry(...args) : entry;
 }
 
-export function getTargetUrlForLang(targetLang) {
-  const lang = targetLang === 'en' ? 'en' : 'vi';
-  const isFile = window.location.protocol === 'file:';
-  const pathname = window.location.pathname.replace(/\\/g, '/');
-  const parts = pathname.split('/').filter(Boolean);
+function getPageKey() {
+  const explicit = document.body?.dataset?.page;
+  if (explicit) return explicit;
 
-  let last = parts.length > 0 ? parts[parts.length - 1] : 'index.html';
-  let inEnDir = parts.includes('en');
+  const clean = window.location.pathname.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!clean) return 'index';
+  const last = clean.split('/').pop() || 'index';
+  return last.replace(/\.html$/i, '') || 'index';
+}
 
-  if (last === 'en') {
-    inEnDir = true;
-    last = 'index.html';
+async function loadPagePack() {
+  if (!pagePackPromise) {
+    const url = new URL(`../i18n/${getPageKey()}.json?v=20261127-2`, import.meta.url).href;
+    pagePackPromise = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load i18n pack (${res.status})`);
+        return res.json();
+      })
+      .catch((err) => {
+        console.warn('[i18n] Could not load language pack:', err);
+        pagePackPromise = null;
+        return null;
+      });
   }
-  if (!last.endsWith('.html')) {
-    last = `${last}.html`;
-  }
+  return pagePackPromise;
+}
 
-  const params = new URLSearchParams(window.location.search);
-  params.delete('lang');
-  const qs = params.toString();
-  const query = qs ? `?${qs}` : '';
-  const hash = window.location.hash || '';
+function captureViMeta() {
+  if (viMetaCache) return viMetaCache;
+  const descEl = document.querySelector('meta[name="description"]');
+  viMetaCache = {
+    title: document.title,
+    description: descEl ? descEl.getAttribute('content') || '' : ''
+  };
+  return viMetaCache;
+}
 
-  if (isFile) {
-    if (lang === 'en') {
-      return inEnDir ? `${last}${query}${hash}` : `en/${last}${query}${hash}`;
+function applyMeta(lang, pack) {
+  const baseMeta = captureViMeta();
+  const descEl = document.querySelector('meta[name="description"]');
+
+  if (lang === 'en' && pack?.meta) {
+    if (pack.meta.title) document.title = pack.meta.title;
+    if (descEl && pack.meta.description) {
+      descEl.setAttribute('content', pack.meta.description);
     }
-    return inEnDir ? `../${last}${query}${hash}` : `${last}${query}${hash}`;
+    return;
   }
 
-  if (lang === 'en') {
-    return `/en/${last}${query}${hash}`;
+  document.title = baseMeta.title;
+  if (descEl) {
+    descEl.setAttribute('content', baseMeta.description);
   }
-  return `/${last}${query}${hash}`;
 }
 
-function syncSliderUI(slider, lang) {
-  slider.setAttribute('data-lang', lang);
-  const buttons = slider.querySelectorAll('[data-lang-option]');
-  buttons.forEach((btn) => {
-    const isMatch = btn.getAttribute('data-lang-option') === lang;
-    btn.classList.toggle('is-active', isMatch);
-    btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+function applyAttributes(lang, pack) {
+  document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+    const spec = el.getAttribute('data-i18n-attr');
+    if (!spec) return;
+
+    if (!viAttrCache.has(el)) {
+      const snapshot = {};
+      spec.split(',').forEach((pair) => {
+        const attrName = pair.split(':')[0]?.trim();
+        if (attrName) {
+          snapshot[attrName] = el.getAttribute(attrName);
+        }
+      });
+      viAttrCache.set(el, snapshot);
+    }
+
+    const baseAttrs = viAttrCache.get(el);
+    spec.split(',').forEach((pair) => {
+      const [rawAttr, rawKey] = pair.split(':');
+      const attrName = rawAttr?.trim();
+      const key = rawKey?.trim();
+      if (!attrName || !key) return;
+
+      if (lang === 'en' && pack?.attrs?.[key] !== undefined) {
+        el.setAttribute(attrName, pack.attrs[key]);
+      } else if (attrName in baseAttrs) {
+        if (baseAttrs[attrName] === null) {
+          el.removeAttribute(attrName);
+        } else {
+          el.setAttribute(attrName, baseAttrs[attrName]);
+        }
+      }
+    });
   });
 }
 
-export function initLanguageSlider() {
+function applyContent(lang, pack) {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (!viTextCache.has(el)) {
+      viTextCache.set(el, el.textContent);
+    }
+
+    if (lang === 'en' && key && pack?.text?.[key] !== undefined) {
+      el.textContent = pack.text[key];
+    } else if (lang === 'vi') {
+      el.textContent = viTextCache.get(el);
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (!viHtmlCache.has(el)) {
+      viHtmlCache.set(el, el.innerHTML);
+    }
+
+    if (lang === 'en' && key && pack?.html?.[key] !== undefined) {
+      el.innerHTML = pack.html[key];
+    } else if (lang === 'vi') {
+      el.innerHTML = viHtmlCache.get(el);
+    }
+  });
+}
+
+function syncSliders(lang) {
+  document.querySelectorAll('[data-lang-slider]').forEach((slider) => {
+    slider.setAttribute('data-lang', lang);
+    slider.querySelectorAll('[data-lang-option]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lang-option') === lang;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  });
+}
+
+function stripLangQueryParam() {
+  if (!window.history?.replaceState) return;
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('lang')) return;
+  params.delete('lang');
+  const qs = params.toString();
+  const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+  window.history.replaceState(null, '', nextUrl);
+}
+
+export async function applyLanguage(targetLang) {
+  const lang = targetLang === 'en' ? 'en' : 'vi';
+  syncSliders(lang);
+
+  let pack = null;
+  if (lang === 'en') {
+    pack = await loadPagePack();
+  }
+
+  captureViMeta();
+  document.documentElement.lang = lang;
+  applyMeta(lang, pack);
+  applyAttributes(lang, pack);
+  applyContent(lang, pack);
+
+  document.documentElement.classList.remove('i18n-loading');
+  document.dispatchEvent(new CustomEvent('lunarchill:langchange', { detail: { lang } }));
+}
+
+function bindSliderEvents() {
   const sliders = document.querySelectorAll('[data-lang-slider]');
-  if (sliders.length === 0) return;
-
-  const syncAll = () => {
-    const activeLang = getCurrentLang();
-    sliders.forEach((slider) => syncSliderUI(slider, activeLang));
-  };
-
-  syncAll();
-  window.addEventListener('pageshow', syncAll);
-
   sliders.forEach((slider) => {
-    if (slider.getAttribute('data-lang-mode') === 'inline') return;
-
-    const buttons = Array.from(slider.querySelectorAll('[data-lang-option]'));
-    const activateLang = (targetLang) => {
+    const activate = (targetLang) => {
       if (!SUPPORTED_LANGS.includes(targetLang)) return;
-      const currentLang = getCurrentLang();
-      if (targetLang === currentLang) return;
-
+      if (targetLang === getCurrentLang() && !document.documentElement.classList.contains('i18n-loading')) {
+        return;
+      }
       setSavedLang(targetLang);
-      sliders.forEach((s) => syncSliderUI(s, targetLang));
-
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const delay = reducedMotion ? 0 : 180;
-      const targetUrl = getTargetUrlForLang(targetLang);
-
-      window.setTimeout(() => {
-        window.location.assign(targetUrl);
-      }, delay);
+      stripLangQueryParam();
+      applyLanguage(targetLang);
     };
 
-    buttons.forEach((btn) => {
+    slider.querySelectorAll('[data-lang-option]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const targetLang = btn.getAttribute('data-lang-option');
-        activateLang(targetLang);
+        activate(btn.getAttribute('data-lang-option'));
       });
 
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          const enBtn = slider.querySelector('[data-lang-option="en"]');
-          if (enBtn) enBtn.focus();
-          activateLang('en');
+          slider.querySelector('[data-lang-option="en"]')?.focus();
+          activate('en');
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          const viBtn = slider.querySelector('[data-lang-option="vi"]');
-          if (viBtn) viBtn.focus();
-          activateLang('vi');
+          slider.querySelector('[data-lang-option="vi"]')?.focus();
+          activate('vi');
         }
       });
     });
   });
+}
+
+export async function initI18n() {
+  bindSliderEvents();
+
+  const params = new URLSearchParams(window.location.search);
+  const queryLang = params.get('lang');
+  const savedLang = getSavedLang();
+  const initialLang = SUPPORTED_LANGS.includes(queryLang)
+    ? queryLang
+    : (savedLang || 'vi');
+
+  if (SUPPORTED_LANGS.includes(queryLang)) {
+    setSavedLang(queryLang);
+  }
+
+  if (initialLang === 'en') {
+    await applyLanguage('en');
+  } else {
+    syncSliders('vi');
+    document.documentElement.lang = 'vi';
+    document.documentElement.classList.remove('i18n-loading');
+  }
 }

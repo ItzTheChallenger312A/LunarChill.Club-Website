@@ -6,10 +6,7 @@
   <title>Nội quy Máy chủ - LunarChill 🌙</title>
   <meta name="description" content="Nội quy chính thức của máy chủ LunarChill: quy định chống gian lận, quy tắc giao tranh PvP, bảo vệ công trình căn cứ, ứng xử văn minh và quy trình xử lý khiếu nại.">
   <link rel="canonical" href="https://LunarChill.club/rules">
-  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/rules">
-  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/rules">
-  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/rules">
-  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}var l=localStorage.getItem('lunarchill_lang');if(l==='en'){document.documentElement.classList.add('i18n-loading');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},350);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
@@ -31,45 +28,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/pages/guide.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/pages/guide.css?v=20261127-2">
 </head>
-<body>
+<body data-page="rules">
 
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ">
+      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ" data-i18n-attr="title:a1">
         <img src="assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
         <span>LunarChill</span>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="guide.html" class="nav-link">Cẩm nang</a></li>
-          <li><a href="advanced-guide.html" class="nav-link">HD Chi tiết</a></li>
-          <li><a href="towns.html" class="nav-link">Thị trấn &amp; Ảnh</a></li>
-          <li><a href="rules.html" class="nav-link active" aria-current="page">Nội quy</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="t1">Trang chủ</a></li>
+          <li><a href="guide.html" class="nav-link" data-i18n="t2">Cẩm nang</a></li>
+          <li><a href="advanced-guide.html" class="nav-link" data-i18n="t3">HD Chi tiết</a></li>
+          <li><a href="towns.html" class="nav-link" data-i18n="t4">Thị trấn &amp; Ảnh</a></li>
+          <li><a href="rules.html" class="nav-link active" aria-current="page" data-i18n="t5">Nội quy</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi" data-i18n-attr="aria-label:a2">
           <span class="lang-slider-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
           <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java" data-i18n-attr="title:a3" data-i18n="t6">
           Sao chép IP Server
         </button>
-        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t7">
           Tham gia Discord
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-attr="aria-label:a4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -80,20 +77,20 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
-    <a href="index.html" class="mobile-nav-link">Trang chủ</a>
-    <a href="guide.html" class="mobile-nav-link">Cẩm nang tân thủ</a>
-    <a href="advanced-guide.html" class="mobile-nav-link">Hướng dẫn chi tiết (Nâng cao)</a>
-    <a href="towns.html" class="mobile-nav-link">Thị trấn (Towny)</a>
-    <a href="gallery.html" class="mobile-nav-link">Triển lãm ảnh (Gallery)</a>
-    <a href="rules.html" class="mobile-nav-link active" aria-current="page">Nội quy máy chủ</a>
+    <a href="index.html" class="mobile-nav-link" data-i18n="t8">Trang chủ</a>
+    <a href="guide.html" class="mobile-nav-link" data-i18n="t9">Cẩm nang tân thủ</a>
+    <a href="advanced-guide.html" class="mobile-nav-link" data-i18n="t10">Hướng dẫn chi tiết (Nâng cao)</a>
+    <a href="towns.html" class="mobile-nav-link" data-i18n="t11">Thị trấn (Towny)</a>
+    <a href="gallery.html" class="mobile-nav-link" data-i18n="t12">Triển lãm ảnh (Gallery)</a>
+    <a href="rules.html" class="mobile-nav-link active" aria-current="page" data-i18n="t13">Nội quy máy chủ</a>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc" data-i18n-html="h1">
         Sao chép IP PC (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
       </button>
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe" data-i18n-html="h2">
         Sao chép Host PE (Điện thoại): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
       </button>
-      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t14">
         Tham gia Discord
       </a>
     </div>
@@ -102,25 +99,25 @@
   <main id="main-content">
     <div class="page-hero">
       <div class="container">
-        <h1>Nội quy Máy chủ</h1>
-        <p>Bộ quy chuẩn vận hành nhằm bảo đảm môi trường sinh tồn công bằng, tôn trọng công sức xây dựng và duy trì không gian thư thái cho mọi thành viên.</p>
+        <h1 data-i18n="t15">Nội quy Máy chủ</h1>
+        <p data-i18n="t16">Bộ quy chuẩn vận hành nhằm bảo đảm môi trường sinh tồn công bằng, tôn trọng công sức xây dựng và duy trì không gian thư thái cho mọi thành viên.</p>
       </div>
     </div>
 
     <div class="container guide-layout">
       <!-- Sidebar TOC -->
-      <aside class="guide-sidebar" aria-label="Mục lục nội quy">
+      <aside class="guide-sidebar" aria-label="Mục lục nội quy" data-i18n-attr="aria-label:a5">
         <div class="lunar-card toc-card">
-          <h3>Mục lục Nội quy</h3>
+          <h3 data-i18n="t17">Mục lục Nội quy</h3>
           <ul class="toc-list">
-            <li><a href="#rule-cheating" class="toc-link">Điều 1. Chống gian lận (Hack)</a></li>
-            <li><a href="#rule-pvp" class="toc-link">Điều 2. Giao tranh &amp; Tự vệ</a></li>
-            <li><a href="#rule-wilderness" class="toc-link">Điều 3. Vùng đất Wilderness</a></li>
-            <li><a href="#rule-griefing" class="toc-link">Điều 4. Cấm phá hoại &amp; Cướp bóc</a></li>
-            <li><a href="#rule-disputes" class="toc-link">Điều 5. Giải quyết mâu thuẫn</a></li>
-            <li><a href="#rule-factions" class="toc-link">Điều 6. Chống gây hấn &amp; Chia phe</a></li>
-            <li><a href="#rule-behavior" class="toc-link">Điều 7. Văn hóa giao tiếp</a></li>
-            <li><a href="#rule-appeal" class="toc-link">Điều 8. Quy trình hỗ trợ Ticket</a></li>
+            <li><a href="#rule-cheating" class="toc-link" data-i18n="t18">Điều 1. Chống gian lận (Hack)</a></li>
+            <li><a href="#rule-pvp" class="toc-link" data-i18n="t19">Điều 2. Giao tranh &amp; Tự vệ</a></li>
+            <li><a href="#rule-wilderness" class="toc-link" data-i18n="t20">Điều 3. Vùng đất Wilderness</a></li>
+            <li><a href="#rule-griefing" class="toc-link" data-i18n="t21">Điều 4. Cấm phá hoại &amp; Cướp bóc</a></li>
+            <li><a href="#rule-disputes" class="toc-link" data-i18n="t22">Điều 5. Giải quyết mâu thuẫn</a></li>
+            <li><a href="#rule-factions" class="toc-link" data-i18n="t23">Điều 6. Chống gây hấn &amp; Chia phe</a></li>
+            <li><a href="#rule-behavior" class="toc-link" data-i18n="t24">Điều 7. Văn hóa giao tiếp</a></li>
+            <li><a href="#rule-appeal" class="toc-link" data-i18n="t25">Điều 8. Quy trình hỗ trợ Ticket</a></li>
           </ul>
         </div>
       </aside>
@@ -130,95 +127,95 @@
 
         <!-- Điều 1: Chống gian lận -->
         <section id="rule-cheating">
-          <h2>Điều 1. Quy định về phòng chống gian lận (Anti-Cheat &amp; Exploits)</h2>
-          <p style="color: var(--color-text-body); margin-bottom: 20px; line-height: 1.65;">
+          <h2 data-i18n="t26">Điều 1. Quy định về phòng chống gian lận (Anti-Cheat &amp; Exploits)</h2>
+          <p style="color: var(--color-text-body); margin-bottom: 20px; line-height: 1.65;" data-i18n="t27">
             LunarChill đề cao kỹ năng và sự nỗ lực chân chính của từng cá nhân. Mọi hành vi can thiệp phần mềm nhằm tạo lợi thế bất công đều bị xử lý nghiêm minh theo các khung chế tài:
           </p>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t28">
               1.1. Sử dụng Xray, Freecam hoặc Map Mod nhìn xuyên địa hình
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n-html="h3">
               Nghiêm cấm việc cài đặt và sử dụng mod, resource pack hoặc client có tính năng nhìn xuyên lòng đất để định vị quặng, hang động và công trình ngầm.<br>
               <em>* Trường hợp ngoại lệ được chấp nhận:</em> Sử dụng Freecam thuần túy để quay phim hoặc chụp ảnh công trình kiến trúc; sử dụng Map Mod ở chế độ hiển thị bề mặt tự nhiên (không bật tính năng radar quặng hay quét người chơi).
             </p>
-            <span class="rule-penalty">Hình thức xử lý: Nhắc nhở lần đầu và phạt giam (Jail).</span>
+            <span class="rule-penalty" data-i18n="t29">Hình thức xử lý: Nhắc nhở lần đầu và phạt giam (Jail).</span>
           </div>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t30">
               1.2. Sử dụng các công cụ can thiệp di chuyển và chiến đấu
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n="t31">
               Nghiêm cấm mọi hành vi kích hoạt các module can thiệp trực tiếp vào vật lý nhân vật và tự động hóa thao tác, bao gồm nhưng không giới hạn:
             </p>
             <ul style="margin: 6px 0 10px 20px; line-height: 1.8; font-size: 0.92rem; color: var(--color-text-body);">
-              <li><strong>Fly:</strong> Bay lượn trái phép ngoài quyền hạn sinh tồn.</li>
-              <li><strong>Kill Aura:</strong> Tự động khóa mục tiêu và tấn công mục tiêu xung quanh.</li>
-              <li><strong>Speed:</strong> Tăng tốc độ di chuyển bất thường.</li>
-              <li><strong>Double Jump:</strong> Nhảy liên tiếp trên không trung.</li>
+              <li data-i18n-html="h4"><strong>Fly:</strong> Bay lượn trái phép ngoài quyền hạn sinh tồn.</li>
+              <li data-i18n-html="h5"><strong>Kill Aura:</strong> Tự động khóa mục tiêu và tấn công mục tiêu xung quanh.</li>
+              <li data-i18n-html="h6"><strong>Speed:</strong> Tăng tốc độ di chuyển bất thường.</li>
+              <li data-i18n-html="h7"><strong>Double Jump:</strong> Nhảy liên tiếp trên không trung.</li>
             </ul>
-            <span class="rule-penalty danger">➡️ Hình thức xử lý: Phạt giam (Jail) và khóa tài khoản (Ban).</span>
+            <span class="rule-penalty danger" data-i18n="t32">➡️ Hình thức xử lý: Phạt giam (Jail) và khóa tài khoản (Ban).</span>
           </div>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t33">
               1.3. Khai thác dữ liệu Seed thế giới (Crack Seed)
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n="t34">
               Hành vi thu thập dữ liệu cấu trúc thế giới nhằm giải mã, công khai hoặc trục lợi từ Seed của máy chủ bị xem là hành vi xâm phạm tính toàn vẹn của trò chơi.
             </p>
-            <span class="rule-penalty danger">➡️ Hình thức xử lý: Khóa tài khoản vĩnh viễn ngay lập tức (Permanent Ban).</span>
+            <span class="rule-penalty danger" data-i18n="t35">➡️ Hình thức xử lý: Khóa tài khoản vĩnh viễn ngay lập tức (Permanent Ban).</span>
           </div>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t36">
               1.4. Lợi dụng lỗi hệ thống hoặc lỗ hổng để nhân bản tài nguyên (Dupe)
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n="t37">
               Khi phát hiện lỗi phát sinh trong game, người chơi có trách nhiệm báo cáo cho Ban Quản Trị. Mọi hành vi cố tình giấu giếm, truyền bá hoặc trục lợi nhân bản vật phẩm qua lỗi/glitch đều bị xử lý triệt để.
             </p>
-            <span class="rule-penalty danger">➡️ Hình thức xử lý: Thu hồi hoặc xóa toàn bộ vật phẩm dupe khỏi tài khoản liên quan.</span>
+            <span class="rule-penalty danger" data-i18n="t38">➡️ Hình thức xử lý: Thu hồi hoặc xóa toàn bộ vật phẩm dupe khỏi tài khoản liên quan.</span>
           </div>
 
-          <div class="lunar-callout" style="background: rgba(239, 68, 68, 0.08); border: 2px solid #ef4444; margin-top: 16px;">
+          <div class="lunar-callout" style="background: rgba(239, 68, 68, 0.08); border: 2px solid #ef4444; margin-top: 16px;" data-i18n-html="h8">
             <strong style="color: #fca5a5;">🚫 Khuyến cáo kỹ thuật về Mod Litematica:</strong> Tạm thời <strong>KHÔNG CÀI ĐẶT</strong> mod Litematica khi tham gia máy chủ. Hệ thống Anti-Cheat tự động hiện có thể nhận diện sai luồng packet từ mod này dẫn đến việc khóa tài khoản tự động. Ban Quản Trị sẽ thông báo khi hoàn tất kiểm tra tính tương thích.
           </div>
         </section>
 
         <!-- Điều 2: Giao tranh & Tự vệ -->
         <section id="rule-pvp">
-          <h2>Điều 2. Quy định về giao tranh (PvP) và bảo vệ căn cứ</h2>
-          <p style="color: var(--color-text-body); margin-bottom: 20px; line-height: 1.65;">
+          <h2 data-i18n="t39">Điều 2. Quy định về giao tranh (PvP) và bảo vệ căn cứ</h2>
+          <p style="color: var(--color-text-body); margin-bottom: 20px; line-height: 1.65;" data-i18n="t40">
             LunarChill vận hành theo định hướng sinh tồn hợp tác (Survival Multiplayer), không phải đấu trường tự do (Anarchy). Mọi hành vi giao chiến giữa các người chơi phải tuân thủ giới hạn rõ ràng:
           </p>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t41">
               2.1. Hành vi cố ý sát hại người chơi khác
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n="t42">
               Hành vi chủ động tấn công và hạ gục thành viên khác khi không thuộc các trường hợp cho phép được xác định là vi phạm nghiêm trọng.
             </p>
             <ul style="margin: 6px 0 10px 20px; line-height: 1.8; font-size: 0.92rem; color: var(--color-text-body);">
-              <li>Tịch thu hoặc tiêu hủy vĩnh viễn vũ khí gây án.</li>
-              <li>Phạt giam (Jail) thời lượng 1 giờ.</li>
-              <li>Bắt buộc hoàn trả 100% trang bị và tài sản cho người bị hạ gục.</li>
+              <li data-i18n="t43">Tịch thu hoặc tiêu hủy vĩnh viễn vũ khí gây án.</li>
+              <li data-i18n="t44">Phạt giam (Jail) thời lượng 1 giờ.</li>
+              <li data-i18n="t45">Bắt buộc hoàn trả 100% trang bị và tài sản cho người bị hạ gục.</li>
             </ul>
-            <span class="rule-penalty">Hình thức xử lý: Tiêu hủy vũ khí + Phạt tù 1 giờ + Hoàn trả toàn bộ đồ.</span>
+            <span class="rule-penalty" data-i18n="t46">Hình thức xử lý: Tiêu hủy vũ khí + Phạt tù 1 giờ + Hoàn trả toàn bộ đồ.</span>
           </div>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t47">
               2.2. Các trường hợp được phép giao tranh (PvP hợp lệ)
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n="t48">
               Hành động PvP chỉ được công nhận là hợp lệ trong 2 trường hợp cụ thể sau:
             </p>
             <ul style="margin: 6px 0 10px 20px; line-height: 1.8; font-size: 0.92rem; color: var(--color-text-body);">
-              <li><strong>Trường hợp 1 (Đồng thuận song phương):</strong> Cả hai bên đã trao đổi, thống nhất và chấp thuận kèo thách đấu trước khi bắt đầu.</li>
-              <li><strong>Trường hợp 2 (Quyền tự vệ căn cứ chính đáng):</strong> Khi phát hiện đối phương đang có hành vi xâm phạm hoặc phá hoại căn cứ của bạn qua một trong các dấu hiệu:
+              <li data-i18n-html="h9"><strong>Trường hợp 1 (Đồng thuận song phương):</strong> Cả hai bên đã trao đổi, thống nhất và chấp thuận kèo thách đấu trước khi bắt đầu.</li>
+              <li data-i18n-html="h10"><strong>Trường hợp 2 (Quyền tự vệ căn cứ chính đáng):</strong> Khi phát hiện đối phương đang có hành vi xâm phạm hoặc phá hoại căn cứ của bạn qua một trong các dấu hiệu:
                 <ul style="margin: 6px 0 6px 18px; list-style-type: circle;">
                   <li>Giết hại động vật nuôi hoặc thú cưng khi chưa có sự đồng ý của chủ căn cứ.</li>
                   <li>Dắt hoặc di chuyển thú cưỡi ra khỏi ranh giới Town Claim khi chưa được phép.</li>
@@ -230,10 +227,10 @@
           </div>
 
           <div class="lunar-card rule-card">
-            <strong style="color: var(--color-text-heading); font-size: 1.05rem;">
+            <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t49">
               2.3. Hướng dẫn xử lý khi xảy ra xung đột tại căn cứ
             </strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;">
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65;" data-i18n-html="h11">
               Nếu không đủ khả năng tự bảo vệ căn cứ trong thời điểm xảy ra xâm phạm, người chơi cần lưu ý:<br>
               • <strong>Không tự ý leo thang căng thẳng</strong> bằng các hành vi trả đũa tiêu cực hoặc vi phạm ngược lại quy chế.<br>
               • <strong>Lập tức báo cáo cho Ban Quản Trị</strong> qua hệ thống Ticket Discord kèm tọa độ (XYZ) để được điều tra qua CoreProtect và khôi phục hiện trạng theo thẩm quyền.
@@ -243,12 +240,12 @@
 
         <!-- Điều 3: Wilderness -->
         <section id="rule-wilderness">
-          <h2>Điều 3. Quy chế sử dụng vùng đất tự nhiên (Wilderness)</h2>
+          <h2 data-i18n="t50">Điều 3. Quy chế sử dụng vùng đất tự nhiên (Wilderness)</h2>
           <div class="lunar-card rule-card">
-            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.75; margin: 0 0 12px 0;">
+            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.75; margin: 0 0 12px 0;" data-i18n="t51">
               Mọi vùng đất tự nhiên chưa thuộc quyền quản lý của bất kỳ Thị trấn nào (Wilderness) được xác định là tài nguyên công cộng. Toàn bộ người chơi đều có quyền tự do khai thác tài nguyên, canh tác và sinh tồn.
             </p>
-            <div class="lunar-callout callout-info" style="margin: 12px 0 0 0;">
+            <div class="lunar-callout callout-info" style="margin: 12px 0 0 0;" data-i18n-html="h12">
               <strong>Nguyên tắc tôn trọng công trình:</strong> Trường hợp một khu vực đang có công trình nhà ở hoặc căn cứ đang trong quá trình xây dựng nhưng chủ nhân chưa kịp hoàn tất thủ tục claim đất, các thành viên khác có trách nhiệm tôn trọng thành quả lao động của họ và <strong>không được phép phá hoại hay chiếm đoạt</strong>.
             </div>
           </div>
@@ -256,16 +253,16 @@
 
         <!-- Điều 4: Phá base & Cướp bóc -->
         <section id="rule-griefing">
-          <h2>Điều 4. Nghiêm cấm hành vi phá hoại công trình và cướp bóc (No Griefing)</h2>
+          <h2 data-i18n="t52">Điều 4. Nghiêm cấm hành vi phá hoại công trình và cướp bóc (No Griefing)</h2>
           <div class="lunar-card rule-card" style="border-color: #ef4444;">
-            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.75; margin: 0 0 12px 0;">
+            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.75; margin: 0 0 12px 0;" data-i18n="t53">
               Máy chủ áp dụng nguyên tắc xử lý nghiêm khắc nhất đối với các hành vi cố ý:
             </p>
             <ul style="margin: 6px 0 12px 20px; line-height: 1.8; font-size: 0.94rem; color: var(--color-text-body);">
-              <li><strong>Phá hoại căn cứ</strong>, làm hư hại công trình kiến trúc của người chơi khác.</li>
-              <li><strong>Sát hại người chơi nhằm mục đích cướp đoạt tài sản</strong> (griefing &amp; looting bất hợp pháp).</li>
+              <li data-i18n-html="h13"><strong>Phá hoại căn cứ</strong>, làm hư hại công trình kiến trúc của người chơi khác.</li>
+              <li data-i18n-html="h14"><strong>Sát hại người chơi nhằm mục đích cướp đoạt tài sản</strong> (griefing &amp; looting bất hợp pháp).</li>
             </ul>
-            <span class="rule-penalty danger" style="font-size: 0.94rem; padding: 6px 14px;">
+            <span class="rule-penalty danger" style="font-size: 0.94rem; padding: 6px 14px;" data-i18n="t54">
               ➡️ Hình thức xử lý: Khóa tài khoản vĩnh viễn (Permanent Ban), không có ngoại lệ.
             </span>
           </div>
@@ -273,65 +270,65 @@
 
         <!-- Điều 5: Giải quyết mâu thuẫn -->
         <section id="rule-disputes">
-          <h2>Điều 5. Quy trình giải quyết mâu thuẫn và tranh chấp</h2>
+          <h2 data-i18n="t55">Điều 5. Quy trình giải quyết mâu thuẫn và tranh chấp</h2>
           <div class="lunar-card rule-card">
-            <p style="color: var(--color-text-body); line-height: 1.7; margin: 0 0 10px 0; font-size: 0.94rem;">
+            <p style="color: var(--color-text-body); line-height: 1.7; margin: 0 0 10px 0; font-size: 0.94rem;" data-i18n="t56">
               Khi phát sinh bất đồng hoặc tranh chấp quyền lợi giữa các thành viên:
             </p>
             <ul style="margin: 8px 0 12px 20px; line-height: 1.85; font-size: 0.92rem; color: var(--color-text-body);">
-              <li>Ưu tiên giải quyết hòa nhã và bình tĩnh trong phạm vi nội bộ máy chủ.</li>
-              <li><strong>Nghiêm cấm phát tán tranh cãi, bêu rếu thông tin cá nhân</strong> hoặc đưa mâu thuẫn lên các nhóm mạng xã hội và nền tảng bên ngoài.</li>
-              <li>Trường hợp hai bên không đạt được thỏa thuận chung, vui lòng gửi yêu cầu hỗ trợ qua Ticket Discord để Ban Quản Trị đối soát dữ liệu và phân xử khách quan.</li>
+              <li data-i18n="t57">Ưu tiên giải quyết hòa nhã và bình tĩnh trong phạm vi nội bộ máy chủ.</li>
+              <li data-i18n-html="h15"><strong>Nghiêm cấm phát tán tranh cãi, bêu rếu thông tin cá nhân</strong> hoặc đưa mâu thuẫn lên các nhóm mạng xã hội và nền tảng bên ngoài.</li>
+              <li data-i18n="t58">Trường hợp hai bên không đạt được thỏa thuận chung, vui lòng gửi yêu cầu hỗ trợ qua Ticket Discord để Ban Quản Trị đối soát dữ liệu và phân xử khách quan.</li>
             </ul>
           </div>
         </section>
 
         <!-- Điều 6: Gây hấn & Chia rẽ -->
         <section id="rule-factions">
-          <h2>Điều 6. Chống gây hấn và chia rẽ cộng đồng</h2>
+          <h2 data-i18n="t59">Điều 6. Chống gây hấn và chia rẽ cộng đồng</h2>
           <div class="lunar-card rule-card">
-            <p style="font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65; margin: 0 0 10px 0;">
+            <p style="font-size: 0.92rem; color: var(--color-text-body); line-height: 1.65; margin: 0 0 10px 0;" data-i18n="t60">
               Nhằm duy trì một không gian giải trí văn minh, gắn kết và bình yên, nghiêm cấm các hành vi:
             </p>
             <ul style="margin: 6px 0 12px 20px; line-height: 1.8; font-size: 0.92rem; color: var(--color-text-body);">
-              <li>Gây hấn, khiêu khích hoặc cố tình tạo mâu thuẫn tiêu cực giữa các người chơi hoặc thị trấn.</li>
-              <li>Lôi kéo bè phái với mục đích cô lập, bài trừ hoặc chèn ép thành viên khác.</li>
-              <li>Kích động, xúi giục người chơi khác công kích lẫn nhau dưới mọi hình thức.</li>
+              <li data-i18n="t61">Gây hấn, khiêu khích hoặc cố tình tạo mâu thuẫn tiêu cực giữa các người chơi hoặc thị trấn.</li>
+              <li data-i18n="t62">Lôi kéo bè phái với mục đích cô lập, bài trừ hoặc chèn ép thành viên khác.</li>
+              <li data-i18n="t63">Kích động, xúi giục người chơi khác công kích lẫn nhau dưới mọi hình thức.</li>
             </ul>
-            <span class="rule-penalty">Hình thức xử lý: Nhắc nhở, cảnh cáo, cấm chat (Mute) hoặc khóa tài khoản tùy theo mức độ vi phạm.</span>
+            <span class="rule-penalty" data-i18n="t64">Hình thức xử lý: Nhắc nhở, cảnh cáo, cấm chat (Mute) hoặc khóa tài khoản tùy theo mức độ vi phạm.</span>
           </div>
         </section>
 
         <!-- Điều 7: Văn hóa giao tiếp -->
         <section id="rule-behavior">
-          <h2>Điều 7. Quy chuẩn văn hóa giao tiếp và ứng xử</h2>
+          <h2 data-i18n="t65">Điều 7. Quy chuẩn văn hóa giao tiếp và ứng xử</h2>
           <div class="lunar-card rule-card">
-            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.7; margin: 0 0 10px 0;">
+            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.7; margin: 0 0 10px 0;" data-i18n="t66">
               Sự tôn trọng và lịch sự là nền tảng cốt lõi của cộng đồng LunarChill. Tất cả người chơi khi tham gia trao đổi trên kênh chat in-game và máy chủ Discord cần tuân thủ:
             </p>
             <ul style="margin: 6px 0 14px 20px; line-height: 1.85; font-size: 0.92rem; color: var(--color-text-body);">
-              <li><strong>Không sử dụng từ ngữ thô tục, chửi bậy</strong> hoặc xúc phạm danh dự của người khác.</li>
-              <li><strong>Không chia sẻ nội dung khiêu dâm, hình ảnh 18+</strong> hoặc các ấn phẩm phản cảm, đồi trụy.</li>
-              <li><strong>Không có các phát ngôn mang tính xúc phạm</strong>, kỳ thị vùng miền, giới tính, tôn giáo hoặc quấy rối dưới mọi hình thức.</li>
+              <li data-i18n-html="h16"><strong>Không sử dụng từ ngữ thô tục, chửi bậy</strong> hoặc xúc phạm danh dự của người khác.</li>
+              <li data-i18n-html="h17"><strong>Không chia sẻ nội dung khiêu dâm, hình ảnh 18+</strong> hoặc các ấn phẩm phản cảm, đồi trụy.</li>
+              <li data-i18n-html="h18"><strong>Không có các phát ngôn mang tính xúc phạm</strong>, kỳ thị vùng miền, giới tính, tôn giáo hoặc quấy rối dưới mọi hình thức.</li>
             </ul>
-            <span class="rule-penalty danger">Hình thức xử lý: Cảnh cáo, cấm phát ngôn (Mute từ 1 đến 72 giờ) hoặc đình chỉ quyền truy cập máy chủ.</span>
+            <span class="rule-penalty danger" data-i18n="t67">Hình thức xử lý: Cảnh cáo, cấm phát ngôn (Mute từ 1 đến 72 giờ) hoặc đình chỉ quyền truy cập máy chủ.</span>
           </div>
         </section>
 
         <!-- Điều 8: Quy trình khiếu nại -->
         <section id="rule-appeal">
-          <h2>Điều 8. Quy trình tiếp nhận khiếu nại và Hỗ trợ Ticket</h2>
+          <h2 data-i18n="t68">Điều 8. Quy trình tiếp nhận khiếu nại và Hỗ trợ Ticket</h2>
           <div class="lunar-card" style="padding: 24px;">
-            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.7;">
+            <p style="font-size: 0.94rem; color: var(--color-text-body); line-height: 1.7;" data-i18n="t69">
               Nếu phát hiện hành vi vi phạm, bị phá hoại tài sản hoặc cho rằng quyết định kỷ luật có sự nhầm lẫn, người chơi thực hiện theo quy trình chuẩn sau:
             </p>
             <ol style="margin: 12px 0 18px 20px; line-height: 1.85; font-size: 0.92rem; color: var(--color-text-body);">
-              <li>Truy cập máy chủ Discord chính thức của LunarChill.</li>
-              <li>Vào kênh <strong>#tạo-ticket</strong> để tạo phiên làm việc riêng tư với Ban Quản Trị.</li>
-              <li>Cung cấp thông tin cụ thể: Tọa độ (XYZ) xảy ra sự việc, thời gian ước tính, tên nhân vật liên quan và hình ảnh/video bằng chứng (nếu có).</li>
-              <li>Ban Quản Trị tiến hành trích xuất dữ liệu nhật ký hệ thống <strong>CoreProtect</strong> để xác minh và xử lý công tâm theo đúng khung quy định.</li>
+              <li data-i18n="t70">Truy cập máy chủ Discord chính thức của LunarChill.</li>
+              <li data-i18n-html="h19">Vào kênh <strong>#tạo-ticket</strong> để tạo phiên làm việc riêng tư với Ban Quản Trị.</li>
+              <li data-i18n="t71">Cung cấp thông tin cụ thể: Tọa độ (XYZ) xảy ra sự việc, thời gian ước tính, tên nhân vật liên quan và hình ảnh/video bằng chứng (nếu có).</li>
+              <li data-i18n-html="h20">Ban Quản Trị tiến hành trích xuất dữ liệu nhật ký hệ thống <strong>CoreProtect</strong> để xác minh và xử lý công tâm theo đúng khung quy định.</li>
             </ol>
-            <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+            <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t72">
               Mở Ticket hỗ trợ trên Discord ↗
             </a>
           </div>
@@ -350,7 +347,7 @@
             <img src="assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
             <strong class="footer-brand-name">LunarChill</strong>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="t73">
             Máy chủ sinh tồn Minecraft thư thái, công bằng và không pay-to-win.
           </p>
           <p class="mojang-disclaimer">
@@ -359,27 +356,27 @@
         </div>
 
         <div class="footer-col">
-          <h4>Khám phá</h4>
+          <h4 data-i18n="t74">Khám phá</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="guide.html">Cẩm nang</a></li>
-            <li><a href="advanced-guide.html">HD Chi tiết</a></li>
-            <li><a href="towns.html">Thị trấn (Towny)</a></li>
-            <li><a href="gallery.html">Triển lãm (Gallery)</a></li>
-            <li><a href="rules.html" aria-current="page">Nội quy</a></li>
+            <li><a href="index.html" data-i18n="t75">Trang chủ</a></li>
+            <li><a href="guide.html" data-i18n="t76">Cẩm nang</a></li>
+            <li><a href="advanced-guide.html" data-i18n="t77">HD Chi tiết</a></li>
+            <li><a href="towns.html" data-i18n="t78">Thị trấn (Towny)</a></li>
+            <li><a href="gallery.html" data-i18n="t79">Triển lãm (Gallery)</a></li>
+            <li><a href="rules.html" aria-current="page" data-i18n="t80">Nội quy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Văn bản</h4>
+          <h4 data-i18n="t81">Văn bản</h4>
           <ul class="footer-links">
-            <li><a href="terms.html">Điều khoản dịch vụ</a></li>
-            <li><a href="privacy.html">Chính sách bảo mật</a></li>
+            <li><a href="terms.html" data-i18n="t82">Điều khoản dịch vụ</a></li>
+            <li><a href="privacy.html" data-i18n="t83">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Cộng đồng</h4>
+          <h4 data-i18n="t84">Cộng đồng</h4>
           <ul class="footer-links">
             <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord ↗</a></li>
           </ul>
@@ -392,6 +389,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-2"></script>
 </body>
 </html>

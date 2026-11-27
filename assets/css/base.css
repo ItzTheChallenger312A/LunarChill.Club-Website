@@ -35,6 +35,11 @@ body {
   overflow-x: clip;
   background-color: var(--color-bg-base);
   color: var(--color-text-body);
+  transition: opacity 0.12s ease;
+}
+
+html.i18n-loading body {
+  opacity: 0;
 }
 
 ::selection {

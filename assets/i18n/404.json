@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "404 - Lost in The End",
+    "description": "The page you are looking for does not exist on LunarChill."
+  },
+  "text": {
+    "errTitle": "404: Page Not Found",
+    "errSlogan": "\"Just chill, don’t rush. Looks like you wandered into The End.\"",
+    "errDesc": "The page you are looking for does not exist or has been moved to different coordinates.",
+    "errHome": "Back to Home",
+    "errGuide": "View Starter Guide"
+  },
+  "html": {},
+  "attrs": {
+    "sliderLabel": "Select language"
+  }
+}

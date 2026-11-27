@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/en", "destination": "/?lang=en", "permanent": true },
+    { "source": "/en/", "destination": "/?lang=en", "permanent": true },
+    { "source": "/en/low-end-mods", "destination": "/mods?lang=en", "permanent": true },
+    { "source": "/en/low-end-mods.html", "destination": "/mods?lang=en", "permanent": true },
+    { "source": "/en/:path*", "destination": "/:path*?lang=en", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/guide", "destination": "/guide.html" },
     { "source": "/advanced-guide", "destination": "/advanced-guide.html" },
@@ -9,26 +16,12 @@
     { "source": "/stellarity", "destination": "/stellarity.html" },
     { "source": "/nullscape", "destination": "/nullscape.html" },
     { "source": "/mods", "destination": "/mods.html" },
-    { "source": "/low-end-mods", "destination": "/low-end-mods.html" },
+    { "source": "/low-end-mods", "destination": "/mods.html" },
     { "source": "/towns", "destination": "/towns.html" },
     { "source": "/gallery", "destination": "/gallery.html" },
     { "source": "/rules", "destination": "/rules.html" },
     { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/en/", "destination": "/en/index.html" },
-    { "source": "/en/guide", "destination": "/en/guide.html" },
-    { "source": "/en/advanced-guide", "destination": "/en/advanced-guide.html" },
-    { "source": "/en/the-end", "destination": "/en/the-end.html" },
-    { "source": "/en/stellarity", "destination": "/en/stellarity.html" },
-    { "source": "/en/nullscape", "destination": "/en/nullscape.html" },
-    { "source": "/en/mods", "destination": "/en/mods.html" },
-    { "source": "/en/low-end-mods", "destination": "/en/low-end-mods.html" },
-    { "source": "/en/towns", "destination": "/en/towns.html" },
-    { "source": "/en/gallery", "destination": "/en/gallery.html" },
-    { "source": "/en/rules", "destination": "/en/rules.html" },
-    { "source": "/en/terms", "destination": "/en/terms.html" },
-    { "source": "/en/privacy", "destination": "/en/privacy.html" }
+    { "source": "/privacy", "destination": "/privacy.html" }
   ],
   "headers": [
     {
@@ -76,6 +69,23 @@
     },
     {
       "source": "/assets/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Cloudflare-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/i18n/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

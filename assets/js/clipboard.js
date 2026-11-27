@@ -2,7 +2,7 @@
  * LunarChill Clipboard Module (clipboard.js)
  * Xử lý 1-Click Copy IP với kiểm tra kết quả thực tế và Toast feedback an toàn (XSS-safe)
  */
-import { t } from './i18n.js?v=20261127-1';
+import { t } from './i18n.js?v=20261127-2';
 
 export function copyToClipboard(text, onSuccess, onFailure) {
   if (navigator.clipboard && window.isSecureContext) {

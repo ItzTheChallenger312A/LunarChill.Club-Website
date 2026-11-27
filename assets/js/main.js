@@ -1,87 +1,83 @@
 /**
  * LunarChill Main Application Entry (main.js)
- * Khởi tạo SSOT bindings, Clipboard actions (chống race-condition timeout),
- * Mobile Drawer Accessibility (inert + Tab/Shift+Tab Focus Trap + Escape), và Server Status.
+ * Initializes config bindings, unified in-place i18n, delegated clipboard actions,
+ * accessible mobile drawer focus trap, gallery filters, and server status polling.
  */
-import { CONFIG } from './config.js?v=20261127-1';
-import { copyToClipboard, showToast } from './clipboard.js?v=20261127-1';
-import { StatusService } from './status-service.js?v=20261127-1';
-import { initLanguageSlider, t } from './i18n.js?v=20261127-1';
+import { CONFIG } from './config.js?v=20261127-2';
+import { copyToClipboard, showToast } from './clipboard.js?v=20261127-2';
+import { StatusService } from './status-service.js?v=20261127-2';
+import { initI18n, t } from './i18n.js?v=20261127-2';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // 0. Khởi tạo Language Selection Slider (VI | EN)
-  initLanguageSlider();
-  // 1. Đồng bộ dữ liệu hiển thị từ CONFIG (Single Source of Truth)
-  const configTextNodes = document.querySelectorAll('[data-config-text]');
-  configTextNodes.forEach(node => {
+function syncConfigBindings() {
+  document.querySelectorAll('[data-config-text]').forEach((node) => {
     const key = node.getAttribute('data-config-text');
     if (key && key in CONFIG && (typeof CONFIG[key] === 'string' || typeof CONFIG[key] === 'number')) {
       node.textContent = String(CONFIG[key]);
     }
   });
 
-  // 2. Khởi tạo Live Server Status Service
-  const statusDot = document.getElementById('server-status-dot');
-  const statusText = document.getElementById('server-status-text');
-  if (statusDot && statusText) {
-    const statusService = new StatusService({ dot: statusDot, text: statusText });
-    statusService.init();
+  document.querySelectorAll('[data-link="discord"]').forEach((link) => {
+    link.href = CONFIG.DISCORD_INVITE_URL;
+  });
+}
+
+function resolveCopyValue(btn) {
+  const targetKey = btn.getAttribute('data-copy-target');
+  if (targetKey && targetKey in CONFIG.COPY_TARGETS) {
+    return CONFIG.COPY_TARGETS[targetKey];
   }
+  return btn.getAttribute('data-copy') || btn.getAttribute('data-ip') || CONFIG.SERVER_ADDRESS_JAVA;
+}
 
-  // 3. Xử lý nút Copy IP & Command Chips (Quản lý timeout riêng cho từng nút)
-  const buttonTimeouts = new WeakMap();
-  const originalButtonMarkup = new WeakMap();
+document.addEventListener('DOMContentLoaded', async () => {
+  const activeCopyTimers = new Map();
 
-  function resolveCopyValue(btn) {
-    const targetKey = btn.getAttribute('data-copy-target');
-    if (targetKey && targetKey in CONFIG.COPY_TARGETS) {
-      return CONFIG.COPY_TARGETS[targetKey];
-    }
-    const explicitValue = btn.getAttribute('data-copy') || btn.getAttribute('data-ip');
-    return explicitValue || CONFIG.SERVER_ADDRESS_JAVA;
-  }
-
-  const copyButtons = document.querySelectorAll('[data-action="copy-ip"]');
-  copyButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const valueToCopy = resolveCopyValue(btn);
-
-      copyToClipboard(
-        valueToCopy,
-        () => {
-          showToast(t('copySuccess', valueToCopy), 'success');
-
-          // Lưu markup gốc chỉ ở lần đầu tiên khi nút chưa ở trạng thái copied
-          if (!originalButtonMarkup.has(btn)) {
-            originalButtonMarkup.set(btn, btn.innerHTML);
-          }
-
-          // Hủy timeout cũ nếu người dùng click liên tiếp
-          const existingTimer = buttonTimeouts.get(btn);
-          if (existingTimer) {
-            clearTimeout(existingTimer);
-          }
-
-          btn.innerHTML = `<span>✓</span> <span>${t('copiedLabel')}</span>`;
-          btn.classList.add('copied');
-
-          const timerId = setTimeout(() => {
-            btn.innerHTML = originalButtonMarkup.get(btn) ?? valueToCopy;
-            btn.classList.remove('copied');
-            buttonTimeouts.delete(btn);
-          }, 2000);
-
-          buttonTimeouts.set(btn, timerId);
-        },
-        () => {
-          showToast(t('copyError', valueToCopy), 'error');
-        }
-      );
+  function clearActiveCopyTimers() {
+    activeCopyTimers.forEach((timerId, btn) => {
+      clearTimeout(timerId);
+      delete btn.dataset.copyOrigHtml;
+      btn.classList.remove('copied');
     });
+    activeCopyTimers.clear();
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action="copy-ip"]');
+    if (!btn) return;
+    e.preventDefault();
+
+    const valueToCopy = resolveCopyValue(btn);
+    copyToClipboard(
+      valueToCopy,
+      () => {
+        showToast(t('copySuccess', valueToCopy), 'success');
+
+        const existingTimer = activeCopyTimers.get(btn);
+        if (existingTimer) {
+          clearTimeout(existingTimer);
+        } else if (!btn.dataset.copyOrigHtml) {
+          btn.dataset.copyOrigHtml = btn.innerHTML;
+        }
+
+        btn.innerHTML = `<span>✓</span> <span>${t('copiedLabel')}</span>`;
+        btn.classList.add('copied');
+
+        const timerId = window.setTimeout(() => {
+          btn.innerHTML = btn.dataset.copyOrigHtml ?? valueToCopy;
+          delete btn.dataset.copyOrigHtml;
+          btn.classList.remove('copied');
+          activeCopyTimers.delete(btn);
+        }, 2000);
+
+        activeCopyTimers.set(btn, timerId);
+      },
+      () => {
+        showToast(t('copyError', valueToCopy), 'error');
+      }
+    );
   });
 
-  // 4. Xử lý Mobile Navigation Drawer (inert + Focus Trap thực sự + Escape)
+  // Mobile navigation drawer with focus trap
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
 
@@ -101,6 +97,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return mobileToggle ? [mobileToggle, ...drawerItems] : drawerItems;
   }
 
+  function syncMobileToggleLabel() {
+    if (!mobileToggle || !mobileDrawer) return;
+    const isOpen = mobileDrawer.classList.contains('open');
+    mobileToggle.setAttribute('aria-label', isOpen ? t('navCloseLabel') : t('navOpenLabel'));
+  }
+
   function closeDrawer(returnFocus = true) {
     if (!mobileDrawer || !mobileDrawer.classList.contains('open')) return;
     mobileDrawer.classList.remove('open');
@@ -109,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileToggle) {
       mobileToggle.setAttribute('aria-expanded', 'false');
-      mobileToggle.setAttribute('aria-label', t('navOpenLabel'));
+      syncMobileToggleLabel();
       mobileToggle.innerHTML = ICON_MENU;
       if (returnFocus) {
         mobileToggle.focus();
@@ -125,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileToggle) {
       mobileToggle.setAttribute('aria-expanded', 'true');
-      mobileToggle.setAttribute('aria-label', t('navCloseLabel'));
+      syncMobileToggleLabel();
       mobileToggle.innerHTML = ICON_CLOSE;
     }
 
@@ -153,7 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Focus Trap khi nhấn Tab / Shift + Tab
       if (e.key === 'Tab') {
         const focusable = getFocusableDrawerElements();
         if (focusable.length === 0) return;
@@ -171,48 +172,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const drawerInteractiveItems = mobileDrawer.querySelectorAll('a, button');
-    drawerInteractiveItems.forEach(item => {
-      item.addEventListener('click', () => {
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) {
         closeDrawer(false);
-      });
+      }
     });
   }
 
-  // 5. Cập nhật dynamic Discord links từ CONFIG
-  const discordLinks = document.querySelectorAll('[data-link="discord"]');
-  discordLinks.forEach(link => {
-    link.href = CONFIG.DISCORD_INVITE_URL;
-  });
-
-  // 6. Bộ lọc danh mục trang Triển lãm (gallery.html + hỗ trợ liên kết chéo #filter-towns)
+  // Gallery category filtering (gallery.html)
   const filterButtons = document.querySelectorAll('[data-gallery-filter]');
-  if (filterButtons.length > 0) {
+  let activeGalleryCategory = 'all';
+
+  function applyGalleryFilter(category) {
+    if (filterButtons.length === 0) return;
+    activeGalleryCategory = category;
     const filterStatusLabel = document.getElementById('gallery-active-filter-label');
     const filterLabels = t('galleryFilters');
 
-    const applyGalleryFilter = (category) => {
-      filterButtons.forEach(btn => {
-        const isMatch = btn.getAttribute('data-gallery-filter') === category;
-        btn.classList.toggle('active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      });
+    filterButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-gallery-filter') === category;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
 
-      if (filterStatusLabel && filterLabels[category]) {
-        filterStatusLabel.textContent = filterLabels[category];
-      }
+    if (filterStatusLabel && filterLabels?.[category]) {
+      filterStatusLabel.textContent = filterLabels[category];
+    }
 
-      const galleryItems = document.querySelectorAll('[data-gallery-category]');
-      galleryItems.forEach(item => {
-        const itemCat = item.getAttribute('data-gallery-category');
-        item.hidden = category !== 'all' && itemCat !== category;
-      });
-    };
+    document.querySelectorAll('[data-gallery-category]').forEach((item) => {
+      const itemCat = item.getAttribute('data-gallery-category');
+      item.hidden = category !== 'all' && itemCat !== category;
+    });
+  }
 
-    filterButtons.forEach(btn => {
+  if (filterButtons.length > 0) {
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const category = btn.getAttribute('data-gallery-filter') || 'all';
-        applyGalleryFilter(category);
+        applyGalleryFilter(btn.getAttribute('data-gallery-filter') || 'all');
       });
     });
 
@@ -220,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const hash = window.location.hash;
       if (hash.startsWith('#filter-')) {
         const cat = hash.replace('#filter-', '');
-        if (filterLabels[cat]) {
+        if (t('galleryFilters')?.[cat]) {
           applyGalleryFilter(cat);
         }
       }
@@ -230,73 +226,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', syncFilterFromHash);
   }
 
-  // 6.5. Điều khiển tạm dừng / phát tiếp video nền lặp ([data-loop] & [data-loop-toggle])
-  document.querySelectorAll('[data-loop]').forEach(stage => {
-    const video = stage.querySelector('video');
-    const toggleBtn = stage.querySelector('[data-loop-toggle]');
-    if (!video || !toggleBtn) return;
-
-    toggleBtn.addEventListener('click', () => {
-      if (video.paused) {
-        video.play();
-        toggleBtn.textContent = t('videoPause');
-        toggleBtn.setAttribute('aria-pressed', 'false');
-      } else {
-        video.pause();
-        toggleBtn.textContent = t('videoResume');
-        toggleBtn.setAttribute('aria-pressed', 'true');
-      }
-    });
+  // Initialize language switcher before status rendering so labels start in the active locale
+  let statusService = null;
+  document.addEventListener('lunarchill:langchange', () => {
+    clearActiveCopyTimers();
+    syncConfigBindings();
+    syncMobileToggleLabel();
+    applyGalleryFilter(activeGalleryCategory);
+    if (statusService) {
+      statusService.rerender();
+    }
   });
 
-  // 7. Tương tác Hotspots trên Đảo Nổi (Hero Island Showcase)
-  const islandHotspots = document.querySelectorAll('.island-hotspot');
-  const btnExplore = document.getElementById('btn-explore-world');
+  await initI18n();
+  syncConfigBindings();
 
-  if (islandHotspots.length > 0) {
-    islandHotspots.forEach(spot => {
-      const pin = spot.querySelector('.hotspot-pin');
-      if (pin) {
-        pin.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isActive = spot.classList.contains('active');
-          islandHotspots.forEach(s => s.classList.remove('active'));
-          if (!isActive) {
-            spot.classList.add('active');
-          }
-        });
-      }
-    });
-
-    document.addEventListener('click', () => {
-      islandHotspots.forEach(s => s.classList.remove('active'));
-    });
-
-    if (btnExplore) {
-      btnExplore.addEventListener('click', (e) => {
-        const islandShowcase = document.getElementById('island-showcase');
-        if (islandShowcase && window.innerWidth <= 992) {
-          e.preventDefault();
-          islandShowcase.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        let currentIdx = 0;
-        islandHotspots.forEach(s => s.classList.remove('active'));
-        islandHotspots[0]?.classList.add('active');
-
-        const interval = setInterval(() => {
-          currentIdx++;
-          if (currentIdx < islandHotspots.length) {
-            islandHotspots.forEach(s => s.classList.remove('active'));
-            islandHotspots[currentIdx]?.classList.add('active');
-          } else {
-            clearInterval(interval);
-            setTimeout(() => {
-              islandHotspots.forEach(s => s.classList.remove('active'));
-            }, 3000);
-          }
-        }, 1800);
-      });
-    }
+  const statusDot = document.getElementById('server-status-dot');
+  const statusText = document.getElementById('server-status-text');
+  if (statusDot && statusText) {
+    statusService = new StatusService({ dot: statusDot, text: statusText });
+    statusService.init();
   }
 });

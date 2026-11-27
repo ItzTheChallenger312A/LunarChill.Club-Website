@@ -6,10 +6,7 @@
   <title>Cẩm nang Tân thủ - LunarChill 🌙</title>
   <meta name="description" content="Hướng dẫn kết nối Java & Bedrock/PE, bảng tra cứu lệnh in-game, cơ chế sinh tồn đào chậm, oxy, nước và mod client tại máy chủ Minecraft LunarChill.">
   <link rel="canonical" href="https://LunarChill.club/guide">
-  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/guide">
-  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/guide">
-  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/guide">
-  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}var l=localStorage.getItem('lunarchill_lang');if(l==='en'){document.documentElement.classList.add('i18n-loading');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},350);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
@@ -32,45 +29,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/pages/guide.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/pages/guide.css?v=20261127-2">
 </head>
-<body>
+<body data-page="guide">
 
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ">
+      <a href="index.html" class="brand-link" title="LunarChill.Club Trang chủ" data-i18n-attr="title:a1">
         <img src="assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
         <span>LunarChill</span>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="guide.html" class="nav-link active" aria-current="page">Cẩm nang</a></li>
-          <li><a href="advanced-guide.html" class="nav-link">HD Chi tiết</a></li>
-          <li><a href="towns.html" class="nav-link">Thị trấn &amp; Ảnh</a></li>
-          <li><a href="rules.html" class="nav-link">Nội quy</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="t1">Trang chủ</a></li>
+          <li><a href="guide.html" class="nav-link active" aria-current="page" data-i18n="t2">Cẩm nang</a></li>
+          <li><a href="advanced-guide.html" class="nav-link" data-i18n="t3">HD Chi tiết</a></li>
+          <li><a href="towns.html" class="nav-link" data-i18n="t4">Thị trấn &amp; Ảnh</a></li>
+          <li><a href="rules.html" class="nav-link" data-i18n="t5">Nội quy</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi" data-i18n-attr="aria-label:a2">
           <span class="lang-slider-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
           <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java" data-i18n-attr="title:a3" data-i18n="t6">
           Sao chép IP Server
         </button>
-        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t7">
           Tham gia Discord
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-attr="aria-label:a4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -81,21 +78,21 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
-    <a href="index.html" class="mobile-nav-link">Trang chủ</a>
-    <a href="guide.html" class="mobile-nav-link" aria-current="page">Cẩm nang tân thủ</a>
-    <a href="advanced-guide.html" class="mobile-nav-link">Hướng dẫn chi tiết (Nâng cao)</a>
+    <a href="index.html" class="mobile-nav-link" data-i18n="t8">Trang chủ</a>
+    <a href="guide.html" class="mobile-nav-link" aria-current="page" data-i18n="t9">Cẩm nang tân thủ</a>
+    <a href="advanced-guide.html" class="mobile-nav-link" data-i18n="t10">Hướng dẫn chi tiết (Nâng cao)</a>
     <a href="the-end.html" class="mobile-nav-link">The End: Stellarity &amp; Nullscape</a>
-    <a href="towns.html" class="mobile-nav-link">Thị trấn (Towny)</a>
-    <a href="gallery.html" class="mobile-nav-link">Triển lãm ảnh (Gallery)</a>
-    <a href="rules.html" class="mobile-nav-link">Nội quy máy chủ</a>
+    <a href="towns.html" class="mobile-nav-link" data-i18n="t11">Thị trấn (Towny)</a>
+    <a href="gallery.html" class="mobile-nav-link" data-i18n="t12">Triển lãm ảnh (Gallery)</a>
+    <a href="rules.html" class="mobile-nav-link" data-i18n="t13">Nội quy máy chủ</a>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc" data-i18n-html="h1">
         Sao chép IP PC (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
       </button>
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe" data-i18n-html="h2">
         Sao chép Host PE (Điện thoại): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
       </button>
-      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t14">
         Tham gia Discord
       </a>
     </div>
@@ -105,17 +102,17 @@
     <!-- Hero Banner (Figma Spec) -->
     <div class="page-hero">
       <div class="container">
-        <h1 style="font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em;">
+        <h1 style="font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em;" data-i18n="t15">
           Cẩm nang sinh tồn LunarChill
         </h1>
-        <p style="color: var(--color-text-body); max-width: 720px; margin: 0 auto 24px auto; font-size: 1.05rem; line-height: 1.6;">
+        <p style="color: var(--color-text-body); max-width: 720px; margin: 0 auto 24px auto; font-size: 1.05rem; line-height: 1.6;" data-i18n="t16">
           Hướng dẫn kết nối, bảng lệnh thông dụng, cơ chế đào sâu, dưỡng khí oxy và các mod client được khuyên dùng khi tham gia máy chủ.
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary" data-action="copy-ip" data-copy-target="java">
+          <button type="button" class="btn btn-primary" data-action="copy-ip" data-copy-target="java" data-i18n="t17">
             Sao chép IP Server
           </button>
-          <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-secondary">
+          <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-secondary" data-i18n="t18">
             Tham gia Discord
           </a>
         </div>
@@ -124,17 +121,17 @@
 
     <div class="container guide-layout">
       <!-- Sidebar TOC (Sticky) -->
-      <aside class="guide-sidebar" aria-label="Mục lục cẩm nang">
+      <aside class="guide-sidebar" aria-label="Mục lục cẩm nang" data-i18n-attr="aria-label:a5">
         <div class="lunar-card toc-card">
-          <h3>Mục lục cẩm nang</h3>
+          <h3 data-i18n="t19">Mục lục cẩm nang</h3>
           <ul class="toc-list">
-            <li><a href="#connect" class="toc-link">1. Kết nối máy chủ</a></li>
-            <li><a href="#start" class="toc-link">2. Vừa vào game? Bắt đầu từ đây</a></li>
-            <li><a href="#commands" class="toc-link">3. Bảng lệnh thông dụng</a></li>
-            <li><a href="#mechanics" class="toc-link">4. Cơ chế sinh tồn đặc trưng</a></li>
-            <li><a href="#world-rules" class="toc-link">5. Quy tắc thế giới &amp; Quái vật</a></li>
-            <li><a href="#mods" class="toc-link">6. Mod Client khuyên dùng</a></li>
-            <li><a href="#faq" class="toc-link">7. Có gì vướng? Xem FAQ</a></li>
+            <li><a href="#connect" class="toc-link" data-i18n="t20">1. Kết nối máy chủ</a></li>
+            <li><a href="#start" class="toc-link" data-i18n="t21">2. Vừa vào game? Bắt đầu từ đây</a></li>
+            <li><a href="#commands" class="toc-link" data-i18n="t22">3. Bảng lệnh thông dụng</a></li>
+            <li><a href="#mechanics" class="toc-link" data-i18n="t23">4. Cơ chế sinh tồn đặc trưng</a></li>
+            <li><a href="#world-rules" class="toc-link" data-i18n="t24">5. Quy tắc thế giới &amp; Quái vật</a></li>
+            <li><a href="#mods" class="toc-link" data-i18n="t25">6. Mod Client khuyên dùng</a></li>
+            <li><a href="#faq" class="toc-link" data-i18n="t26">7. Có gì vướng? Xem FAQ</a></li>
           </ul>
         </div>
       </aside>
@@ -144,54 +141,54 @@
 
         <!-- 1. Kết nối máy chủ -->
         <section id="connect">
-          <h2>1. Kết nối máy chủ</h2>
-          <p>Dùng chung một địa chỉ máy chủ duy nhất cho cả máy tính (bản PC: Java &amp; Bedrock) và điện thoại di động (bản PE riêng):</p>
+          <h2 data-i18n="t27">1. Kết nối máy chủ</h2>
+          <p data-i18n="t28">Dùng chung một địa chỉ máy chủ duy nhất cho cả máy tính (bản PC: Java &amp; Bedrock) và điện thoại di động (bản PE riêng):</p>
 
           <div class="commands-grid">
             <div class="lunar-card command-card">
               <div class="command-header">
-                <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Bản PC (Java &amp; Bedrock trên máy tính)</strong>
-                <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pc">Copy IP PC</button>
+                <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t29">Bản PC (Java &amp; Bedrock trên máy tính)</strong>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pc" data-i18n="t30">Copy IP PC</button>
               </div>
               <p class="command-desc">Host: <code data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</code></p>
-              <small style="color: var(--color-text-muted);">Phiên bản hỗ trợ PC: <span data-config-text="VERSION_PC">1.21.11 – 26.3</span></small>
+              <small style="color: var(--color-text-muted);" data-i18n-html="h3">Phiên bản hỗ trợ PC: <span data-config-text="VERSION_PC">1.21.11 – 26.3</span></small>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Bản PE riêng (Pocket Edition / Điện thoại)</strong>
-                <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pe">Copy Host PE</button>
+                <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t31">Bản PE riêng (Pocket Edition / Điện thoại)</strong>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="copy-ip" data-copy-target="pe" data-i18n="t32">Copy Host PE</button>
               </div>
               <p class="command-desc">Host: <code data-config-text="SERVER_HOST">LunarChill.club</code> • Port: <code data-config-text="SERVER_PORT_BEDROCK">25572</code></p>
-              <small style="color: var(--color-text-muted);">Phiên bản hỗ trợ PE: <span data-config-text="VERSION_PE">26.30 – 26.51</span></small>
+              <small style="color: var(--color-text-muted);" data-i18n-html="h4">Phiên bản hỗ trợ PE: <span data-config-text="VERSION_PE">26.30 – 26.51</span></small>
             </div>
           </div>
 
-          <div class="lunar-callout" style="margin-top: 16px;">
+          <div class="lunar-callout" style="margin-top: 16px;" data-i18n-html="h5">
             <strong>Mẹo nhỏ:</strong> Nhấp chuột hoặc nhấn phím <code>Enter</code> / <code>Space</code> vào bất kỳ ô lệnh hay địa chỉ IP nào để sao chép nhanh vào bộ nhớ tạm.
           </div>
         </section>
 
         <!-- 2. Vừa vào game? Bắt đầu từ đây -->
         <section id="start">
-          <h2>2. Vừa vào game? Bắt đầu từ đây.</h2>
-          <p>Các bước tiếp cận thế giới LunarChill trong 15 phút đầu tiên:</p>
+          <h2 data-i18n="t33">2. Vừa vào game? Bắt đầu từ đây.</h2>
+          <p data-i18n="t34">Các bước tiếp cận thế giới LunarChill trong 15 phút đầu tiên:</p>
           <div style="display: flex; flex-direction: column; gap: 14px;">
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Bước 1: Rời khỏi khu vực Spawn</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t35">Bước 1: Rời khỏi khu vực Spawn</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n="t36">
                 Khu vực Spawn là vùng an toàn chung. Hãy chọn một hướng đi và chạy ra cách xa ít nhất 300–500 block để bắt đầu khai thác tài nguyên sinh tồn cơ bản (gỗ, đá, dưa hấu, thức ăn).
               </p>
             </div>
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Bước 2: Nhận Starter Kit &amp; Dịch chuyển ngẫu nhiên</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t37">Bước 2: Nhận Starter Kit &amp; Dịch chuyển ngẫu nhiên</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h6">
                 Nhập lệnh <button type="button" class="command-chip" data-action="copy-ip" data-ip="/redeem tanthu">/redeem tanthu</button> để nhận starterkit và 3 giờ sử dụng lệnh <button type="button" class="command-chip" data-action="copy-ip" data-ip="/rtp">/rtp</button> (lưu ý: mã <code>/redeem tanthu</code> chỉ khả dụng trong 30 giờ chơi đầu).
               </p>
             </div>
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Bước 3: Kết bạn / Lập Town, bảo vệ đất</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t38">Bước 3: Kết bạn / Lập Town, bảo vệ đất</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h7">
                 Bạn có thể kết bạn, xin gia nhập một thị trấn có sẵn để nhận đất bằng lệnh <button type="button" class="command-chip" data-action="copy-ip" data-ip="/plot claim">/plot claim</button>, hoặc tự lập thị trấn riêng với lệnh <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town new [tên]">/town new [tên]</button> để bảo vệ công trình của bạn không bị phá hoại.
               </p>
             </div>
@@ -200,205 +197,205 @@
 
         <!-- 3. Bảng lệnh thông dụng -->
         <section id="commands">
-          <h2>3. Bảng lệnh thông dụng</h2>
-          <p>Các câu lệnh thiết yếu để di chuyển, quản lý thị trấn, theo dõi kỹ năng và giao thương:</p>
+          <h2 data-i18n="t39">3. Bảng lệnh thông dụng</h2>
+          <p data-i18n="t40">Các câu lệnh thiết yếu để di chuyển, quản lý thị trấn, theo dõi kỹ năng và giao thương:</p>
 
-          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 24px 0 12px 0;">Di chuyển &amp; Căn cứ</h3>
+          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 24px 0 12px 0;" data-i18n="t41">Di chuyển &amp; Căn cứ</h3>
           <div class="commands-grid">
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/spawn">/spawn</button>
               </div>
-              <p class="command-desc">Dịch chuyển tức thời về khu vực trung tâm Spawn của máy chủ.</p>
+              <p class="command-desc" data-i18n="t42">Dịch chuyển tức thời về khu vực trung tâm Spawn của máy chủ.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/rtp">/rtp</button>
               </div>
-              <p class="command-desc">Dịch chuyển ngẫu nhiên đến khu vực hoang dã an toàn (kích hoạt 3 giờ dùng qua <code>/redeem tanthu</code>).</p>
+              <p class="command-desc" data-i18n-html="h8">Dịch chuyển ngẫu nhiên đến khu vực hoang dã an toàn (kích hoạt 3 giờ dùng qua <code>/redeem tanthu</code>).</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/tpa [tên_bạn]">/tpa [tên_bạn]</button>
+                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/tpa [tên_bạn]" data-i18n="t43">/tpa [tên_bạn]</button>
               </div>
-              <p class="command-desc">Gửi yêu cầu xin dịch chuyển đến vị trí người chơi khác.</p>
+              <p class="command-desc" data-i18n="t44">Gửi yêu cầu xin dịch chuyển đến vị trí người chơi khác.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/tpaccept">/tpaccept</button>
               </div>
-              <p class="command-desc">Chấp nhận yêu cầu dịch chuyển từ người khác đến mình.</p>
+              <p class="command-desc" data-i18n="t45">Chấp nhận yêu cầu dịch chuyển từ người khác đến mình.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/lay">/lay</button>
               </div>
-              <p class="command-desc">Nằm nghỉ ngơi reset Phantom mà không cần ngủ qua đêm.</p>
+              <p class="command-desc" data-i18n="t46">Nằm nghỉ ngơi reset Phantom mà không cần ngủ qua đêm.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/sit">/sit</button>
               </div>
-              <p class="command-desc">Ngồi xuống mọi khối block. Đặc biệt: nhấp chuột phải vào đầu người khác để ngồi lên đầu nhau tối đa 2 người (phong cách Chúng Tôi Đơn Giản Là Gấu 🐻🐻).</p>
+              <p class="command-desc" data-i18n="t47">Ngồi xuống mọi khối block. Đặc biệt: nhấp chuột phải vào đầu người khác để ngồi lên đầu nhau tối đa 2 người (phong cách Chúng Tôi Đơn Giản Là Gấu 🐻🐻).</p>
             </div>
           </div>
 
-          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;">Thị trấn &amp; Đất đai (Towny)</h3>
+          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;" data-i18n="t48">Thị trấn &amp; Đất đai (Towny)</h3>
           <div class="commands-grid">
             <div class="lunar-card command-card" style="border-color: var(--color-accent-orbit);">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/t menu" style="color: var(--color-accent-orbit); font-weight: 700;">/t menu</button>
-                <span style="font-size: 0.72rem; color: var(--color-accent-orbit); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 6px;">MỚI</span>
+                <span style="font-size: 0.72rem; color: var(--color-accent-orbit); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 6px;" data-i18n="t49">MỚI</span>
               </div>
-              <p class="command-desc">Mở Menu GUI Towny trực quan dạng bấm chuột để thao tác với thị trấn tiện lợi, không cần nhớ command.</p>
+              <p class="command-desc" data-i18n="t50">Mở Menu GUI Towny trực quan dạng bấm chuột để thao tác với thị trấn tiện lợi, không cần nhớ command.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town">/town</button>
               </div>
-              <p class="command-desc">Xem thông tin, số lượng thành viên và ngân sách thị trấn của bạn.</p>
+              <p class="command-desc" data-i18n="t51">Xem thông tin, số lượng thành viên và ngân sách thị trấn của bạn.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town new [tên]">/town new [tên]</button>
+                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town new [tên]" data-i18n="t52">/town new [tên]</button>
               </div>
-              <p class="command-desc">Thành lập thị trấn mới tại vị trí bạn đang đứng.</p>
+              <p class="command-desc" data-i18n="t53">Thành lập thị trấn mới tại vị trí bạn đang đứng.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town claim">/town claim</button>
               </div>
-              <p class="command-desc">Mở rộng diện tích chunk lãnh thổ thuộc về thị trấn.</p>
+              <p class="command-desc" data-i18n="t54">Mở rộng diện tích chunk lãnh thổ thuộc về thị trấn.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/plot claim">/plot claim</button>
               </div>
-              <p class="command-desc">Nhận quyền sở hữu một lô đất cá nhân trong thị trấn.</p>
+              <p class="command-desc" data-i18n="t55">Nhận quyền sở hữu một lô đất cá nhân trong thị trấn.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town deposit [tiền]">/town deposit [tiền]</button>
+                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town deposit [tiền]" data-i18n="t56">/town deposit [tiền]</button>
               </div>
-              <p class="command-desc">Đóng góp tiền vào ngân sách duy trì thị trấn.</p>
+              <p class="command-desc" data-i18n="t57">Đóng góp tiền vào ngân sách duy trì thị trấn.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/resident friend add [tên]">/resident friend add [tên]</button>
+                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/resident friend add [tên]" data-i18n="t58">/resident friend add [tên]</button>
               </div>
-              <p class="command-desc">Thêm bạn bè vào danh sách tin cậy để cùng xây dựng.</p>
+              <p class="command-desc" data-i18n="t59">Thêm bạn bè vào danh sách tin cậy để cùng xây dựng.</p>
             </div>
           </div>
 
-          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;">Kỹ năng &amp; Thú cưng (Aura Skills &amp; MyPet)</h3>
+          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;" data-i18n="t60">Kỹ năng &amp; Thú cưng (Aura Skills &amp; MyPet)</h3>
           <div class="commands-grid">
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/skills">/skills</button>
               </div>
-              <p class="command-desc">Mở bảng theo dõi 11+ kỹ năng RPG (Mining, Farming, Combat,...).</p>
+              <p class="command-desc" data-i18n="t61">Mở bảng theo dõi 11+ kỹ năng RPG (Mining, Farming, Combat,...).</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/stats">/stats</button>
               </div>
-              <p class="command-desc">Xem chỉ số nội tại nhân vật: Sức mạnh, Máu, Hồi phục, May mắn.</p>
+              <p class="command-desc" data-i18n="t62">Xem chỉ số nội tại nhân vật: Sức mạnh, Máu, Hồi phục, May mắn.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/pet">/pet</button>
               </div>
-              <p class="command-desc">Mở giao diện quản lý thú cưng đồng hành MyPet.</p>
+              <p class="command-desc" data-i18n="t63">Mở giao diện quản lý thú cưng đồng hành MyPet.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/petcall">/petcall</button>
               </div>
-              <p class="command-desc">Gọi thú cưng tức thời đến vị trí của bạn khi bị kẹt.</p>
+              <p class="command-desc" data-i18n="t64">Gọi thú cưng tức thời đến vị trí của bạn khi bị kẹt.</p>
             </div>
           </div>
 
-          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;">Giao thương &amp; Tiện ích</h3>
+          <h3 style="font-size: 1.15rem; color: var(--color-text-subheading); margin: 28px 0 12px 0;" data-i18n="t65">Giao thương &amp; Tiện ích</h3>
           <div class="commands-grid">
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/ah">/ah</button>
               </div>
-              <p class="command-desc">Mở sàn đấu giá người chơi để mua bán vật phẩm tự do.</p>
+              <p class="command-desc" data-i18n="t66">Mở sàn đấu giá người chơi để mua bán vật phẩm tự do.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/orders">/orders</button>
               </div>
-              <p class="command-desc">Bảng đặt hàng: Nhận đơn giao tài nguyên kiếm tiền.</p>
+              <p class="command-desc" data-i18n="t67">Bảng đặt hàng: Nhận đơn giao tài nguyên kiếm tiền.</p>
             </div>
 
             <div class="lunar-card command-card" style="border-color: var(--color-accent-orbit);">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/itemedit" style="color: var(--color-accent-orbit); font-weight: 700;">/itemedit</button>
-                <span style="font-size: 0.72rem; color: var(--color-accent-orbit); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 6px;">MỚI</span>
+                <span style="font-size: 0.72rem; color: var(--color-accent-orbit); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 6px;" data-i18n="t68">MỚI</span>
               </div>
-              <p class="command-desc">Chỉnh sửa vật phẩm trên tay: Đổi tên, thêm dòng lore, định dạng màu sắc theo ý thích.</p>
+              <p class="command-desc" data-i18n="t69">Chỉnh sửa vật phẩm trên tay: Đổi tên, thêm dòng lore, định dạng màu sắc theo ý thích.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="[item]">[item]</button>
               </div>
-              <p class="command-desc">Gõ vào chat để khoe món đồ đang cầm trên tay cho mọi người xem.</p>
+              <p class="command-desc" data-i18n="t70">Gõ vào chat để khoe món đồ đang cầm trên tay cho mọi người xem.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
-                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/skin [tên_skin]">/skin [tên_skin]</button>
+                <button type="button" class="command-chip" data-action="copy-ip" data-ip="/skin [tên_skin]" data-i18n="t71">/skin [tên_skin]</button>
               </div>
-              <p class="command-desc">Đổi ngoại trang skin nhân vật theo ý thích hoàn toàn miễn phí.</p>
+              <p class="command-desc" data-i18n="t72">Đổi ngoại trang skin nhân vật theo ý thích hoàn toàn miễn phí.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/redeem [code]">/redeem [code]</button>
               </div>
-              <p class="command-desc">Nhập mã giftcode tân thủ hoặc code sự kiện cộng đồng.</p>
+              <p class="command-desc" data-i18n="t73">Nhập mã giftcode tân thủ hoặc code sự kiện cộng đồng.</p>
             </div>
 
             <div class="lunar-card command-card">
               <div class="command-header">
                 <button type="button" class="command-chip" data-action="copy-ip" data-ip="/discord">/discord</button>
               </div>
-              <p class="command-desc">Lấy đường dẫn tham gia máy chủ Discord LunarChill.</p>
+              <p class="command-desc" data-i18n="t74">Lấy đường dẫn tham gia máy chủ Discord LunarChill.</p>
             </div>
           </div>
         </section>
 
         <!-- 4. Cơ chế sinh tồn đặc trưng -->
         <section id="mechanics">
-          <h2>4. Cơ chế sinh tồn đặc trưng</h2>
-          <p>Hệ thống cơ chế sinh tồn nguyên bản kết hợp thử thách chiều sâu, chống lạm dụng và đề cao tính khám phá:</p>
+          <h2 data-i18n="t75">4. Cơ chế sinh tồn đặc trưng</h2>
+          <p data-i18n="t76">Hệ thống cơ chế sinh tồn nguyên bản kết hợp thử thách chiều sâu, chống lạm dụng và đề cao tính khám phá:</p>
 
-          <div class="lunar-callout" style="background: rgba(104, 139, 248, 0.1); border-color: var(--color-accent-orbit); margin: 16px 0 20px 0;">
+          <div class="lunar-callout" style="background: rgba(104, 139, 248, 0.1); border-color: var(--color-accent-orbit); margin: 16px 0 20px 0;" data-i18n-html="h9">
             📖 <strong>Muốn tìm hiểu kỹ hơn?</strong> Toàn bộ giải thích chi tiết, cơ chế Wither 900 HP, cấm nước The End, ngọc Rune và biểu bảng tỷ lệ đều có tại <a href="advanced-guide.html" style="color: var(--color-accent-orbit); font-weight: 700; text-decoration: underline;">Trang Hướng dẫn chi tiết &amp; Tính năng sâu ↗</a>.
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Khai khoáng &amp; Mục tiêu Cày Level 30 Mở Khóa Đào Bình Thường</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t77">Khai khoáng &amp; Mục tiêu Cày Level 30 Mở Khóa Đào Bình Thường</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h10">
                 👉 <strong>Mục tiêu mới:</strong> Cày đủ <strong>Level 30</strong> để mở khóa toàn bộ sức mạnh đào bới bình thường!<br>
                 • <strong>Độ cao Y ≤ 0 (Đổi từ Y ≤ 40 về Y ≤ 0):</strong> Nếu chưa đạt Level 30 mà cố tình xuống dưới độ cao Y=0 để mining, bạn sẽ bị dính ngay debuff <strong>Mining Fatigue (Đào chậm) Level 4 trong 60 giây</strong> mỗi khi phá các block: <em>Stone, Deepslate, Diorite, Andesite, Granite</em>.<br>
                 • <strong>Bảo vệ Mảnh Vỡ Cổ Đại (Ancient Debris) tại Nether:</strong> Nether không dành cho newbie! Nếu chưa đủ Level 30 mà dám vác cúp đi cày Ancient Debris, bạn sẽ nhận ngay hình phạt cực gắt: <strong>Mining Fatigue Level 4 kéo dài tận 5 PHÚT</strong>. Hãy cày đủ cấp rồi hẵng mơ đến Netherite nhé!<br>
@@ -407,16 +404,16 @@
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Chỉ số Nước (Water / Thirst)</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t78">Chỉ số Nước (Water / Thirst)</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h11">
                 Lượng nước của nhân vật sẽ <strong>tự động giảm 3% mỗi phút</strong> trong quá trình hoạt động. Hãy luôn mang theo chai nước, dưa hấu, quả mọng hoặc các món canh súp từ <em>CropAndKettle</em> để giải khát.<br>
                 • <strong>Treo máy an toàn:</strong> Khi đứng yên hoàn toàn không di chuyển (AFK), thanh nước sẽ được giữ nguyên không giảm.
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Chỉ số Oxy &amp; Vật phẩm Cứu sinh Beacon</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t79">Chỉ số Oxy &amp; Vật phẩm Cứu sinh Beacon</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h12">
                 Oxy tự nạp đầy khi đứng trên bề mặt đất Overworld. Nhưng khi tiến vào các vùng thiếu khí:<br>
                 • <strong>Hang động sâu:</strong> Oxy bắt đầu giảm dần theo độ sâu.<br>
                 • <strong>The Nether:</strong> Oxy sụt giảm <strong>4% mỗi phút</strong>.<br>
@@ -426,8 +423,8 @@
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Khám phá The End: Bộ đôi Nullscape &amp; Stellarity</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t80">Khám phá The End: Bộ đôi Nullscape &amp; Stellarity</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h13">
                 The End được làm mới nhờ 2 datapack: <strong>Nullscape</strong> mở rộng địa hình hư không cao tới 384 blocks (Y = -64 đến Y = 320), còn <strong>Stellarity</strong> bổ sung 23 quần xã mới, boss thử thách, cổ vật và công thức chế tạo riêng (<strong>Custom Crafting</strong>).<br>
                 • <em>Lưu ý quan trọng:</em> <strong>Không thể đặt nước tại The End</strong>.<br>
                 • ⚠️ <em>Cảnh báo nguy hiểm:</em> Khi ở dưới The End, bạn sẽ dính hiệu ứng <strong>Infestation</strong> (tỉ lệ sinh ra cá bạc khi nhận sát thương).<br>
@@ -436,25 +433,25 @@
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Rương Tử Nạn (DeathChest) ở cả 3 Thế Giới</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t81">Rương Tử Nạn (DeathChest) ở cả 3 Thế Giới</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h14">
                 Chính thức kích hoạt <strong>DeathChest ở cả 3 World</strong> (Overworld, The Nether và The End). Khi bạn không may ngã xuống, toàn bộ trang bị sẽ được bảo vệ gọn gàng trong rương.<br>
                 • 💀📦 <strong>Thời hạn tồn tại:</strong> DeathChest có thời hạn <strong>1 giờ (60 phút)</strong>. Hãy nhanh chóng quay lại tọa độ cũ lấy đồ trước khi quá muộn nhé!
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Bảo toàn Rune &amp; Chính sách Đền bù Ticket</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t82">Bảo toàn Rune &amp; Chính sách Đền bù Ticket</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h15">
                 Thay vì dùng bùa Mending, server khuyến khích dùng <strong>Ngọc Rune</strong> để bảo mệnh túi đồ khi thám hiểm hiểm nguy.<br>
-                • ✨ <strong>Bảo toàn dữ liệu:</strong> Rune được <strong>giữ nguyên cả Level lẫn đồ</strong> sau các đợt cập nhật lớn.<br>
+                • <strong>Bảo toàn dữ liệu:</strong> Rune được <strong>giữ nguyên cả Level lẫn đồ</strong> sau các đợt cập nhật lớn.<br>
                 • 🎫 <strong>Hỗ trợ đền bù:</strong> Nếu bạn đã chuẩn bị đồ để mua Rune trước đợt cập nhật, hãy mở <strong>Ticket tại kênh Discord</strong> để BQT kiểm tra và đền bù đầy đủ!
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Điểm Mốc Tọa Độ BeaconWaypoint (Discovery Mode)</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t83">Điểm Mốc Tọa Độ BeaconWaypoint (Discovery Mode)</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h16">
                 Hệ thống trạm dịch chuyển cổ kính phong cách RPG thế giới mở hỗ trợ khám phá bản đồ:<br>
                 • 🧭 <strong>Cách mở khóa (Unlock):</strong> Lần đầu tiên, bạn chịu khó "chạy bằng cơm" tới thẳng vị trí đặt Beacon ở các ngôi làng. Khi tới nơi, chỉ cần <strong>nhấp chuột phải vào trạm Beacon</strong> để mở khóa (y chang cảm giác đi mở bản đồ trong các tựa game thế giới mở nhập vai 🗺️). Mở khóa thành công 1 lần là từ sau có thể dịch chuyển tới điểm đó vô tư!<br>
                 • 🔮 <strong>Chi phí dịch chuyển:</strong> Mỗi chuyến dịch chuyển tức thời giữa các trạm Beacon có <strong>thu phí đi lại bằng điểm kinh nghiệm (EXP)</strong>.<br>
@@ -463,8 +460,8 @@
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Hệ thống Giá thị trường biến động (Dynamic Pricing)</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t84">Hệ thống Giá thị trường biến động (Dynamic Pricing)</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h17">
                 Chính thức kích hoạt cơ chế tự cân bằng giá mua/bán theo quy luật cung - cầu thị trường thực tế:<br>
                 • 🔻 <strong>Bán ra quá nhiều:</strong> Khi cộng đồng xả một mặt hàng với số lượng quá lớn, giá thu mua mặt hàng đó của server sẽ tự động giảm dần.<br>
                 • 🔺 <strong>Mua vào liên tục:</strong> Nhu cầu mua tăng cao sẽ đẩy giá bán ra của vật phẩm tại shop tăng nhẹ theo thời gian.<br>
@@ -473,12 +470,12 @@
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Tùy biến Vật Phẩm &amp; Kỷ Vật (ItemRename / ItemEdit)</strong>
-              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t85">Tùy biến Vật Phẩm &amp; Kỷ Vật (ItemRename / ItemEdit)</strong>
+              <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h18">
                 Bạn có thể tự do <strong>chỉnh sửa vật phẩm đang cầm trên tay</strong> bằng lệnh <code>/itemedit</code>:<br>
                 • 🏷️ <strong>Đổi tên vật phẩm (Rename):</strong> Đặt tên riêng cho vũ khí, công cụ, giáp trụ với bảng mã màu và định dạng chữ.<br>
                 • 📜 <strong>Thêm chú thích cốt truyện (Lore):</strong> Tự tay ghi lại những kỷ niệm đẹp, lời nhắn gửi hay thông điệp ý nghĩa cho bạn bè lên món đồ lưu niệm.<br>
-                • ✨ <strong>Cá nhân hóa chi tiết:</strong> Tạo dấu ấn riêng trên từng món trang bị hoặc quà tặng.
+                • <strong>Cá nhân hóa chi tiết:</strong> Tạo dấu ấn riêng trên từng món trang bị hoặc quà tặng.
               </p>
             </div>
           </div>
@@ -486,34 +483,34 @@
 
         <!-- 5. Quy tắc thế giới & Quái vật -->
         <section id="world-rules">
-          <h2>5. Quy tắc thế giới &amp; Quái vật</h2>
-          <p>Các thiết lập cân bằng nhằm loại bỏ triệt để các cỗ máy farm lạm dụng làm phá vỡ nền kinh tế:</p>
+          <h2 data-i18n="t86">5. Quy tắc thế giới &amp; Quái vật</h2>
+          <p data-i18n="t87">Các thiết lập cân bằng nhằm loại bỏ triệt để các cỗ máy farm lạm dụng làm phá vỡ nền kinh tế:</p>
 
           <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px;">
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Wither Boss 900 Máu tại Nether</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t88">Wither Boss 900 Máu tại Nether</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h19">
                 Wither chỉ có thể triệu hồi tại The Nether với lượng máu <strong>900 HP</strong>. Đây là thử thách đòi hỏi các thị trấn cùng phối hợp tiêu diệt.
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Cấm Nông trại Quái Nhân tạo (No Sky/Sea Farms)</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t89">Cấm Nông trại Quái Nhân tạo (No Sky/Sea Farms)</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h20">
                 Mọi mob farm nhân tạo xây dựng trên không hoặc trên biển đều <strong>không hoạt động</strong> (bao gồm cả farm Raid), bảo vệ TPS máy chủ luôn mượt mà.
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Dân làng &amp; Giấc ngủ</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t90">Dân làng &amp; Giấc ngủ</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h21">
                 Dân làng <strong>không sinh sản, không bán bùa Mending, không bán đồ kim cương</strong>. Không thể ngủ qua đêm để giữ nhịp sống thế giới, nhưng có thể nằm giường hoặc gõ <code>/lay</code> để đặt lại thời gian xuất hiện Phantom.
               </p>
             </div>
 
             <div class="lunar-card" style="padding: 18px 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.05rem;">Thay đổi Rơi đồ (Lootable Mobs)</strong>
-              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+              <strong style="color: var(--color-text-heading); font-size: 1.05rem;" data-i18n="t91">Thay đổi Rơi đồ (Lootable Mobs)</strong>
+              <p style="margin: 6px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h22">
                 • <strong>Iron Golem:</strong> Không rơi sắt, chỉ rơi Bí ngô.<br>
                 • <strong>Illusioner (Raid):</strong> Rơi khối trang trí nội thất và tranh ảnh trang trí.<br>
                 • <strong>Evoker:</strong> Chỉ có <strong>3% cơ hội rơi Totem of Undying</strong>.<br>
@@ -527,50 +524,50 @@
 
         <!-- 6. Mod Client khuyên dùng -->
         <section id="mods">
-          <h2>6. Mod Client được hỗ trợ chính thức</h2>
-          <p>Các mod client-side được khuyến khích cài đặt để tận hưởng trọn vẹn đồ họa và tính năng của server:</p>
+          <h2 data-i18n="t92">6. Mod Client được hỗ trợ chính thức</h2>
+          <p data-i18n="t93">Các mod client-side được khuyến khích cài đặt để tận hưởng trọn vẹn đồ họa và tính năng của server:</p>
 
           <div class="commands-grid">
             <div class="lunar-card" style="padding: 20px;">
-              <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Xaero-Map (World Map)</strong>
-              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;">
+              <strong style="color: var(--color-text-heading); font-size: 1.1rem;" data-i18n="t94">Xaero-Map (World Map)</strong>
+              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;" data-i18n="t95">
                 Được máy chủ hỗ trợ chính thức, tích hợp minimap và bản đồ thế giới an toàn, không lo bị lỗi đè map hay mất dữ liệu tọa độ.
               </p>
-              <small style="color: var(--color-accent-orbit);">Khuyên dùng cho mọi người chơi.</small>
+              <small style="color: var(--color-accent-orbit);" data-i18n="t96">Khuyên dùng cho mọi người chơi.</small>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
               <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Simple Voice Chat</strong>
-              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;">
+              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;" data-i18n="t97">
                 Đàm thoại giọng nói 3D định hướng theo khoảng cách nhân vật trong game. Cực kỳ chân thật khi cùng nhau đi thám hiểm hang sâu.
               </p>
-              <small style="color: var(--color-accent-orbit);">Hỗ trợ trò chuyện giọng nói 3D.</small>
+              <small style="color: var(--color-accent-orbit);" data-i18n="t98">Hỗ trợ trò chuyện giọng nói 3D.</small>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
               <strong style="color: var(--color-text-heading); font-size: 1.1rem;">ImageMap Client</strong>
-              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;">
+              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;" data-i18n="t99">
                 Hỗ trợ hiển thị tranh vẽ từ plugin ImageFrame với độ phân giải rõ nét, không bị mờ nhòe.
               </p>
-              <small style="color: var(--color-accent-orbit);">Hiển thị tranh ảnh sắc nét.</small>
+              <small style="color: var(--color-accent-orbit);" data-i18n="t100">Hiển thị tranh ảnh sắc nét.</small>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
               <strong style="color: var(--color-text-heading); font-size: 1.1rem;">PatPat</strong>
-              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;">
+              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;" data-i18n="t101">
                 Hiển thị hoạt ảnh vỗ về hoặc xoa đầu giữa các người chơi khi đứng cạnh nhau.
               </p>
-              <small style="color: var(--color-accent-orbit);">Hoạt ảnh tương tác giữa người chơi.</small>
+              <small style="color: var(--color-accent-orbit);" data-i18n="t102">Hoạt ảnh tương tác giữa người chơi.</small>
             </div>
 
             <div class="lunar-card" style="padding: 20px;">
               <strong style="color: var(--color-text-heading); font-size: 1.1rem;">Sodium &amp; Iris Shaders</strong>
-              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;">
+              <p style="margin: 8px 0; font-size: 0.9rem; color: var(--color-text-body); line-height: 1.5;" data-i18n-html="h23">
                 Cải thiện hiệu năng render tăng FPS, hỗ trợ các gói shader đồ họa ánh trăng trên nền Fabric.<br>
                 <span style="color: #fbbf24; font-size: 0.86rem; font-weight: 600;">⚠️ Cân nhắc sử dụng Iris Shader nếu máy bạn đủ mạnh.</span>
               </p>
               <div style="margin-top: 10px;">
-                <a href="low-end-mods.html" style="color: var(--color-accent-orbit); font-size: 0.86rem; font-weight: 600; text-decoration: underline;">
+                <a href="mods.html" style="color: var(--color-accent-orbit); font-size: 0.86rem; font-weight: 600; text-decoration: underline;" data-i18n="t103">
                   ⚡ Dùng máy yếu / Laptop? Xem danh sách mod tối ưu tăng FPS tại đây ↗
                 </a>
               </div>
@@ -578,8 +575,8 @@
           </div>
 
           <div class="lunar-callout callout-danger" style="margin-top: 18px; padding: 18px 20px;">
-            <strong style="color: #fca5a5; font-size: 1.05rem;">🚫 Tạm thời KHÔNG sử dụng mod Litematica</strong>
-            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;">
+            <strong style="color: #fca5a5; font-size: 1.05rem;" data-i18n="t104">🚫 Tạm thời KHÔNG sử dụng mod Litematica</strong>
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: var(--color-text-body); line-height: 1.6;" data-i18n-html="h24">
               Việc sử dụng <strong>Litematica</strong> ở thời điểm hiện tại có thể khiến hệ thống Anti-Cheat của máy chủ nhận diện nhầm hành vi và <strong>tự động ban</strong>.<br>
               Bọn mình sẽ hỗ trợ lại Litematica sau khi hoàn thiện và kiểm tra độ tương thích. 👉 <em>Vì vậy, đừng thử vận may với Anti-Cheat nhé! 😭</em>
             </p>
@@ -588,53 +585,53 @@
 
         <!-- 7. FAQ Accordion (Native <details> & <summary> per AC-04.2) -->
         <section id="faq">
-          <h2>7. Có gì vướng? Xem thử ở đây.</h2>
+          <h2 data-i18n="t105">7. Có gì vướng? Xem thử ở đây.</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary class="faq-question">Q: Làm sao để đào đá sâu ở tọa độ Y ≤ 0 và đào Ancient Debris mà không bị Đào chậm?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t106">Q: Làm sao để đào đá sâu ở tọa độ Y ≤ 0 và đào Ancient Debris mà không bị Đào chậm?</summary>
+              <div class="faq-answer" data-i18n-html="h25">
                 Bạn chỉ cần tích lũy và duy trì từ <strong>Level 30 trở lên</strong>! Khi đạt cấp 30, bạn sẽ mở khóa sức mạnh đào bới bình thường, không còn bị dính debuff Mining Fatigue Level 4 ở độ sâu Y ≤ 0 (áp dụng khi phá Stone, Deepslate, Diorite, Andesite, Granite) cũng như thoát khỏi hình phạt 5 phút đào chậm khi khai thác Mảnh Vỡ Cổ Đại (Ancient Debris) tại Nether.
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Tôi đã chuẩn bị đồ để mua Rune trước đợt cập nhật thì phải làm sao?</summary>
-              <div class="faq-answer">
-                Rune được <strong>giữ nguyên cả Level lẫn đồ sau đợt cập nhật ✨</strong>. Nếu bạn đã chuẩn bị đồ để mua Rune trước đợt update, hãy <strong>tạo ticket tại kênh hỗ trợ Discord</strong> để BQT kiểm tra và đền bù nhé!
+              <summary class="faq-question" data-i18n="t107">Q: Tôi đã chuẩn bị đồ để mua Rune trước đợt cập nhật thì phải làm sao?</summary>
+              <div class="faq-answer" data-i18n-html="h26">
+                Rune được <strong>giữ nguyên cả Level lẫn đồ sau đợt cập nhật</strong>. Nếu bạn đã chuẩn bị đồ để mua Rune trước đợt update, hãy <strong>tạo ticket tại kênh hỗ trợ Discord</strong> để BQT kiểm tra và đền bù nhé!
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Rương tử nạn (DeathChest) hoạt động ở những đâu và có thời hạn bao lâu?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t108">Q: Rương tử nạn (DeathChest) hoạt động ở những đâu và có thời hạn bao lâu?</summary>
+              <div class="faq-answer" data-i18n-html="h27">
                 DeathChest hiện đã có mặt tại <strong>cả 3 World (Overworld, The Nether và The End)</strong> với thời hạn bảo quản <strong>1 giờ (60 phút)</strong>. Hãy nhanh chân quay lại lấy đồ trước khi quá muộn nhé 💀📦!
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Làm sao để ngồi lên đầu bạn bè xếp tầng We Bare Bears?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t109">Q: Làm sao để ngồi lên đầu bạn bè xếp tầng We Bare Bears?</summary>
+              <div class="faq-answer" data-i18n-html="h28">
                 Plugin GSit cho phép bạn <strong>nhấp chuột phải vào đầu bạn bè để ngồi lên đầu họ, tối đa 2 người xếp chồng</strong> (🐻🐻 phong cách <em>Chúng Tôi Đơn Giản Là Gấu</em>). Lý do? Vì BQT thích phim Chúng Tôi Đơn Giản Là Gấu, không cần lý do nào hợp lý hơn!
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Làm sao để thở oxy khi đi khám phá Nether và The End?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t110">Q: Làm sao để thở oxy khi đi khám phá Nether và The End?</summary>
+              <div class="faq-answer" data-i18n-html="h29">
                 Hãy trang bị <strong>Beacon (Đèn hiệu) ở tay chính</strong>. Vật phẩm này sẽ đóng vai trò như bình dưỡng khí hồi phục oxy liên tục cho bạn và những người đồng đội đi bên cạnh.
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Tại sao tôi xây farm sắt và farm quái trên biển lại không ra quái?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t111">Q: Tại sao tôi xây farm sắt và farm quái trên biển lại không ra quái?</summary>
+              <div class="faq-answer" data-i18n="t112">
                 Máy chủ đã vô hiệu hóa mọi farm nhân tạo trên không và trên biển để chống lạm dụng kinh tế và giữ TPS server ổn định. Iron Golem cũng chỉ rơi bí ngô chứ không rơi sắt.
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Hệ thống Giá thị trường biến động (Dynamic Pricing) vận hành như thế nào?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t113">Q: Hệ thống Giá thị trường biến động (Dynamic Pricing) vận hành như thế nào?</summary>
+              <div class="faq-answer" data-i18n-html="h30">
                 Hệ thống tự cân bằng giá mua/bán tại shop theo quy luật cung - cầu thị trường thực tế:<br>
                 • 🔻 <strong>Bán ra quá nhiều:</strong> Khi cộng đồng xả một mặt hàng quá lớn, giá thu mua mặt hàng đó của server sẽ tự động giảm dần.<br>
                 • 🔺 <strong>Mua vào liên tục:</strong> Nhu cầu mua tăng cao sẽ đẩy giá bán ra của vật phẩm tại shop tăng nhẹ theo thời gian.<br>
@@ -643,35 +640,35 @@
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Làm sao để đổi tên và viết dòng mô tả (lore) cho món đồ đang cầm trên tay?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t114">Q: Làm sao để đổi tên và viết dòng mô tả (lore) cho món đồ đang cầm trên tay?</summary>
+              <div class="faq-answer" data-i18n-html="h31">
                 Bạn chỉ cần cầm vật phẩm muốn chỉnh sửa trên tay chính và gõ lệnh <strong>/itemedit</strong>. Tính năng cho phép bạn tự do đổi tên (Rename), thêm các dòng chú thích (Lore) và thỏa sức phối mã màu theo đủ mọi cách để sáng tạo những món kỷ vật độc nhất vô nhị!
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Làm sao để mở khóa và sử dụng trạm dịch chuyển BeaconWaypoint?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t115">Q: Làm sao để mở khóa và sử dụng trạm dịch chuyển BeaconWaypoint?</summary>
+              <div class="faq-answer" data-i18n-html="h32">
                 Lần đầu tiên, bạn hãy chịu khó "chạy bằng cơm" tới vị trí đặt Beacon ở các ngôi làng và <strong>nhấp chuột phải vào trạm Beacon để mở khóa (Unlock)</strong> 🗺️. Mở khóa thành công 1 lần là từ sau bạn có thể tự do dịch chuyển tức thời tới trạm đó vô tư với một khoản <strong>chi phí đi lại bằng điểm kinh nghiệm (EXP)</strong>. Lưu ý tính năng chia sẻ waypoint đi chung đã được tắt để giữ trọn vẹn cảm giác thám hiểm tự thân!
               </div>
             </details>
 
             <details class="faq-item">
-              <summary class="faq-question">Q: Chơi bản PE trên điện thoại thì nhập thông số như thế nào?</summary>
-              <div class="faq-answer">
+              <summary class="faq-question" data-i18n="t116">Q: Chơi bản PE trên điện thoại thì nhập thông số như thế nào?</summary>
+              <div class="faq-answer" data-i18n-html="h33">
                 Vào mục Chơi mạng ➔ Máy chủ ➔ Thêm máy chủ. Nhập Tên máy chủ tùy thích, Địa chỉ máy chủ là <code data-config-text="SERVER_HOST">LunarChill.club</code> và Cổng (Port) là <code data-config-text="SERVER_PORT_BEDROCK">25572</code>.
               </div>
             </details>
           </div>
 
           <div class="lunar-card" style="margin-top: 24px; padding: 24px; text-align: center; background: rgba(104, 139, 248, 0.06); border-color: rgba(104, 139, 248, 0.25);">
-            <strong style="color: var(--color-text-heading); font-size: 1.1rem; display: block; margin-bottom: 6px;">
+            <strong style="color: var(--color-text-heading); font-size: 1.1rem; display: block; margin-bottom: 6px;" data-i18n="t117">
               Chưa tìm được câu trả lời?
             </strong>
-            <p style="color: var(--color-text-body); font-size: 0.92rem; margin-bottom: 16px;">
+            <p style="color: var(--color-text-body); font-size: 0.92rem; margin-bottom: 16px;" data-i18n="t118">
               Ghé thăm máy chủ Discord của chúng tôi để được các thành viên cộng đồng và đội ngũ hỗ trợ giải đáp trực tiếp.
             </p>
-            <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+            <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t119">
               Hỏi ngay tại Discord ↗
             </a>
           </div>
@@ -689,7 +686,7 @@
             <img src="assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
             <strong class="footer-brand-name">LunarChill</strong>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="t120">
             Máy chủ sinh tồn Minecraft thư thái, công bằng và không pay-to-win.
           </p>
           <p class="mojang-disclaimer">
@@ -698,28 +695,28 @@
         </div>
 
         <div class="footer-col">
-          <h4>Khám phá</h4>
+          <h4 data-i18n="t121">Khám phá</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="guide.html" aria-current="page">Cẩm nang</a></li>
-            <li><a href="advanced-guide.html">Hướng dẫn chi tiết</a></li>
+            <li><a href="index.html" data-i18n="t122">Trang chủ</a></li>
+            <li><a href="guide.html" aria-current="page" data-i18n="t123">Cẩm nang</a></li>
+            <li><a href="advanced-guide.html" data-i18n="t124">Hướng dẫn chi tiết</a></li>
             <li><a href="the-end.html">The End (Stellarity)</a></li>
-            <li><a href="towns.html">Thị trấn (Towny)</a></li>
-            <li><a href="gallery.html">Triển lãm (Gallery)</a></li>
-            <li><a href="rules.html">Nội quy</a></li>
+            <li><a href="towns.html" data-i18n="t125">Thị trấn (Towny)</a></li>
+            <li><a href="gallery.html" data-i18n="t126">Triển lãm (Gallery)</a></li>
+            <li><a href="rules.html" data-i18n="t127">Nội quy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Văn bản</h4>
+          <h4 data-i18n="t128">Văn bản</h4>
           <ul class="footer-links">
-            <li><a href="terms.html">Điều khoản dịch vụ</a></li>
-            <li><a href="privacy.html">Chính sách bảo mật</a></li>
+            <li><a href="terms.html" data-i18n="t129">Điều khoản dịch vụ</a></li>
+            <li><a href="privacy.html" data-i18n="t130">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Cộng đồng</h4>
+          <h4 data-i18n="t131">Cộng đồng</h4>
           <ul class="footer-links">
             <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord ↗</a></li>
           </ul>
@@ -732,6 +729,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-2"></script>
 </body>
 </html>

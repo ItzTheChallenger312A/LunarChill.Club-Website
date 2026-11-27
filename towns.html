@@ -7,10 +7,7 @@
   <meta name="description" content="Danh bạ thị trấn cộng đồng, lộ trình thành lập Towny, hệ thống lệnh bảo hộ đất đai và liên kết triển lãm kiến trúc tại máy chủ Minecraft LunarChill.club.">
   <meta name="theme-color" content="#090914">
   <link rel="canonical" href="https://LunarChill.club/towns">
-  <link rel="alternate" hreflang="vi" href="https://LunarChill.club/towns">
-  <link rel="alternate" hreflang="en" href="https://LunarChill.club/en/towns">
-  <link rel="alternate" hreflang="x-default" href="https://LunarChill.club/towns">
-  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}if(localStorage.getItem('lunarchill_lang')==='en'&&location.protocol!=='file:'){var m=location.pathname.replace(/^\/+|\/+$/g,'')||'index.html';if(!m.endsWith('.html'))m+='.html';location.replace('/en/'+m+location.hash);}}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('lang');if(q==='vi'||q==='en'){localStorage.setItem('lunarchill_lang',q);}var l=localStorage.getItem('lunarchill_lang');if(l==='en'){document.documentElement.classList.add('i18n-loading');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},350);}}catch(e){}})();</script>
 
   <!-- OpenGraph / Facebook / Discord -->
   <meta property="og:type" content="website">
@@ -33,45 +30,45 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-1">
-  <link rel="stylesheet" href="assets/css/pages/community.css?v=20261127-1">
+  <link rel="stylesheet" href="assets/css/variables.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261127-2">
+  <link rel="stylesheet" href="assets/css/pages/community.css?v=20261127-2">
 </head>
-<body>
+<body data-page="towns">
 
   <!-- Sticky Navigation Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" aria-label="LunarChill Trang chủ">
+      <a href="index.html" class="brand-link" aria-label="LunarChill Trang chủ" data-i18n-attr="aria-label:a1">
         <img src="assets/images/logo-small.webp" alt="LunarChill Logo" class="brand-logo-img" width="36" height="36">
         <span>LunarChill</span>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-          <li><a href="guide.html" class="nav-link">Cẩm nang</a></li>
-          <li><a href="advanced-guide.html" class="nav-link">HD Chi tiết</a></li>
-          <li><a href="towns.html" class="nav-link active" aria-current="page">Thị trấn &amp; Ảnh</a></li>
-          <li><a href="rules.html" class="nav-link">Nội quy</a></li>
+          <li><a href="index.html" class="nav-link" data-i18n="t1">Trang chủ</a></li>
+          <li><a href="guide.html" class="nav-link" data-i18n="t2">Cẩm nang</a></li>
+          <li><a href="advanced-guide.html" class="nav-link" data-i18n="t3">HD Chi tiết</a></li>
+          <li><a href="towns.html" class="nav-link active" aria-current="page" data-i18n="t4">Thị trấn &amp; Ảnh</a></li>
+          <li><a href="rules.html" class="nav-link" data-i18n="t5">Nội quy</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi">
+        <div class="lang-slider" role="group" aria-label="Chọn ngôn ngữ" data-lang-slider data-lang="vi" data-i18n-attr="aria-label:a2">
           <span class="lang-slider-thumb" aria-hidden="true"></span>
           <button type="button" class="lang-slider-btn is-active" data-lang-option="vi" aria-pressed="true" aria-label="Tiếng Việt" title="Tiếng Việt">VI</button>
           <button type="button" class="lang-slider-btn" data-lang-option="en" aria-pressed="false" aria-label="English" title="English">EN</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java">
+        <button type="button" class="btn btn-secondary btn-sm btn-copy-header" data-action="copy-ip" data-copy-target="java" title="Sao chép IP Java" data-i18n-attr="title:a3" data-i18n="t6">
           Sao chép IP Server
         </button>
-        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm">
+        <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary btn-sm" data-i18n="t7">
           Tham gia Discord
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-attr="aria-label:a4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -82,19 +79,19 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
-    <a href="index.html" class="mobile-nav-link">Trang chủ</a>
-    <a href="guide.html" class="mobile-nav-link">Cẩm nang tân thủ</a>
-    <a href="towns.html" class="mobile-nav-link" aria-current="page">Thị trấn (Towny)</a>
-    <a href="gallery.html" class="mobile-nav-link">Triển lãm ảnh (Gallery)</a>
-    <a href="rules.html" class="mobile-nav-link">Nội quy máy chủ</a>
+    <a href="index.html" class="mobile-nav-link" data-i18n="t8">Trang chủ</a>
+    <a href="guide.html" class="mobile-nav-link" data-i18n="t9">Cẩm nang tân thủ</a>
+    <a href="towns.html" class="mobile-nav-link" aria-current="page" data-i18n="t10">Thị trấn (Towny)</a>
+    <a href="gallery.html" class="mobile-nav-link" data-i18n="t11">Triển lãm ảnh (Gallery)</a>
+    <a href="rules.html" class="mobile-nav-link" data-i18n="t12">Nội quy máy chủ</a>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pc" data-i18n-html="h1">
         Sao chép IP PC (Java &amp; Bedrock): <span data-config-text="SERVER_ADDRESS_JAVA">LunarChill.club:25572</span>
       </button>
-      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe">
+      <button type="button" class="btn btn-secondary" data-action="copy-ip" data-copy-target="pe" data-i18n-html="h2">
         Sao chép Host PE (Điện thoại): <span data-config-text="SERVER_HOST">LunarChill.club</span> (Port: <span data-config-text="SERVER_PORT_BEDROCK">25572</span>)
       </button>
-      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+      <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t13">
         Tham gia Discord
       </a>
     </div>
@@ -105,21 +102,21 @@
     <div class="container">
       <div class="community-hero-top">
         <div class="community-hero-title-group">
-          <span class="community-eyebrow">Không gian Cộng đồng • Towny &amp; Gallery</span>
-          <h1>Thị trấn &amp; Lãnh thổ</h1>
-          <p class="community-hero-desc">
+          <span class="community-eyebrow" data-i18n="t14">Không gian Cộng đồng • Towny &amp; Gallery</span>
+          <h1 data-i18n="t15">Thị trấn &amp; Lãnh thổ</h1>
+          <p class="community-hero-desc" data-i18n="t16">
             Nơi lưu trữ danh bạ các thị trấn do người chơi thành lập, hướng dẫn quy hoạch lãnh thổ bằng hệ thống Towny và kết nối trực tiếp tới bộ sưu tập ảnh kiến trúc tại Triển lãm.
           </p>
         </div>
 
         <!-- Thanh chuyển nhanh 2 chiều giữa trang Town và trang Gallery -->
-        <nav class="community-hub-switcher" aria-label="Chuyển đổi giữa Thị trấn và Triển lãm">
+        <nav class="community-hub-switcher" aria-label="Chuyển đổi giữa Thị trấn và Triển lãm" data-i18n-attr="aria-label:a5">
           <a href="towns.html" class="hub-tab active" aria-current="page">
-            <span>Hồ sơ Thị trấn</span>
+            <span data-i18n="t17">Hồ sơ Thị trấn</span>
             <span class="hub-tab-badge">Towns</span>
           </a>
           <a href="gallery.html" class="hub-tab">
-            <span>Triển lãm Ảnh</span>
+            <span data-i18n="t18">Triển lãm Ảnh</span>
             <span class="hub-tab-badge">Gallery ➔</span>
           </a>
         </nav>
@@ -133,10 +130,10 @@
     <section id="town-directory">
       <div class="community-section-head">
         <div>
-          <h2>Danh bạ Thị trấn trên máy chủ</h2>
-          <p>Hồ sơ các thị trấn hoạt động tại <span data-config-text="SERVER_HOST">LunarChill.club</span> và liên kết tới ảnh chụp công trình thực tế.</p>
+          <h2 data-i18n="t19">Danh bạ Thị trấn trên máy chủ</h2>
+          <p data-i18n-html="h3">Hồ sơ các thị trấn hoạt động tại <span data-config-text="SERVER_HOST">LunarChill.club</span> và liên kết tới ảnh chụp công trình thực tế.</p>
         </div>
-        <a href="gallery.html#filter-towns" class="btn btn-secondary btn-sm">
+        <a href="gallery.html#filter-towns" class="btn btn-secondary btn-sm" data-i18n="t20">
           Xem ảnh các Thị trấn tại Gallery ➔
         </a>
       </div>
@@ -144,33 +141,33 @@
       <div class="community-plaque-banner">
         <div class="community-plaque-grid">
           <div>
-            <span class="plaque-status-tag">Đang mở cổng ghi danh Thị trấn</span>
-            <h3>Đăng ký đưa Thị trấn của bạn lên Danh bạ &amp; Triển lãm</h3>
-            <p>
+            <span class="plaque-status-tag" data-i18n="t21">Đang mở cổng ghi danh Thị trấn</span>
+            <h3 data-i18n="t22">Đăng ký đưa Thị trấn của bạn lên Danh bạ &amp; Triển lãm</h3>
+            <p data-i18n="t23">
               Danh bạ này chỉ hiển thị các thị trấn đang hoạt động thực tế trong game, không đăng tải dữ liệu mẫu hay thị trấn ảo. Nếu bạn là Thị trưởng (Mayor) và muốn giới thiệu thị trấn của mình để tuyển cư dân mới hoặc trưng bày công trình, hãy gửi hồ sơ tại kênh cộng đồng trên Discord.
             </p>
             <div class="plaque-actions">
-              <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary">
+              <a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord" class="btn btn-primary" data-i18n="t24">
                 Gửi hồ sơ Thị trấn qua Discord
               </a>
-              <a href="gallery.html#filter-towns" class="btn btn-secondary">
+              <a href="gallery.html#filter-towns" class="btn btn-secondary" data-i18n="t25">
                 Mở kho ảnh Kiến trúc Thị trấn
               </a>
             </div>
           </div>
 
           <!-- Khung minh họa cấu trúc 1 thẻ Hồ sơ Thị trấn khi được duyệt -->
-          <div class="blueprint-card" aria-label="Cấu trúc thông tin hồ sơ thị trấn">
+          <div class="blueprint-card" aria-label="Cấu trúc thông tin hồ sơ thị trấn" data-i18n-attr="aria-label:a6">
             <div class="blueprint-header">
-              <span class="blueprint-label">Cấu trúc Hồ sơ Town</span>
+              <span class="blueprint-label" data-i18n="t26">Cấu trúc Hồ sơ Town</span>
               <span class="blueprint-label">Towny Registry</span>
             </div>
             <ul class="blueprint-meta-list">
-              <li>• <strong>Tên Thị trấn &amp; Thị trưởng:</strong> Ghi nhận theo dữ liệu <code>/town</code> trong game.</li>
-              <li>• <strong>Quy mô &amp; Tọa độ:</strong> Số cư dân, số chunk lãnh thổ đã claim và lệnh ghé thăm.</li>
-              <li>• <strong>Trạng thái tuyển quân:</strong> Đang mở nhận cư dân mới hoặc thị trấn nội bộ.</li>
+              <li data-i18n-html="h4">• <strong>Tên Thị trấn &amp; Thị trưởng:</strong> Ghi nhận theo dữ liệu <code>/town</code> trong game.</li>
+              <li data-i18n-html="h5">• <strong>Quy mô &amp; Tọa độ:</strong> Số cư dân, số chunk lãnh thổ đã claim và lệnh ghé thăm.</li>
+              <li data-i18n-html="h6">• <strong>Trạng thái tuyển quân:</strong> Đang mở nhận cư dân mới hoặc thị trấn nội bộ.</li>
             </ul>
-            <a href="gallery.html#filter-towns" class="blueprint-crosslink">
+            <a href="gallery.html#filter-towns" class="blueprint-crosslink" data-i18n="t27">
               Liên kết tự động sang album ảnh tại trang Gallery ➔
             </a>
           </div>
@@ -200,40 +197,40 @@
     <section id="town-lifecycle">
       <div class="community-section-head">
         <div>
-          <h2>Quy trình 4 bước xây dựng Thị trấn</h2>
-          <p>Từ mảnh đất hoang đầu tiên đến một khu định cư có phân lô, quỹ ngân sách và bảo hộ hoàn toàn.</p>
+          <h2 data-i18n="t28">Quy trình 4 bước xây dựng Thị trấn</h2>
+          <p data-i18n="t29">Từ mảnh đất hoang đầu tiên đến một khu định cư có phân lô, quỹ ngân sách và bảo hộ hoàn toàn.</p>
         </div>
       </div>
 
       <div class="town-steps-grid">
         <article class="town-step-card">
-          <span class="town-step-num">Bước 01</span>
-          <h3>Khởi tạo tại vị trí chọn</h3>
-          <p>
+          <span class="town-step-num" data-i18n="t30">Bước 01</span>
+          <h3 data-i18n="t31">Khởi tạo tại vị trí chọn</h3>
+          <p data-i18n-html="h7">
             Đứng tại khu vực đất trống (cách lãnh thổ thị trấn khác tối thiểu <strong>50 blocks</strong> theo Nội quy) và dùng lệnh <code>/town new [tên]</code> để đặt nền móng.
           </p>
         </article>
 
         <article class="town-step-card">
-          <span class="town-step-num">Bước 02</span>
-          <h3>Mở rộng Chunk &amp; Phân lô</h3>
-          <p>
+          <span class="town-step-num" data-i18n="t32">Bước 02</span>
+          <h3 data-i18n="t33">Mở rộng Chunk &amp; Phân lô</h3>
+          <p data-i18n-html="h8">
             Di chuyển sang các chunk liền kề và gõ <code>/town claim</code> để mở rộng biên giới. Dùng <code>/plot claim</code> để chia các lô đất riêng cho từng thành viên.
           </p>
         </article>
 
         <article class="town-step-card">
-          <span class="town-step-num">Bước 03</span>
-          <h3>Đóng góp Ngân sách Town</h3>
-          <p>
+          <span class="town-step-num" data-i18n="t34">Bước 03</span>
+          <h3 data-i18n="t35">Đóng góp Ngân sách Town</h3>
+          <p data-i18n-html="h9">
             Thị trấn cần quỹ duy trì hoạt động hằng ngày. Thành viên có thể gửi tiền vào két sắt chung bằng lệnh <code>/town deposit [tiền]</code> để tránh sụp đổ lãnh thổ.
           </p>
         </article>
 
         <article class="town-step-card">
-          <span class="town-step-num">Bước 04</span>
-          <h3>Kết nạp Bạn bè &amp; Lên ảnh</h3>
-          <p>
+          <span class="town-step-num" data-i18n="t36">Bước 04</span>
+          <h3 data-i18n="t37">Kết nạp Bạn bè &amp; Lên ảnh</h3>
+          <p data-i18n-html="h10">
             Thêm bạn bè bằng <code>/resident friend add [tên]</code> để cùng xây dựng, sau đó chụp lại công trình và gửi lên <a href="gallery.html">trang Triển lãm</a>.
           </p>
         </article>
@@ -244,10 +241,10 @@
     <section id="town-commands">
       <div class="community-section-head">
         <div>
-          <h2>Bảng lệnh Thị trấn &amp; Đất đai (Towny)</h2>
-          <p>Nhấp chuột hoặc nhấn phím <code>Enter</code> vào từng ô lệnh bên dưới để sao chép nhanh vào bộ nhớ tạm.</p>
+          <h2 data-i18n="t38">Bảng lệnh Thị trấn &amp; Đất đai (Towny)</h2>
+          <p data-i18n-html="h11">Nhấp chuột hoặc nhấn phím <code>Enter</code> vào từng ô lệnh bên dưới để sao chép nhanh vào bộ nhớ tạm.</p>
         </div>
-        <a href="guide.html#commands" class="btn btn-secondary btn-sm">
+        <a href="guide.html#commands" class="btn btn-secondary btn-sm" data-i18n="t39">
           Xem toàn bộ lệnh máy chủ tại Cẩm nang ➔
         </a>
       </div>
@@ -256,51 +253,51 @@
         <div class="lunar-card community-command-card" style="border-color: var(--color-accent-orbit);">
           <div class="community-command-top">
             <button type="button" class="command-chip" data-action="copy-ip" data-ip="/t menu" style="color: var(--color-accent-orbit); font-weight: 700;">/t menu</button>
-            <span class="community-command-badge">MỚI · KHUYÊN DÙNG</span>
+            <span class="community-command-badge" data-i18n="t40">MỚI · KHUYÊN DÙNG</span>
           </div>
-          <p class="community-command-desc">Mở giao diện Menu Towny trực quan dạng bấm chuột để thao tác quản lý thị trấn nhanh chóng, không cần phải nhớ hàng tá câu lệnh phức tạp.</p>
+          <p class="community-command-desc" data-i18n="t41">Mở giao diện Menu Towny trực quan dạng bấm chuột để thao tác quản lý thị trấn nhanh chóng, không cần phải nhớ hàng tá câu lệnh phức tạp.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
             <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town">/town</button>
           </div>
-          <p class="community-command-desc">Xem bảng thông tin tổng quan, danh sách thành viên, số chunk và ngân sách thị trấn của bạn.</p>
+          <p class="community-command-desc" data-i18n="t42">Xem bảng thông tin tổng quan, danh sách thành viên, số chunk và ngân sách thị trấn của bạn.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
-            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town new [tên]">/town new [tên]</button>
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town new [tên]" data-i18n="t43">/town new [tên]</button>
           </div>
-          <p class="community-command-desc">Thành lập thị trấn mới ngay tại chunk bạn đang đứng.</p>
+          <p class="community-command-desc" data-i18n="t44">Thành lập thị trấn mới ngay tại chunk bạn đang đứng.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
             <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town claim">/town claim</button>
           </div>
-          <p class="community-command-desc">Mở rộng diện tích chunk lãnh thổ thuộc quyền bảo hộ của thị trấn.</p>
+          <p class="community-command-desc" data-i18n="t45">Mở rộng diện tích chunk lãnh thổ thuộc quyền bảo hộ của thị trấn.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
             <button type="button" class="command-chip" data-action="copy-ip" data-ip="/plot claim">/plot claim</button>
           </div>
-          <p class="community-command-desc">Nhận quyền sở hữu cá nhân đối với một lô đất được quy hoạch trong thị trấn.</p>
+          <p class="community-command-desc" data-i18n="t46">Nhận quyền sở hữu cá nhân đối với một lô đất được quy hoạch trong thị trấn.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
-            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town deposit [tiền]">/town deposit [tiền]</button>
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/town deposit [tiền]" data-i18n="t47">/town deposit [tiền]</button>
           </div>
-          <p class="community-command-desc">Đóng góp tiền vào ngân sách chung để duy trì và nâng cấp thị trấn.</p>
+          <p class="community-command-desc" data-i18n="t48">Đóng góp tiền vào ngân sách chung để duy trì và nâng cấp thị trấn.</p>
         </div>
 
         <div class="lunar-card community-command-card">
           <div class="community-command-top">
-            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/resident friend add [tên]">/resident friend add [tên]</button>
+            <button type="button" class="command-chip" data-action="copy-ip" data-ip="/resident friend add [tên]" data-i18n="t49">/resident friend add [tên]</button>
           </div>
-          <p class="community-command-desc">Thêm bạn bè vào danh sách tin cậy để cùng xây dựng và sử dụng rương trên đất của bạn.</p>
+          <p class="community-command-desc" data-i18n="t50">Thêm bạn bè vào danh sách tin cậy để cùng xây dựng và sử dụng rương trên đất của bạn.</p>
         </div>
       </div>
     </section>
@@ -308,8 +305,8 @@
     <!-- 4. Quy định Bảo hộ Lãnh thổ & Cầu nối sang trang Gallery -->
     <section id="town-regulations">
       <div class="lunar-card" style="margin-bottom: 28px;">
-        <h3>Quy định bảo vệ lãnh thổ &amp; Khoảng cách 50 Blocks</h3>
-        <p style="margin-top: 8px;">
+        <h3 data-i18n="t51">Quy định bảo vệ lãnh thổ &amp; Khoảng cách 50 Blocks</h3>
+        <p style="margin-top: 8px;" data-i18n-html="h12">
           Theo <a href="rules.html#rule-griefing">Điều 3 Nội quy Máy chủ</a>, mọi hành vi phá hoại công trình (Griefing), trộm cắp vật phẩm trong rương hoặc xây dựng công trình mới cách lãnh thổ thị trấn của người khác <strong>dưới 50 blocks</strong> khi chưa có sự đồng ý của chủ đất đều bị nghiêm cấm và xử lý khôi phục dữ liệu.
         </p>
       </div>
@@ -317,10 +314,10 @@
       <!-- Cầu nối liên kết trực tiếp sang trang Triển lãm (Gallery) -->
       <div class="cross-page-bridge">
         <div class="cross-page-bridge-text">
-          <h3>Bạn muốn ngắm nhìn các công trình &amp; treo ảnh kỷ niệm trong thị trấn?</h3>
-          <p>Chuyển sang trang Triển lãm Cộng đồng để xem tư liệu kiến trúc và hướng dẫn dùng lệnh treo tranh <code>/imageframe</code> trong game.</p>
+          <h3 data-i18n="t52">Bạn muốn ngắm nhìn các công trình &amp; treo ảnh kỷ niệm trong thị trấn?</h3>
+          <p data-i18n-html="h13">Chuyển sang trang Triển lãm Cộng đồng để xem tư liệu kiến trúc và hướng dẫn dùng lệnh treo tranh <code>/imageframe</code> trong game.</p>
         </div>
-        <a href="gallery.html" class="btn btn-primary">
+        <a href="gallery.html" class="btn btn-primary" data-i18n="t53">
           Mở trang Triển lãm Ảnh (Gallery) ➔
         </a>
       </div>
@@ -337,7 +334,7 @@
             <img src="assets/images/logo-small.webp" alt="LunarChill Logo" width="28" height="28" class="footer-brand-logo" loading="lazy">
             <strong class="footer-brand-name">LunarChill</strong>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="t54">
             Máy chủ sinh tồn Minecraft thư thái, công bằng và không pay-to-win.
           </p>
           <p class="mojang-disclaimer">
@@ -346,26 +343,26 @@
         </div>
 
         <div class="footer-col">
-          <h4>Khám phá</h4>
+          <h4 data-i18n="t55">Khám phá</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="guide.html">Cẩm nang</a></li>
-            <li><a href="towns.html" aria-current="page">Thị trấn (Towny)</a></li>
-            <li><a href="gallery.html">Triển lãm (Gallery)</a></li>
-            <li><a href="rules.html">Nội quy</a></li>
+            <li><a href="index.html" data-i18n="t56">Trang chủ</a></li>
+            <li><a href="guide.html" data-i18n="t57">Cẩm nang</a></li>
+            <li><a href="towns.html" aria-current="page" data-i18n="t58">Thị trấn (Towny)</a></li>
+            <li><a href="gallery.html" data-i18n="t59">Triển lãm (Gallery)</a></li>
+            <li><a href="rules.html" data-i18n="t60">Nội quy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Văn bản</h4>
+          <h4 data-i18n="t61">Văn bản</h4>
           <ul class="footer-links">
-            <li><a href="terms.html">Điều khoản dịch vụ</a></li>
-            <li><a href="privacy.html">Chính sách bảo mật</a></li>
+            <li><a href="terms.html" data-i18n="t62">Điều khoản dịch vụ</a></li>
+            <li><a href="privacy.html" data-i18n="t63">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Cộng đồng</h4>
+          <h4 data-i18n="t64">Cộng đồng</h4>
           <ul class="footer-links">
             <li><a href="https://discord.gg/SM9cn8pQQH" target="_blank" rel="noopener noreferrer" data-link="discord">Discord ↗</a></li>
           </ul>
@@ -379,6 +376,6 @@
   </footer>
 
   <!-- Application Logic -->
-  <script type="module" src="assets/js/main.js?v=20261127-1"></script>
+  <script type="module" src="assets/js/main.js?v=20261127-2"></script>
 </body>
 </html>
